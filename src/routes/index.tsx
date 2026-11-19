@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Instagram } from "lucide-react";
 import { Header } from "@/components/home/Header";
-import { Logo, Placeholder } from "@/components/home/Placeholder";
+import { Logo } from "@/components/home/Placeholder";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
 import territoireAsset from "@/assets/card-territoire.jpg.asset.json";
 import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
 import toitsAsset from "@/assets/card-toits-paris.jpg.asset.json";
+import duoAsset from "@/assets/gallery-maelle-emma.jpg.asset.json";
+import feteAsset from "@/assets/gallery-fete-mansart.jpg.asset.json";
+import veloAsset from "@/assets/gallery-karim-velo.jpg.asset.json";
 import capAsset from "@/assets/cap-navy.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -25,9 +28,9 @@ export const Route = createFileRoute("/")({
 const btnDark = "inline-block bg-primary px-8 py-2 text-primary-foreground transition-opacity hover:opacity-80";
 
 const gallery = [
-  "Maëlle & Emma — Bastille — 21h22",
-  "Café de la rue Mansart — 19h42",
-  "Karim — Quai de Valmy — 15h08",
+  { caption: "Maëlle & Emma — Bastille — 21h22", src: duoAsset.url },
+  { caption: "Café de la rue Mansart — 19h42", src: feteAsset.url },
+  { caption: "Karim — Quai de Valmy — 15h08", src: veloAsset.url },
 ];
 
 const cards = [
@@ -74,9 +77,9 @@ function Index() {
         {/* Galerie */}
         <section className="grid gap-6 pb-8 md:grid-cols-3 md:gap-4">
           {gallery.map((g) => (
-            <figure key={g}>
-              <Placeholder label="Photo N&B" className="aspect-[16/10] w-full" />
-              <figcaption className="caption mt-2">{g}</figcaption>
+            <figure key={g.caption}>
+              <img src={g.src} alt={g.caption} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+              <figcaption className="caption mt-2">{g.caption}</figcaption>
             </figure>
           ))}
         </section>
