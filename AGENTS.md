@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Home page sections live in src/components/home/; image slots use the Placeholder component so real photos can be swapped in one place.
+- Product pages use separate leaf routes and a reusable gallery under src/components/product/; this keeps photo interactions isolated from page content.
+- Confirmed product facts live in src/lib/product.ts and have focused tests; commerce controls remain disabled until a real checkout is connected.

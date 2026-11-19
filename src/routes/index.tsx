@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/home/Footer";
 import { Header } from "@/components/home/Header";
@@ -52,9 +53,9 @@ function Index() {
             <p className="text-lg italic md:text-xl">
               Paris se vit, elle ne se joue pas.<br />Une ville monde, intime et toujours en mouvement.
             </p>
-            <a href="#" className="w-fit bg-primary-foreground px-8 py-3 font-medium uppercase text-primary hover:opacity-85">
-              Commandez ici
-            </a>
+            <Button asChild className="h-auto w-fit rounded-none bg-primary-foreground px-8 py-3 font-medium uppercase text-primary shadow-none hover:bg-primary-foreground/85">
+              <Link to="/la-casquette">Commandez ici</Link>
+            </Button>
             <p className="caption mt-6">Sami & Maëlle — Ligne 7 — 23h17</p>
           </div>
         </section>
@@ -70,7 +71,7 @@ function Index() {
               L'essentiel du quotidien Parisien. Une casquette iconique, sobre et premium, pensée pour la ville et ceux qui la vivent, vraiment.
             </p>
             <p className="text-2xl italic">45€</p>
-            <a href="#" className={`${btnDark} w-fit`}>Voir le produit</a>
+            <Button asChild className="h-auto w-fit rounded-none px-8 py-2 text-base shadow-none"><Link to="/la-casquette">Voir le produit</Link></Button>
           </div>
         </section>
 

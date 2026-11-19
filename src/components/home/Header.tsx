@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Placeholder";
 
@@ -14,7 +15,7 @@ export function Header() {
         </a>
         <nav className="hidden gap-8 pb-1 md:flex" aria-label="Menu principal">
           {NAV.map((n) => (
-            <a key={n} href="#" className="text-sm font-medium uppercase tracking-tight hover:opacity-60">
+            n === "La Casquette" ? <Link key={n} to="/la-casquette" className="text-sm font-medium uppercase hover:opacity-60">{n}</Link> : <a key={n} href="#" className="text-sm font-medium uppercase tracking-tight hover:opacity-60">
               {n}
             </a>
           ))}
@@ -31,7 +32,7 @@ export function Header() {
       {open && (
         <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label="Menu mobile">
           {NAV.map((n) => (
-            <a key={n} href="#" className="text-base font-medium uppercase">{n}</a>
+            n === "La Casquette" ? <Link key={n} to="/la-casquette" onClick={() => setOpen(false)} className="text-base font-medium uppercase">{n}</Link> : <a key={n} href="#" className="text-base font-medium uppercase">{n}</a>
           ))}
         </nav>
       )}
