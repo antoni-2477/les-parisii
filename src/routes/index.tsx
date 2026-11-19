@@ -53,9 +53,9 @@ function Index() {
         </section>
 
         {/* Produit */}
-        <section className="grid gap-8 py-10 md:grid-cols-2 md:gap-0">
+        <section className="grid gap-8 py-10 md:grid-cols-[1.15fr_1fr] md:gap-0">
           <div className="flex items-center justify-center md:border-r md:border-border md:pr-6">
-            <img src={capAsset.url} alt="Casquette Les Parisii bleu marine" className="aspect-[4/3] w-full max-w-xl object-contain" />
+            <img src={capAsset.url} alt="Casquette Les Parisii bleu marine" className="aspect-[4/3] w-full max-w-[634px] object-contain" />
           </div>
           <div className="flex flex-col justify-center gap-4 border-t border-border pt-8 md:border-t-0 md:pl-14 md:pt-0">
             <h2 className="text-5xl">La Casquette</h2>
