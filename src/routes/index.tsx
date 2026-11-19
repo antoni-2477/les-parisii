@@ -3,6 +3,9 @@ import { ArrowRight, Instagram } from "lucide-react";
 import { Header } from "@/components/home/Header";
 import { Logo, Placeholder } from "@/components/home/Placeholder";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
+import territoireAsset from "@/assets/card-territoire.jpg.asset.json";
+import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
+import toitsAsset from "@/assets/card-toits-paris.jpg.asset.json";
 import capAsset from "@/assets/cap-navy.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -28,9 +31,9 @@ const gallery = [
 ];
 
 const cards = [
-  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne" },
-  { t: "Paris en cinq lettres", d: "Du premier trait de crayon à la broderie", img: "Dessin du logo" },
-  { t: "Paris, à force d'y vivre", d: "Une ville qui nous inspire et où l'on se sent chez nous.", img: "Toits de Paris" },
+  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne du territoire des Parisii", src: territoireAsset.url },
+  { t: "Paris en cinq lettres", d: "Du premier trait de crayon à la broderie", img: "Dessin du monogramme Les Parisii", src: dessinAsset.url },
+  { t: "Paris, à force d'y vivre", d: "Une ville qui nous inspire et où l'on se sent chez nous.", img: "Toits de Paris", src: toitsAsset.url },
 ];
 
 function Index() {
@@ -95,7 +98,7 @@ function Index() {
           <div className="grid gap-8 md:grid-cols-3 md:gap-5">
             {cards.map((c) => (
               <a key={c.t} href="#" className="group block">
-                <Placeholder label={c.img} className="aspect-[16/9] w-full" />
+                <img src={c.src} alt={c.img} loading="lazy" className="aspect-[16/9] w-full object-cover" />
                 <h3 className="mt-3 text-2xl">{c.t}</h3>
                 <p className="mt-1 max-w-xs">
                   {c.d} <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
