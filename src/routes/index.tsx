@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Instagram } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Footer } from "@/components/home/Footer";
 import { Header } from "@/components/home/Header";
-import { Logo } from "@/components/home/Placeholder";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
 import territoireAsset from "@/assets/card-territoire.jpg.asset.json";
 import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
@@ -112,15 +112,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="mx-auto max-w-7xl px-4 pb-10 md:px-6">
-        <div className="flex items-center justify-between border-t border-border pt-5">
-          <Logo className="h-10" />
-          <div className="flex items-center gap-4">
-            <a href="#" aria-label="Instagram"><Instagram className="size-5" strokeWidth={1.5} /></a>
-            <a href="#" aria-label="Spotify" className="caption">Spotify</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
