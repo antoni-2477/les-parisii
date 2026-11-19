@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Instagram } from "lucide-react";
 import { Header } from "@/components/home/Header";
 import { Logo, Placeholder } from "@/components/home/Placeholder";
+import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
 import capAsset from "@/assets/cap-navy.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -39,8 +40,8 @@ function Index() {
       <main className="mx-auto max-w-7xl px-4 md:px-6">
         {/* Hero */}
         <section className="relative grid min-h-[480px] overflow-hidden bg-hero-overlay text-primary-foreground md:grid-cols-2">
-          <Placeholder dark label="Photo — couple dans le métro" className="absolute inset-0 md:left-[38%]" />
-          <div className="relative z-10 flex flex-col justify-center gap-6 bg-hero-overlay/80 p-8 md:bg-hero-overlay md:p-14">
+          <img src={heroAsset.url} alt="Sami et Maëlle dans la ligne 7 du métro" className="absolute inset-0 h-full w-full object-cover object-right" />
+          <div className="relative z-10 flex flex-col justify-center gap-6 bg-hero-overlay/60 p-8 md:bg-transparent md:p-14">
             <h1 className="text-5xl leading-[1.05] md:text-6xl">Paris se porte<br />tous les jours.</h1>
             <p className="text-lg italic md:text-xl">
               Paris se vit, elle ne se joue pas.<br />Une ville monde, intime et toujours en mouvement.
