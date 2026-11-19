@@ -2,7 +2,7 @@ import { ChevronDown, ChevronRight, Instagram } from "lucide-react";
 import { Logo } from "./Placeholder";
 
 const COLS = [
-  { title: "Besoin d'aide ?", links: ["faq", "livraison", "retours", "suivre votre colis", "nous contacter"] },
+  { title: "BESOIN D'AIDE ?", links: ["faq", "livraison", "retours", "suivre votre colis", "nous contacter"] },
   { title: "Informations", links: ["cgv", "politique de confidentialité"] },
   { title: "Les Parisii", links: ["la marque", "nous rejoindre"] },
 ];
