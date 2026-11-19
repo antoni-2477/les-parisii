@@ -1,3 +1,4 @@
+import logoAsset from "@/assets/logo-parisii.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function Placeholder({ label, className, dark }: { label: string; className?: string; dark?: boolean }) {
@@ -16,10 +17,6 @@ export function Placeholder({ label, className, dark }: { label: string; classNa
   );
 }
 
-export function Monogram({ className }: { className?: string }) {
-  return (
-    <span className={cn("font-serif font-medium leading-none tracking-tighter", className)} aria-hidden>
-      ÆR
-    </span>
-  );
+export function Logo({ className }: { className?: string }) {
+  return <img src={logoAsset.url} alt="Les Parisii" className={cn("w-auto", className)} />;
 }

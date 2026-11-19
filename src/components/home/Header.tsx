@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import { Monogram } from "./Placeholder";
+import { Logo } from "./Placeholder";
 
 const NAV = ["La Casquette", "E-Boutique", "Les Parisii", "Manifeste"];
 
@@ -9,9 +9,8 @@ export function Header() {
   return (
     <header className="mx-auto max-w-7xl px-4 pt-6 md:px-6">
       <div className="flex items-end justify-between pb-3">
-        <a href="/" className="flex flex-col items-center" aria-label="Les Parisii — accueil">
-          <Monogram className="text-5xl md:text-6xl" />
-          <span className="caption mt-1 text-sm">Les Parisii</span>
+        <a href="/" aria-label="Les Parisii — accueil">
+          <Logo className="h-[60px] md:h-20" />
         </a>
         <nav className="hidden gap-8 pb-1 md:flex" aria-label="Menu principal">
           {NAV.map((n) => (

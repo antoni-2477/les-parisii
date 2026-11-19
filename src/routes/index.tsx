@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Instagram } from "lucide-react";
 import { Header } from "@/components/home/Header";
-import { Monogram, Placeholder } from "@/components/home/Placeholder";
+import { Logo, Placeholder } from "@/components/home/Placeholder";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -106,7 +106,7 @@ function Index() {
 
       <footer className="mx-auto max-w-7xl px-4 pb-10 md:px-6">
         <div className="flex items-center justify-between border-t border-border pt-5">
-          <Monogram className="text-2xl" />
+          <Logo className="h-10" />
           <div className="flex items-center gap-4">
             <a href="#" aria-label="Instagram"><Instagram className="size-5" strokeWidth={1.5} /></a>
             <a href="#" aria-label="Spotify" className="caption">Spotify</a>
