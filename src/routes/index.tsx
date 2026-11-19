@@ -48,7 +48,7 @@ function Index() {
         <section className="relative grid min-h-[480px] overflow-hidden bg-hero-overlay text-primary-foreground md:grid-cols-2">
           <img src={heroAsset.url} alt="Sami et Maëlle dans la ligne 7 du métro" className="absolute inset-0 h-full w-full object-cover object-right" />
           <div className="relative z-10 flex flex-col justify-center gap-6 bg-hero-overlay/60 p-8 md:bg-transparent md:p-14">
-            <h1 className="text-5xl leading-[1.05] md:text-6xl">Paris se porte<br />tous les jours.</h1>
+            <h1 className="text-5xl leading-[1.05] md:text-6xl">Paris se porte<br />{"\u00a0 \u00a0 \u00a0 \u00a0 \u00a0"}tous les jours.</h1>
             <p className="text-lg italic md:text-xl">
               Paris se vit, elle ne se joue pas.<br />Une ville monde, intime et toujours en mouvement.
             </p>
