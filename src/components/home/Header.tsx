@@ -7,10 +7,10 @@ const NAV = ["La Casquette", "E-Boutique", "Les Parisii", "Manifeste"];
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="mx-auto max-w-7xl px-4 pt-6 md:px-6">
-      <div className="flex items-end justify-between pb-3">
+    <header className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-10">
+      <div className="flex items-end justify-between pb-5">
         <a href="/" aria-label="Les Parisii — accueil">
-          <Logo className="h-[60px] md:h-20" />
+          <Logo className="h-20 md:h-[120px]" />
         </a>
         <nav className="hidden gap-8 pb-1 md:flex" aria-label="Menu principal">
           {NAV.map((n) => (
