@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { authHead, safeDashboardRedirect } from "@/lib/auth";
-export const Route = createFileRoute("/auth/callback")({ head: () => authHead("Confirmation de connexion", "Confirmation de votre connexion Les Parisii."), component: Callback });
+export const Route = createFileRoute("/auth/callback")({ staticData: { sitemap: false }, head: () => authHead("Confirmation de connexion", "Confirmation de votre connexion Les Parisii."), component: Callback });
 function Callback() {
   const navigate = useNavigate(); const [failed, setFailed] = useState(false);
   useEffect(() => {

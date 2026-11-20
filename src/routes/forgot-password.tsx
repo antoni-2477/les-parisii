@@ -5,7 +5,7 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authError, authHead } from "@/lib/auth";
-export const Route = createFileRoute("/forgot-password")({ head: () => authHead("Mot de passe oublié", "Recevez un lien pour retrouver votre compte Les Parisii."), component: ForgotPassword });
+export const Route = createFileRoute("/forgot-password")({ staticData: { sitemap: false }, head: () => authHead("Mot de passe oublié", "Recevez un lien pour retrouver votre compte Les Parisii."), component: ForgotPassword });
 function ForgotPassword() {
   const [busy, setBusy] = useState(false); const [message, setMessage] = useState(""); const [error, setError] = useState("");
   async function submit(e: FormEvent<HTMLFormElement>) {

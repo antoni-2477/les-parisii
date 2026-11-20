@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://hassle-free-ai-hub.lovable.app/sitemap.xml

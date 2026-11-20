@@ -1,2 +1,2 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-export const Route = createFileRoute("/_authenticated/dashboard")({ component: Outlet });
+export const Route = createFileRoute("/_authenticated/dashboard")({ staticData: { sitemap: false }, component: Outlet });

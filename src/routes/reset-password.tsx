@@ -6,7 +6,7 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authError, authHead } from "@/lib/auth";
-export const Route = createFileRoute("/reset-password")({ head: () => authHead("Nouveau mot de passe", "Définissez un nouveau mot de passe pour votre compte Les Parisii."), component: ResetPassword });
+export const Route = createFileRoute("/reset-password")({ staticData: { sitemap: false }, head: () => authHead("Nouveau mot de passe", "Définissez un nouveau mot de passe pour votre compte Les Parisii."), component: ResetPassword });
 function ResetPassword() {
   const { user, loading, recovery } = useAuth(); const navigate = useNavigate();
   const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [done, setDone] = useState(false);

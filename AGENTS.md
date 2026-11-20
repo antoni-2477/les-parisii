@@ -34,3 +34,4 @@ use the editor.
 - Confirmed product facts live in src/lib/product.ts and have focused tests; checkout uses embedded built-in Stripe sessions created server-side from those facts, never client-supplied prices.
 - All dashboard routes belong under the client-only _authenticated gate, which validates getUser and redirects to /login; private server handlers must independently authenticate callers.
 - AuthProvider owns the only session listener and recovery-session marker; auth accounts do not populate the unrelated public.users table.
+- Sitemap: each route declares staticData.sitemap; /sitemap.xml is generated from the router so public pages are never forgotten.

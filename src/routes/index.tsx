@@ -12,7 +12,7 @@ import feteAsset from "@/assets/gallery-fete-mansart.jpg.asset.json";
 import veloAsset from "@/assets/gallery-karim-velo.jpg.asset.json";
 import capAsset from "@/assets/cap-navy-b.png.asset.json";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Les Parisii — La casquette parisienne, 45 €" },

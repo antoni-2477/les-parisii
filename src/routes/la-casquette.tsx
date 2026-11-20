@@ -8,7 +8,7 @@ import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { capProduct } from "@/lib/product";
 
-export const Route = createFileRoute("/la-casquette")({
+export const Route = createFileRoute("/la-casquette")({ staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "La Casquette Les Parisii — Bleu marine · 45 €" },
     { name: "description", content: "La Casquette Les Parisii en coton, bleu marine et monogramme blanc brodé. Sous-visière rouge, taille ajustable. Découvrez ses quatre vues." },

@@ -15,6 +15,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CommandeConfirmationRouteImport } from './routes/commande/confirmation'
@@ -49,6 +50,11 @@ const LoginRoute = LoginRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/la-casquette': typeof LaCasquetteRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/la-casquette': typeof LaCasquetteRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/la-casquette': typeof LaCasquetteRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/login'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/login'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/auth/callback'
     | '/commande/confirmation'
     | '/dashboard/$'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/login'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/_authenticated/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
@@ -174,6 +186,7 @@ export interface RootRouteChildren {
   LaCasquetteRoute: typeof LaCasquetteRoute
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CommandeConfirmationRoute: typeof CommandeConfirmationRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -302,6 +322,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaCasquetteRoute: LaCasquetteRoute,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CommandeConfirmationRoute: CommandeConfirmationRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

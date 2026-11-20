@@ -7,7 +7,7 @@ import { capProduct } from "@/lib/product";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { getOrderSummary } from "@/utils/payments.functions";
 
-export const Route = createFileRoute("/commande/confirmation")({
+export const Route = createFileRoute("/commande/confirmation")({ staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): { session_id?: string } => (typeof s["session_id"] === "string" ? { session_id: s["session_id"] } : {}),
   head: () => ({ meta: [
     { title: "Merci pour votre commande — Les Parisii" },

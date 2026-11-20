@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authError, authHead, safeDashboardRedirect } from "@/lib/auth";
 
-export const Route = createFileRoute("/login")({
+export const Route = createFileRoute("/login")({ staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>) => ({ redirect: safeDashboardRedirect(search["redirect"]) }),
   head: () => authHead("Connexion et inscription", "Connectez-vous ou créez votre compte Les Parisii."),
   component: Login,

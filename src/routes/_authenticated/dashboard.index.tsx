@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { authHead } from "@/lib/auth";
 
-export const Route = createFileRoute("/_authenticated/dashboard/")({
+export const Route = createFileRoute("/_authenticated/dashboard/")({ staticData: { sitemap: false },
   head: () => authHead("Mon compte", "Votre espace personnel Les Parisii."),
   component: Dashboard,
 });
