@@ -1,0 +1,69 @@
+import { createServerFn } from "@tanstack/react-start";
+import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+import { capProduct } from "@/lib/product";
+
+const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
+
+export const createCheckoutSession = createServerFn({ method: "POST" })
+  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv }) => {
+    if (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > capProduct.maxQuantity) throw new Error("Quantité invalide");
+    if (!isEnv(data.environment)) throw new Error("Environnement invalide");
+    if (typeof data.returnUrl !== "string" || !/^https?:\/\//.test(data.returnUrl)) throw new Error("URL invalide");
+    return data;
+  })
+  .handler(async ({ data }): Promise<{ clientSecret: string } | { error: string }> => {
+    try {
+      const stripe = createStripeClient(data.environment);
+      const prices = await stripe.prices.list({ lookup_keys: [capProduct.priceId] });
+      const price = prices.data[0];
+      if (!price) return { error: "Produit introuvable" };
+      const session = await stripe.checkout.sessions.create({
+        line_items: [{ price: price.id, quantity: data.quantity }],
+        mode: "payment",
+        ui_mode: "embedded_page",
+        locale: "fr",
+        return_url: data.returnUrl,
+        automatic_tax: { enabled: true },
+        shipping_address_collection: { allowed_countries: [...capProduct.shippingCountries] },
+        payment_intent_data: { description: capProduct.name },
+        metadata: { managed_payments: "false" },
+      });
+      return { clientSecret: session.client_secret ?? "" };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
+
+export type OrderSummary = {
+  paid: boolean;
+  quantity: number;
+  total: number;
+  currency: string;
+  name: string | null;
+  address: string[];
+};
+
+export const getOrderSummary = createServerFn({ method: "POST" })
+  .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
+    if (!/^cs_[a-zA-Z0-9_]+$/.test(data.sessionId)) throw new Error("Commande invalide");
+    if (!isEnv(data.environment)) throw new Error("Environnement invalide");
+    return data;
+  })
+  .handler(async ({ data }): Promise<OrderSummary | { error: string }> => {
+    try {
+      const stripe = createStripeClient(data.environment);
+      const s = await stripe.checkout.sessions.retrieve(data.sessionId, { expand: ["line_items"] });
+      const ship = s.collected_information?.shipping_details;
+      const a = ship?.address;
+      return {
+        paid: s.payment_status !== "unpaid",
+        quantity: s.line_items?.data[0]?.quantity ?? 1,
+        total: (s.amount_total ?? 0) / 100,
+        currency: s.currency ?? "eur",
+        name: ship?.name ?? null,
+        address: a ? [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" ")].filter((x): x is string => !!x) : [],
+      };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });

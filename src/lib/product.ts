@@ -1,6 +1,9 @@
 export const capProduct = {
   name: "La Casquette Les Parisii",
   price: 45,
+  priceId: "la_casquette_unit",
+  maxQuantity: 5,
+  shippingCountries: ["FR"] as const,
   cottonPercent: 100,
   dispatchMinHours: 48,
   dispatchMaxHours: 72,

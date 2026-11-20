@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, RotateCcw, ShoppingBag, Truck } from "lucide-react";
+import { ArrowLeft, RotateCcw, Truck } from "lucide-react";
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import { ProductGallery } from "@/components/product/ProductGallery";
-import { Button } from "@/components/ui/button";
+import { CapCheckout } from "@/components/product/CapCheckout";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { capProduct } from "@/lib/product";
 
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/la-casquette")({
 function ProductPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <PaymentTestModeBanner />
       <Header />
       <main className="mx-auto max-w-7xl px-4 pb-14 md:px-6">
         <nav aria-label="Fil d’Ariane" className="flex items-center gap-3 border-t border-border py-5 text-sm text-muted-foreground">
@@ -39,8 +41,7 @@ function ProductPage() {
               <dt className="text-muted-foreground">Coloris</dt><dd>Bleu marine · sous-visière rouge</dd>
               <dt className="text-muted-foreground">Taille</dt><dd>Unique, ajustable</dd>
             </dl>
-            <Button disabled className="mt-6 h-12 w-full rounded-none font-caption text-base uppercase shadow-none"><ShoppingBag />Ajouter au panier</Button>
-            <p className="mt-2 text-center text-sm text-muted-foreground">La commande en ligne sera disponible prochainement.</p>
+            <CapCheckout />
             <div className="my-7 grid gap-3 text-sm">
               <p className="flex items-center gap-3"><Truck className="size-4 shrink-0" strokeWidth={1.25} />Expédition sous {capProduct.dispatchMinHours}–{capProduct.dispatchMaxHours} h</p>
               <p className="flex items-center gap-3"><RotateCcw className="size-4 shrink-0" strokeWidth={1.25} />Retours offerts sous {capProduct.freeReturnDays} jours</p>
