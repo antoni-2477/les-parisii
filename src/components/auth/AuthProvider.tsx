@@ -15,6 +15,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   useEffect(() => {
     let active = true;
+    const recoveryLink = new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
     const validate = async () => {
       const { data } = await supabase.auth.getUser();
       if (!active) return;
@@ -23,7 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     };
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" && session?.user) sessionStorage.setItem("parisii-recovery", session.user.id);
+      if ((event === "PASSWORD_RECOVERY" || (event === "INITIAL_SESSION" && recoveryLink)) && session?.user) sessionStorage.setItem("parisii-recovery", session.user.id);
       if (event === "SIGNED_OUT" || event === "USER_UPDATED") sessionStorage.removeItem("parisii-recovery");
       // Auth calls must run outside the auth listener's lock.
       setTimeout(() => {

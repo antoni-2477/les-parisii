@@ -3,10 +3,11 @@ import { safeDashboardRedirect } from "@/lib/auth";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getUser: vi.fn() } } }));
 import { supabase } from "@/integrations/supabase/client";
 import { Route } from "@/routes/_authenticated/route";
+import { AuthSessionMissingError } from "@supabase/supabase-js";
 
 describe("Dashboard access", () => {
   it("redirects signed-out visitors to /login from all dashboard paths", async () => {
-    vi.mocked(supabase.auth.getUser).mockResolvedValue({ data: { user: null }, error: null } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({ data: { user: null }, error: new AuthSessionMissingError() });
     const guard = Route.options.beforeLoad;
     if (typeof guard !== "function") throw new Error("Missing guard");
     for (const href of ["/dashboard", "/dashboard/orders", "/dashboard/orders/123"]) {
