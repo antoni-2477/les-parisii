@@ -174,3 +174,8 @@
   letter-spacing: 0.04em;
   font-size: 0.8rem;
 }
+
+:root { --google-background: #FFFFFF; --google-border: #747775; --google-text: #1F1F1F; }
+.dark { --google-background: #131314; --google-border: #8E918F; --google-text: #E3E3E3; }
+.google-sign-in { background: var(--google-background); border-color: var(--google-border); color: var(--google-text); font-family: Arial, sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; }
+.google-sign-in:hover { background: var(--google-background); }

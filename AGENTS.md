@@ -32,3 +32,5 @@ use the editor.
 - Home page sections live in src/components/home/; image slots use the Placeholder component so real photos can be swapped in one place.
 - Product pages use separate leaf routes and a reusable gallery under src/components/product/; this keeps photo interactions isolated from page content.
 - Confirmed product facts live in src/lib/product.ts and have focused tests; commerce controls remain disabled until a real checkout is connected.
+- All dashboard routes belong under the client-only _authenticated gate, which validates getUser and redirects to /login; private server handlers must independently authenticate callers.
+- AuthProvider owns the only session listener and recovery-session marker; auth accounts do not populate the unrelated public.users table.
