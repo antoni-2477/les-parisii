@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/home/Footer";
 import { Header } from "@/components/home/Header";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
-import territoireAsset from "@/assets/card-territoire.jpg.asset.json";
+import territoireAsset from "@/assets/card-territoire-nb.png.asset.json";
 import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
 import toitsAsset from "@/assets/card-toits-paris.jpg.asset.json";
 import duoAsset from "@/assets/gallery-maelle-emma.jpg.asset.json";
