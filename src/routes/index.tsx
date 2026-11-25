@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/home/Footer";
 import { Header } from "@/components/home/Header";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
-import territoireAsset from "@/assets/card-territoire-nb.png.asset.json";
+import territoireAsset from "@/assets/card-carte-livre.png.asset.json";
 import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
 import toitsAsset from "@/assets/card-toits-paris.jpg.asset.json";
 import duoAsset from "@/assets/gallery-maelle-emma.jpg.asset.json";
@@ -35,7 +35,7 @@ const gallery = [
 ];
 
 const cards = [
-  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne du territoire des Parisii", src: territoireAsset.url, zoom: true },
+  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne du territoire des Parisii", src: territoireAsset.url },
   { t: "Paris en cinq lettres", d: "Du premier trait de crayon à la broderie", img: "Dessin du monogramme Les Parisii", src: dessinAsset.url },
   { t: "Paris, à force d'y vivre", d: "Une ville qui nous inspire et où l'on se sent chez nous.", img: "Toits de Paris", src: toitsAsset.url },
 ];
