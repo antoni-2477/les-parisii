@@ -35,7 +35,7 @@ const gallery = [
 ];
 
 const cards = [
-  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne du territoire des Parisii", src: territoireAsset.url },
+  { t: "Avant Paris, les Parisii", d: "Le peuple qui a donné son nom à la ville et inspiré le nôtre.", img: "Carte ancienne du territoire des Parisii", src: territoireAsset.url, link: "/les-parisii" },
   { t: "Paris en cinq lettres", d: "Du premier trait de crayon à la broderie", img: "Dessin du monogramme Les Parisii", src: dessinAsset.url },
   { t: "Paris, à force d'y vivre", d: "Une ville qui nous inspire et où l'on se sent chez nous.", img: "Toits de Paris", src: toitsAsset.url },
 ];
@@ -101,7 +101,7 @@ function Index() {
           <h2 className="mb-6 text-5xl md:px-8">Les Parisii</h2>
           <div className="grid gap-8 md:grid-cols-3 md:gap-5">
             {cards.map((c) => (
-              <a key={c.t} href="#" className="group block">
+              <a key={c.t} href={"link" in c ? c.link : "#"} className="group block">
                 <div className="aspect-[16/9] w-full overflow-hidden">
                   <img src={c.src} alt={c.img} loading="lazy" className={`h-full w-full object-cover${"zoom" in c && c.zoom ? " scale-[1.15]" : ""}`} />
                 </div>
