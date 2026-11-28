@@ -18,7 +18,7 @@ export function Header() {
         </a>
         <nav className="hidden gap-8 pb-1 md:flex" aria-label="Menu principal">
           {NAV.map((n) => (
-            n === "La Casquette" || n === "Les Parisii" ? <Link key={n} to={n === "La Casquette" ? "/la-casquette" : "/les-parisii"} className="text-sm font-medium uppercase hover:opacity-60">{n}</Link> : <a key={n} href="#" className="text-sm font-medium uppercase tracking-tight hover:opacity-60">
+            n !== "E-Boutique" ? <Link key={n} to={n === "La Casquette" ? "/la-casquette" : n === "Les Parisii" ? "/les-parisii" : "/manifeste"} className="text-sm font-medium uppercase hover:opacity-60">{n}</Link> : <a key={n} href="#" className="text-sm font-medium uppercase tracking-tight hover:opacity-60">
               {n}
             </a>
           ))}
@@ -35,7 +35,7 @@ export function Header() {
       {open && (
         <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label="Menu mobile">
           {NAV.map((n) => (
-            n === "La Casquette" || n === "Les Parisii" ? <Link key={n} to={n === "La Casquette" ? "/la-casquette" : "/les-parisii"} onClick={() => setOpen(false)} className="text-base font-medium uppercase">{n}</Link> : <a key={n} href="#" className="text-base font-medium uppercase">{n}</a>
+            n !== "E-Boutique" ? <Link key={n} to={n === "La Casquette" ? "/la-casquette" : n === "Les Parisii" ? "/les-parisii" : "/manifeste"} onClick={() => setOpen(false)} className="text-base font-medium uppercase">{n}</Link> : <a key={n} href="#" className="text-base font-medium uppercase">{n}</a>
           ))}
         </nav>
       )}

@@ -92,7 +92,7 @@ function Index() {
           </blockquote>
           <div className="flex flex-col justify-center gap-3 md:pl-12">
             <p>Une communauté de Parisiens d'aujourd'hui.<br />Curieux, exigeants, ancrés dans leur ville.</p>
-            <a href="#" className={`${btnDark} w-fit`}>Lire le manifeste</a>
+            <Link to="/manifeste" className={`${btnDark} w-fit`}>Lire le manifeste</Link>
           </div>
         </section>
 

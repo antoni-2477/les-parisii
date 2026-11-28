@@ -7,6 +7,6 @@ import { sitemapStaticPaths } from "@/lib/sitemap";
 describe("sitemap", () => {
   it("lists only the public pages", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/la-casquette", "/les-parisii", "/paris-en-cinq-lettres"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/la-casquette", "/les-parisii", "/manifeste", "/paris-en-cinq-lettres"]);
   });
 });
