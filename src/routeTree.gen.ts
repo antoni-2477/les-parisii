@@ -15,6 +15,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
 import { Route as LesParisiiRouteImport } from './routes/les-parisii'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ParisEnCinqLettresRouteImport } from './routes/paris-en-cinq-lettres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
@@ -51,6 +52,11 @@ const LesParisiiRoute = LesParisiiRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParisEnCinqLettresRoute = ParisEnCinqLettresRouteImport.update({
+  id: '/paris-en-cinq-lettres',
+  path: '/paris-en-cinq-lettres',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
   '/login': typeof LoginRoute
+  '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
   '/login': typeof LoginRoute
+  '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
   '/login': typeof LoginRoute
+  '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/les-parisii'
     | '/login'
+    | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
     | '/dashboard'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/les-parisii'
     | '/login'
+    | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
     | '/auth/callback'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/la-casquette'
     | '/les-parisii'
     | '/login'
+    | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
     | '/_authenticated/dashboard'
@@ -198,6 +210,7 @@ export interface RootRouteChildren {
   LaCasquetteRoute: typeof LaCasquetteRoute
   LesParisiiRoute: typeof LesParisiiRoute
   LoginRoute: typeof LoginRoute
+  ParisEnCinqLettresRoute: typeof ParisEnCinqLettresRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
@@ -247,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paris-en-cinq-lettres': {
+      id: '/paris-en-cinq-lettres'
+      path: '/paris-en-cinq-lettres'
+      fullPath: '/paris-en-cinq-lettres'
+      preLoaderRoute: typeof ParisEnCinqLettresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -342,6 +362,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaCasquetteRoute: LaCasquetteRoute,
   LesParisiiRoute: LesParisiiRoute,
   LoginRoute: LoginRoute,
+  ParisEnCinqLettresRoute: ParisEnCinqLettresRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AuthCallbackRoute: AuthCallbackRoute,
