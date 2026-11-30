@@ -27,7 +27,10 @@ export type Database = {
           environment: string
           hors_stock: boolean
           id: string
+          order_number: number
           quantity: number
+          series_end: number | null
+          series_start: number | null
           shipped_at: string | null
           shipping_address: Json
           status: string
@@ -46,7 +49,10 @@ export type Database = {
           environment: string
           hors_stock?: boolean
           id?: string
+          order_number?: number
           quantity?: number
+          series_end?: number | null
+          series_start?: number | null
           shipped_at?: string | null
           shipping_address?: Json
           status?: string
@@ -65,7 +71,10 @@ export type Database = {
           environment?: string
           hors_stock?: boolean
           id?: string
+          order_number?: number
           quantity?: number
+          series_end?: number | null
+          series_start?: number | null
           shipped_at?: string | null
           shipping_address?: Json
           status?: string
@@ -178,6 +187,13 @@ export type Database = {
         Returns: boolean
       }
       sell_stock: { Args: { _product: string; _qty: number }; Returns: number }
+      sell_stock_numbered: {
+        Args: { _product: string; _qty: number }
+        Returns: {
+          first_no: number
+          last_no: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"

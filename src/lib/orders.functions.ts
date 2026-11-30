@@ -9,7 +9,7 @@ async function assertAdmin(c: Ctx) {
   if (!data) throw new Error("Accès réservé aux administrateurs");
 }
 
-export type AdminOrder = { id: string; created_at: string; environment: string; customer_email: string | null; customer_name: string | null; address: string[]; quantity: number; amount_total: number; currency: string; status: string; carrier: string | null; tracking_number: string | null; shipped_at: string | null; email_sent_at: string | null; hors_stock: boolean };
+export type AdminOrder = { id: string; created_at: string; environment: string; customer_email: string | null; customer_name: string | null; address: string[]; quantity: number; amount_total: number; currency: string; status: string; carrier: string | null; tracking_number: string | null; shipped_at: string | null; email_sent_at: string | null; hors_stock: boolean; order_number: number; series_start: number | null; series_end: number | null };
 
 export const listOrders = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -23,7 +23,7 @@ export const listOrders = createServerFn({ method: "GET" })
       id: r.id, created_at: r.created_at, environment: r.environment, customer_email: r.customer_email, customer_name: r.customer_name,
       address: Array.isArray(r.shipping_address) ? r.shipping_address.filter((x): x is string => typeof x === "string") : [],
       quantity: r.quantity, amount_total: r.amount_total, currency: r.currency, status: r.status, carrier: r.carrier,
-      tracking_number: r.tracking_number, shipped_at: r.shipped_at, email_sent_at: r.email_sent_at, hors_stock: r.hors_stock,
+      tracking_number: r.tracking_number, shipped_at: r.shipped_at, email_sent_at: r.email_sent_at, hors_stock: r.hors_stock, order_number: r.order_number, series_start: r.series_start, series_end: r.series_end,
     })) };
   });
 

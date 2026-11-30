@@ -3,11 +3,12 @@ import type { StripeEnv } from "./stripe.server";
 import { sendEmail } from "./email.server";
 import { confirmationEmail, shippedEmail, type Carrier, type OrderEmailData } from "./orders";
 
-type Row = { id: string; customer_email: string | null; customer_name: string | null; shipping_address: unknown; quantity: number; amount_total: number; currency: string; carrier: string | null; tracking_number: string | null };
+type Row = { id: string; customer_email: string | null; customer_name: string | null; shipping_address: unknown; quantity: number; amount_total: number; currency: string; carrier: string | null; tracking_number: string | null; order_number: number; series_start: number | null; series_end: number | null };
 
-const emailData = (r: Row): OrderEmailData => ({
+const emailData = (r: Row, total: number | null = null): OrderEmailData => ({
   customerName: r.customer_name, quantity: r.quantity, amountTotal: r.amount_total, currency: r.currency,
   address: Array.isArray(r.shipping_address) ? r.shipping_address.filter((x): x is string => typeof x === "string") : [],
+  orderNumber: r.order_number, seriesStart: r.series_start, seriesEnd: r.series_end, seriesTotal: total,
 });
 
 /** Inserts the order once; returns the new row, or null when it was already recorded. */
@@ -24,14 +25,26 @@ export async function recordOrder(s: { id: string; amount_total?: number | null;
   return data;
 }
 
-export async function markOutOfStock(id: string): Promise<void> {
-  const { error } = await supabaseAdmin.from("commandes").update({ hors_stock: true }).eq("id", id);
+/** Sells qty caps atomically and stores their series numbers on the order; flags hors_stock when none remain. */
+export async function sellForOrder(r: Row, productId: string): Promise<Row> {
+  const { data, error } = await supabaseAdmin.rpc("sell_stock_numbered", { _product: productId, _qty: r.quantity });
   if (error) throw new Error(error.message);
+  const sold = data?.[0];
+  const patch = sold ? { series_start: sold.first_no, series_end: sold.last_no } : { hors_stock: true };
+  if (!sold) console.error("Stock insuffisant pour la commande", r.id);
+  const { error: e2 } = await supabaseAdmin.from("commandes").update(patch).eq("id", r.id);
+  if (e2) throw new Error(e2.message);
+  return { ...r, series_start: sold?.first_no ?? null, series_end: sold?.last_no ?? null };
+}
+
+async function seriesTotal(): Promise<number | null> {
+  const { data } = await supabaseAdmin.from("stock").select("initial_quantity").limit(1).maybeSingle();
+  return data?.initial_quantity ?? null;
 }
 
 export async function sendConfirmation(r: Row): Promise<void> {
   if (!r.customer_email) return;
-  const { subject, html } = confirmationEmail(emailData(r));
+  const { subject, html } = confirmationEmail(emailData(r, await seriesTotal()));
   await sendEmail(r.customer_email, subject, html, `commande-confirmee-${r.id}`);
   await supabaseAdmin.from("commandes").update({ confirmation_sent_at: new Date().toISOString() }).eq("id", r.id);
 }
@@ -39,7 +52,7 @@ export async function sendConfirmation(r: Row): Promise<void> {
 export async function sendShipped(orderId: string): Promise<boolean> {
   const { data: r } = await supabaseAdmin.from("commandes").select("*").eq("id", orderId).maybeSingle();
   if (!r || !r.customer_email || !r.carrier || !r.tracking_number) return false;
-  const { subject, html } = shippedEmail(emailData(r), r.carrier as Carrier, r.tracking_number);
+  const { subject, html } = shippedEmail(emailData(r, await seriesTotal()), r.carrier as Carrier, r.tracking_number);
   try {
     await sendEmail(r.customer_email, subject, html, `colis-expedie-${r.id}-${r.tracking_number}`);
   } catch (e) {

@@ -43,6 +43,13 @@
       "when": 1796057258369,
       "tag": "0005_restrict_stock_public_read",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796057456032,
+      "tag": "0006_order_numbers_series",
+      "breakpoints": true
     }
   ]
 }

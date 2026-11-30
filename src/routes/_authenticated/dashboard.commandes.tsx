@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
-import { carriers, type Carrier } from "@/lib/orders";
+import { carriers, formatOrderNumber, seriesLabel, statusLabel, type Carrier } from "@/lib/orders";
+import { getStock } from "@/lib/waitlist.functions";
 import { listOrders, markShipped, resendShippedEmail, type AdminOrder } from "@/lib/orders.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/commandes")({ staticData: { sitemap: false },
@@ -31,7 +32,7 @@ function Orders() {
             <div role="tablist" className="mt-8 flex gap-6 border-b border-border">
               {(["a_expedier", "expediee"] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={`caption pb-3 ${tab === t ? "border-b-2 border-foreground" : "text-muted-foreground"}`}>
-                  {t === "a_expedier" ? "À expédier" : "Expédiées"} ({q.data.orders.filter((o) => o.status === t).length})
+                  {t === "a_expedier" ? "Payées" : "Expédiées"} ({q.data.orders.filter((o) => o.status === t).length})
                 </button>
               ))}
             </div>
@@ -46,6 +47,7 @@ function Orders() {
 }
 
 function OrderCard({ o }: { o: AdminOrder }) {
+  const seriesTotal = useQuery({ queryKey: ["stock"], queryFn: () => getStock() }).data?.initial;
   const qc = useQueryClient();
   const shipFn = useServerFn(markShipped);
   const resendFn = useServerFn(resendShippedEmail);
@@ -59,6 +61,7 @@ function OrderCard({ o }: { o: AdminOrder }) {
     <li className="border border-border bg-card p-5">
       <div className="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
+          <p className="caption text-muted-foreground">{formatOrderNumber(o.order_number)} · {statusLabel(o.status)}{o.series_start && o.series_end ? ` · ${seriesLabel(o.series_start, o.series_end, seriesTotal ?? o.series_end)}` : ""}</p>
           <p className="font-medium">{o.customer_name ?? "Client"} · <span className="break-all text-muted-foreground">{o.customer_email}</span></p>
           <p className="text-sm text-muted-foreground">{o.address.join(", ")}</p>
         </div>

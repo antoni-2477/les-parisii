@@ -23,3 +23,21 @@ describe("Shipping rules", () => {
     expect(e.html).toContain("https://www.laposte.fr/outils/suivre-vos-envois?code=6A1234");
   });
 });
+
+import { confirmationEmail, firstName, formatOrderNumber, seriesLabel } from "@/lib/orders";
+describe("Order confirmation", () => {
+  it("numbers caps in the series: 'Casquette 37 / 100'", () => {
+    expect(seriesLabel(37, 37, 100)).toBe("Casquette 37 / 100");
+    expect(seriesLabel(37, 39, 100)).toBe("Casquettes 37–39 / 100");
+  });
+  it("formats the order number", () => expect(formatOrderNumber(37)).toBe("LP-0037"));
+  it("greets by first name", () => {
+    expect(firstName(" Camille Durand ")).toBe("Camille");
+    expect(firstName(null)).toBeNull();
+  });
+  it("email carries first name, order number, series number, price, address and dispatch delay", () => {
+    const e = confirmationEmail({ customerName: "Camille Durand", quantity: 1, amountTotal: 4500, currency: "eur", address: ["12 rue de Lancry", "75010 Paris"], orderNumber: 37, seriesStart: 37, seriesEnd: 37, seriesTotal: 100 });
+    expect(e.subject).toBe("C'est payé · Casquette 37 / 100");
+    for (const t of ["Salut Camille.", "LP-0037", "37 / 100", "45,00", "12 rue de Lancry", "48 à 72 h"]) expect(e.html).toContain(t);
+  });
+});

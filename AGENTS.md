@@ -40,3 +40,4 @@ use the editor.
 - Admin role for the owner email is granted by an auth.users trigger after email confirmation.
 - Orders (commandes) are recorded once per Stripe session in the webhook (upsert ignoreDuplicates); stock, waitlist and the confirmation email run only on first insert so webhook retries never double-count.
 - Order and shipping emails go through the Resend connector gateway (src/lib/email.server.ts) from contact@lesparisii.com, as the owner chose; built from pure HTML builders in src/lib/orders.ts with escaped values.
+- Series numbers (commandes.series_start/end) are assigned by the atomic sell_stock_numbered RPC in the webhook, so no two caps share a number; status a_expedier is displayed "Payée" (not renamed, to keep existing rows valid).
