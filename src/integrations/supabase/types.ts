@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      commandes: {
+        Row: {
+          amount_total: number
+          carrier: string | null
+          confirmation_sent_at: string | null
+          created_at: string
+          currency: string
+          customer_email: string | null
+          customer_name: string | null
+          email_sent_at: string | null
+          environment: string
+          id: string
+          quantity: number
+          shipped_at: string | null
+          shipping_address: Json
+          status: string
+          stripe_session_id: string
+          tracking_number: string | null
+        }
+        Insert: {
+          amount_total?: number
+          carrier?: string | null
+          confirmation_sent_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_email?: string | null
+          customer_name?: string | null
+          email_sent_at?: string | null
+          environment: string
+          id?: string
+          quantity?: number
+          shipped_at?: string | null
+          shipping_address?: Json
+          status?: string
+          stripe_session_id: string
+          tracking_number?: string | null
+        }
+        Update: {
+          amount_total?: number
+          carrier?: string | null
+          confirmation_sent_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_email?: string | null
+          customer_name?: string | null
+          email_sent_at?: string | null
+          environment?: string
+          id?: string
+          quantity?: number
+          shipped_at?: string | null
+          shipping_address?: Json
+          status?: string
+          stripe_session_id?: string
+          tracking_number?: string | null
+        }
+        Relationships: []
+      }
       liste_attente: {
         Row: {
           created_at: string

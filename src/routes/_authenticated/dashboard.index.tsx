@@ -27,6 +27,7 @@ function Dashboard() {
   }
   return <AuthLayout title="Mon compte"><div className="border-y border-border py-6"><p className="caption mb-2">Adresse email</p><p className="break-all">{user.email}</p></div>
     <Link to="/dashboard/admin" className="mt-6 block underline">Administration</Link>
+    <Link to="/dashboard/commandes" className="mt-3 block underline">Commandes</Link>
     <Button onClick={() => void signOut()} disabled={busy} variant="outline" className="mt-8 h-11 w-full"><LogOut />Se déconnecter</Button>{error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
   </AuthLayout>;
 }

@@ -46,7 +46,8 @@ function Admin() {
         <div className="mt-2 flex gap-2"><Input id="stock-qty" type="number" min={0} value={qty} onChange={(e) => setQty(e.target.value)} /><Button type="submit" disabled={st.isPending || qty === ""}>Mettre à jour</Button></div>
         {st.isError && <p role="alert" className="mt-2 text-sm text-destructive">La mise à jour a échoué.</p>}
       </form>
-      <Link to="/dashboard" className="mt-6 inline-block underline">Retour à mon compte</Link>
+      <Link to="/dashboard/commandes" className="mt-6 block underline">Voir les commandes</Link>
+      <Link to="/dashboard" className="mt-3 inline-block underline">Retour à mon compte</Link>
     </AuthLayout>
   );
 }

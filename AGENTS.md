@@ -38,3 +38,5 @@ use the editor.
 - Waitlist (liste_attente) and stock are service-role-only tables; all access goes through src/lib/waitlist.functions.ts, admin functions check has_role via the caller's client. Emails are stored normalized (lowercase, trimmed) for dedupe.
 - Stock is decremented and buyers join the waitlist only in the verified Stripe webhook after payment; any future waitlist email must include /desinscription?token=<unsubscribe_token>.
 - Admin role for the owner email is granted by an auth.users trigger after email confirmation.
+- Orders (commandes) are recorded once per Stripe session in the webhook (upsert ignoreDuplicates); stock, waitlist and the confirmation email run only on first insert so webhook retries never double-count.
+- Order and shipping emails go through the Resend connector gateway (src/lib/email.server.ts) from contact@lesparisii.com, as the owner chose; built from pure HTML builders in src/lib/orders.ts with escaped values.
