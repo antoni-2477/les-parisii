@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import front from "@/assets/product-cap-front.jpg.asset.json";
+import front from "@/assets/product-cap-front-gris.png.asset.json";
 import profile from "@/assets/product-cap-profile.jpg.asset.json";
 import back from "@/assets/product-cap-back.jpg.asset.json";
 import inside from "@/assets/product-cap-inside.jpg.asset.json";
