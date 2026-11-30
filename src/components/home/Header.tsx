@@ -5,11 +5,20 @@ import { Logo } from "./Placeholder";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/button";
 
-const NAV = [
+type SubItem = { label: string; to?: "/les-parisii" | "/paris-en-cinq-lettres" };
+const NAV: { label: string; to: "/la-casquette" | "/les-parisii" | "/manifeste"; children?: SubItem[] }[] = [
   { label: "La Casquette", to: "/la-casquette" },
-  { label: "Les Parisii", to: "/les-parisii" },
+  {
+    label: "Les Parisii",
+    to: "/les-parisii",
+    children: [
+      { label: "Histoire", to: "/les-parisii" },
+      { label: "Monogramme", to: "/paris-en-cinq-lettres" },
+      { label: "Esprit" },
+    ],
+  },
   { label: "Manifeste", to: "/manifeste" },
-] as const;
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,9 +30,28 @@ export function Header() {
           <Logo className="h-20 md:h-[120px]" />
         </a>
         <nav className="hidden gap-10 pb-1 md:flex md:justify-self-center" aria-label="Menu principal">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="text-sm font-medium uppercase hover:opacity-60">{n.label}</Link>
-          ))}
+          {NAV.map((n) =>
+            n.children ? (
+              <div key={n.to} className="group relative">
+                <Link to={n.to} aria-haspopup="true" className="text-sm font-medium uppercase hover:opacity-60">{n.label}</Link>
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <ul className="min-w-44 border border-border bg-background py-2" aria-label={n.label}>
+                    {n.children.map((c) => (
+                      <li key={c.label}>
+                        {c.to ? (
+                          <Link to={c.to} className="block px-5 py-2 text-xs font-medium uppercase tracking-wider hover:bg-foreground/5">{c.label}</Link>
+                        ) : (
+                          <span aria-disabled="true" className="block cursor-default px-5 py-2 text-xs font-medium uppercase tracking-wider opacity-40">{c.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <Link key={n.to} to={n.to} className="text-sm font-medium uppercase hover:opacity-60">{n.label}</Link>
+            ),
+          )}
         </nav>
         <div className="flex items-center gap-5 pb-1 md:justify-self-end">
           <button aria-label="Rechercher"><Search className="size-5" strokeWidth={1.25} /></button>
@@ -37,7 +65,16 @@ export function Header() {
       {open && (
         <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label="Menu mobile">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-base font-medium uppercase">{n.label}</Link>
+            <div key={n.to} className="flex flex-col gap-3">
+              <Link to={n.to} onClick={() => setOpen(false)} className="text-base font-medium uppercase">{n.label}</Link>
+              {n.children?.map((c) =>
+                c.to ? (
+                  <Link key={c.label} to={c.to} onClick={() => setOpen(false)} className="pl-4 text-sm uppercase">{c.label}</Link>
+                ) : (
+                  <span key={c.label} aria-disabled="true" className="pl-4 text-sm uppercase opacity-40">{c.label}</span>
+                ),
+              )}
+            </div>
           ))}
         </nav>
       )}
