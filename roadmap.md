@@ -12,6 +12,7 @@
 
 Vérification restante : réception et ouverture des emails, et autorisation Google avec un compte réel, non exercées ici.
 # Commandes et expédition
+- [x] Notifications privées de vente et alertes uniques à 10 et 0 casquettes.
 - [x] Enregistrer les commandes payées et envoyer la confirmation (Resend, contact@lesparisii.com).
 - [x] Page Commandes : numéro de suivi, transporteur, « Marquer comme expédiée » + email « Ta casquette est partie ».
 - [ ] Vérifier lesparisii.com dans Resend (en attente du propriétaire) puis tester un envoi réel.

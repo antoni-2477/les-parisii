@@ -27,6 +27,10 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
               const email = waitlistEmailFromCheckout({ ...s, payment_status: "paid" });
               if (email) await addToWaitlist(email, "achat");
               try { await sendConfirmation(order); } catch (e) { console.error("Confirmation email failed", s.id, e); }
+              try {
+                const { notifyOwnerOfSale } = await import("@/lib/owner-notifications.server");
+                await notifyOwnerOfSale(order, s.collected_information?.shipping_details?.address?.city ?? null);
+              } catch (e) { console.error("Owner notifications failed", s.id, e); }
             }
           }
           else if (event.type === "checkout.session.async_payment_failed") console.log("Paiement différé échoué", s.id, env);

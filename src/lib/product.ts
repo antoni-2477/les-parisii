@@ -11,3 +11,6 @@ export const capProduct = {
   dispatchMaxHours: 72,
   freeReturnDays: 14,
 };
+
+export const OWNER_EMAIL = "contact@lesparisii.com";
+export const LOW_STOCK_THRESHOLD = 10;

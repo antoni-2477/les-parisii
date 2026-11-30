@@ -109,21 +109,27 @@ export type Database = {
       }
       stock: {
         Row: {
+          empty_alert_sent_at: string | null
           initial_quantity: number
+          low_alert_sent_at: string | null
           product_id: string
           quantity: number
           sold: number
           updated_at: string
         }
         Insert: {
+          empty_alert_sent_at?: string | null
           initial_quantity?: number
+          low_alert_sent_at?: string | null
           product_id: string
           quantity?: number
           sold?: number
           updated_at?: string
         }
         Update: {
+          empty_alert_sent_at?: string | null
           initial_quantity?: number
+          low_alert_sent_at?: string | null
           product_id?: string
           quantity?: number
           sold?: number
@@ -175,6 +181,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_stock_alerts: {
+        Args: { _product: string }
+        Returns: {
+          alert_key: string
+          alert_kind: string
+          remaining: number
+        }[]
+      }
       decrement_stock: {
         Args: { _product: string; _qty: number }
         Returns: number

@@ -71,3 +71,15 @@ export function shippedEmail(o: OrderEmailData, carrier: Carrier, number: string
 <a href="${esc(url)}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:14px 28px;margin-top:16px">Suivre le colis</a>`;
   return { subject: "Ta casquette est partie", html: layout("Ta casquette est partie. Elle file vers toi.", o, `Retours offerts sous ${capProduct.freeReturnDays} jours.`, extra) };
 }
+
+function ownerEmail(subject: string, text: string) {
+  return { subject, html: `<!doctype html><html lang="fr"><body style="margin:0;background:#ffffff;color:#000000;font-family:Georgia,serif"><div style="max-width:560px;margin:auto;padding:32px"><img src="${LOGO}" alt="Les Parisii" height="64"><p>${esc(text)}</p></div></body></html>` };
+}
+
+export function saleAlertEmail(o: { customerName: string | null; city: string | null; seriesStart: number | null; seriesEnd: number | null; total: number; remaining: number }) {
+  const series = o.seriesStart !== null && o.seriesEnd !== null ? seriesLabel(o.seriesStart, o.seriesEnd, o.total) : "Commande hors stock";
+  return ownerEmail(`Vente · ${series}`, `${firstName(o.customerName) ?? "Client"} · ${o.city?.trim() || "Ville non renseignée"} · ${series} · Reste ${o.remaining}.`);
+}
+
+export const lowStockEmail = (remaining: number) => ownerEmail(`Plus que ${remaining} casquettes en stock`, `Série ${capProduct.series} · Reste ${remaining}.`);
+export const soldOutEmail = () => ownerEmail(`Série ${capProduct.series} épuisée`, "Stock restant : 0.");
