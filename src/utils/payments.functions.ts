@@ -5,14 +5,18 @@ import { capProduct } from "@/lib/product";
 const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
 
 export const createCheckoutSession = createServerFn({ method: "POST" })
-  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv }) => {
+  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv; notify: boolean }) => {
     if (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > capProduct.maxQuantity) throw new Error("Quantité invalide");
     if (!isEnv(data.environment)) throw new Error("Environnement invalide");
+    if (typeof data.notify !== "boolean") throw new Error("Choix invalide");
     if (typeof data.returnUrl !== "string" || !/^https?:\/\//.test(data.returnUrl)) throw new Error("URL invalide");
     return data;
   })
   .handler(async ({ data }): Promise<{ clientSecret: string } | { error: string }> => {
     try {
+      const { readStock } = await import("@/lib/waitlist.server");
+      const stock = await readStock();
+      if (stock < data.quantity) return { error: stock === 0 ? "La casquette est épuisée" : `Il reste seulement ${stock} casquette(s)` };
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [capProduct.priceId] });
       const price = prices.data[0];
@@ -26,7 +30,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         automatic_tax: { enabled: true },
         shipping_address_collection: { allowed_countries: [...capProduct.shippingCountries] },
         payment_intent_data: { description: capProduct.name },
-        metadata: { managed_payments: "false" },
+        metadata: { managed_payments: "false", notify: data.notify ? "1" : "0" },
       });
       return { clientSecret: session.client_secret ?? "" };
     } catch (error) {

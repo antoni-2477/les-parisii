@@ -1,6 +1,7 @@
 export const capProduct = {
   name: "La Casquette Les Parisii",
   price: 45,
+  productId: "la_casquette",
   priceId: "la_casquette_unit",
   maxQuantity: 5,
   shippingCountries: ["FR"] as const,

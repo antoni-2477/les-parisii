@@ -8,6 +8,20 @@
       "when": 1795166424802,
       "tag": "0000_create_users",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796050846878,
+      "tag": "0001_liste_attente_stock_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796050889596,
+      "tag": "0002_admin_auto_role",
+      "breakpoints": true
     }
   ]
 }

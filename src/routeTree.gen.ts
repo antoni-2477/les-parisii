@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as DesinscriptionRouteImport } from './routes/desinscription'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
 import { Route as LesParisiiRouteImport } from './routes/les-parisii'
@@ -24,6 +25,7 @@ import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CommandeConfirmationRouteImport } from './routes/commande/confirmation'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardSplatRouteImport } from './routes/_authenticated/dashboard.$'
+import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -33,6 +35,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesinscriptionRoute = DesinscriptionRouteImport.update({
+  id: '/desinscription',
+  path: '/desinscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -102,6 +109,12 @@ const AuthenticatedDashboardSplatRoute =
     path: '/$',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardAdminRoute =
+  AuthenticatedDashboardAdminRouteImport.update({
+    id: '/admin',
+    path: '/admin',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -111,6 +124,7 @@ const ApiPublicPaymentsWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
@@ -123,11 +137,13 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
+  '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
@@ -139,6 +155,7 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
+  '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -146,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
@@ -158,6 +176,7 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/_authenticated/dashboard/$': typeof AuthenticatedDashboardSplatRoute
+  '/_authenticated/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -165,6 +184,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
@@ -177,11 +197,13 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/commande/confirmation'
     | '/dashboard/$'
+    | '/dashboard/admin'
     | '/dashboard/'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
@@ -193,12 +215,14 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/commande/confirmation'
     | '/dashboard/$'
+    | '/dashboard/admin'
     | '/dashboard'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
@@ -211,6 +235,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/commande/confirmation'
     | '/_authenticated/dashboard/$'
+    | '/_authenticated/dashboard/admin'
     | '/_authenticated/dashboard/'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
@@ -218,6 +243,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  DesinscriptionRoute: typeof DesinscriptionRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LaCasquetteRoute: typeof LaCasquetteRoute
   LesParisiiRoute: typeof LesParisiiRoute
@@ -245,6 +271,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desinscription': {
+      id: '/desinscription'
+      path: '/desinscription'
+      fullPath: '/desinscription'
+      preLoaderRoute: typeof DesinscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -338,6 +371,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardSplatRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/admin': {
+      id: '/_authenticated/dashboard/admin'
+      path: '/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -350,12 +390,14 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardSplatRoute: typeof AuthenticatedDashboardSplatRoute
+  AuthenticatedDashboardAdminRoute: typeof AuthenticatedDashboardAdminRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
 }
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardSplatRoute: AuthenticatedDashboardSplatRoute,
+    AuthenticatedDashboardAdminRoute: AuthenticatedDashboardAdminRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   }
 
@@ -378,6 +420,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  DesinscriptionRoute: DesinscriptionRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LaCasquetteRoute: LaCasquetteRoute,
   LesParisiiRoute: LesParisiiRoute,

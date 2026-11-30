@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { waitlistEmailFromCheckout } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/api/public/payments/webhook")({ staticData: { sitemap: false },
   server: {
@@ -11,8 +12,16 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
         try {
           const event = await verifyWebhook(request, env);
           const s = event.data.object;
-          if (event.type === "checkout.session.completed" && s.payment_status !== "unpaid") console.log("Commande payée", s.id, env);
-          else if (event.type === "checkout.session.async_payment_succeeded") console.log("Paiement différé confirmé", s.id, env);
+          const paidNow = (event.type === "checkout.session.completed" && s.payment_status !== "unpaid") || event.type === "checkout.session.async_payment_succeeded";
+          if (paidNow) {
+            console.log("Commande payée", s.id, env);
+            const { decrementStock, addToWaitlist } = await import("@/lib/waitlist.server");
+            const { createStripeClient } = await import("@/lib/stripe.server");
+            const items = await createStripeClient(env).checkout.sessions.listLineItems(s.id);
+            await decrementStock(items.data.reduce((n, i) => n + (i.quantity ?? 0), 0));
+            const email = waitlistEmailFromCheckout({ ...s, payment_status: "paid" });
+            if (email) await addToWaitlist(email, "achat");
+          }
           else if (event.type === "checkout.session.async_payment_failed") console.log("Paiement différé échoué", s.id, env);
           return Response.json({ received: true });
         } catch (e) {

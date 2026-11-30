@@ -35,3 +35,6 @@ use the editor.
 - All dashboard routes belong under the client-only _authenticated gate, which validates getUser and redirects to /login; private server handlers must independently authenticate callers.
 - AuthProvider owns the only session listener and recovery-session marker; auth accounts do not populate the unrelated public.users table.
 - Sitemap: each route declares staticData.sitemap; /sitemap.xml is generated from the router so public pages are never forgotten.
+- Waitlist (liste_attente) and stock are service-role-only tables; all access goes through src/lib/waitlist.functions.ts, admin functions check has_role via the caller's client. Emails are stored normalized (lowercase, trimmed) for dedupe.
+- Stock is decremented and buyers join the waitlist only in the verified Stripe webhook after payment; any future waitlist email must include /desinscription?token=<unsubscribe_token>.
+- Admin role for the owner email is granted by an auth.users trigger after email confirmation.

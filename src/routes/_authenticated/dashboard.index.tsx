@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { LogOut } from "lucide-react";
@@ -26,6 +26,7 @@ function Dashboard() {
     await navigate({ to: "/login", search: { redirect: "/dashboard" }, replace: true });
   }
   return <AuthLayout title="Mon compte"><div className="border-y border-border py-6"><p className="caption mb-2">Adresse email</p><p className="break-all">{user.email}</p></div>
+    <Link to="/dashboard/admin" className="mt-6 block underline">Administration</Link>
     <Button onClick={() => void signOut()} disabled={busy} variant="outline" className="mt-8 h-11 w-full"><LogOut />Se déconnecter</Button>{error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
   </AuthLayout>;
 }
