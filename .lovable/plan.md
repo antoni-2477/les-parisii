@@ -13,7 +13,7 @@
 - RGPD : chaque inscrit reçoit un lien personnel de désinscription ; une page « Vous êtes désinscrit » le retire de la liste. Ce lien sera prêt à être mis dans les futurs emails (l'envoi d'emails lui-même n'est pas construit maintenant : il faudra un domaine email vérifié).
 
 ## Stock
-- Une quantité en stock gérée dans la base, modifiable depuis la page Administration ; elle baisse automatiquement à chaque commande payée. À 0, la page passe en « Épuisé ».
+- Stock de départ : **100 casquettes**. Une quantité gérée dans la base, modifiable depuis la page Administration ; elle baisse automatiquement à chaque commande payée. À 0, la page passe en « Épuisé ».
 
 ## Détails techniques
 - Table `liste_attente` : id, email (unique sur `lower(trim(email))`), source (`achat`|`formulaire`), created_at, unsubscribe_token (uuid unique). Accès service_role uniquement, RLS sans politique publique ; insertion via `ON CONFLICT DO NOTHING`.
