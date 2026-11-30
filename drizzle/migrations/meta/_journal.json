@@ -36,6 +36,13 @@
       "when": 1796057052708,
       "tag": "0004_stock_serie_01",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796057258369,
+      "tag": "0005_restrict_stock_public_read",
+      "breakpoints": true
     }
   ]
 }
