@@ -15,14 +15,17 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
           const paidNow = (event.type === "checkout.session.completed" && s.payment_status !== "unpaid") || event.type === "checkout.session.async_payment_succeeded";
           if (paidNow) {
             console.log("Commande payée", s.id, env);
-            const { decrementStock, addToWaitlist } = await import("@/lib/waitlist.server");
-            const { recordOrder, sendConfirmation } = await import("@/lib/orders.server");
+            const { sellStock, addToWaitlist } = await import("@/lib/waitlist.server");
+            const { recordOrder, sendConfirmation, markOutOfStock } = await import("@/lib/orders.server");
             const { createStripeClient } = await import("@/lib/stripe.server");
             const items = await createStripeClient(env).checkout.sessions.listLineItems(s.id);
             const qty = items.data.reduce((n, i) => n + (i.quantity ?? 0), 0);
             const order = await recordOrder(s, env, qty);
             if (order) {
-              await decrementStock(qty);
+              if (!(await sellStock(qty))) {
+                console.error("Stock insuffisant pour la commande", s.id);
+                await markOutOfStock(order.id);
+              }
               const email = waitlistEmailFromCheckout({ ...s, payment_status: "paid" });
               if (email) await addToWaitlist(email, "achat");
               try { await sendConfirmation(order); } catch (e) { console.error("Confirmation email failed", s.id, e); }

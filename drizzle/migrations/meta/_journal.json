@@ -29,6 +29,13 @@
       "when": 1796051915154,
       "tag": "0003_commandes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796057052708,
+      "tag": "0004_stock_serie_01",
+      "breakpoints": true
     }
   ]
 }

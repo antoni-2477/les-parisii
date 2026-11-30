@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { getStock, joinWaitlist } from "@/lib/waitlist.functions";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 import { capProduct } from "@/lib/product";
+import { isSoldOut, maxPurchasable, stockCounter } from "@/lib/stock";
+import { useStockRealtime } from "@/hooks/use-stock-realtime";
 import { createCheckoutSession } from "@/utils/payments.functions";
 
 export function CapCheckout() {
@@ -17,7 +19,8 @@ export function CapCheckout() {
   const [error, setError] = useState("");
   const [notify, setNotify] = useState(false);
   const stockQuery = useQuery({ queryKey: ["stock"], queryFn: () => getStock() });
-  const stock = stockQuery.data?.quantity;
+  useStockRealtime();
+  const stock = stockQuery.data;
 
   function start() {
     setError("");
@@ -49,10 +52,12 @@ export function CapCheckout() {
     );
   }
 
-  if (stock === 0) return <SoldOut />;
-  const maxQty = Math.min(capProduct.maxQuantity, stock ?? capProduct.maxQuantity);
+  const counter = stock && <p data-testid="stock-counter" className="caption mt-6 text-muted-foreground">Série {capProduct.series} · {stockCounter(stock)}</p>;
+  if (stock && isSoldOut(stock)) return <>{counter}<SoldOut /></>;
+  const maxQty = stock ? maxPurchasable(stock) : capProduct.maxQuantity;
 
   return (
+    <>{counter}
     <div className="mt-6">
       <div className="mb-3 flex items-center gap-4">
         <span className="text-sm text-muted-foreground">Quantité</span>
@@ -70,6 +75,7 @@ export function CapCheckout() {
       <p className="mt-2 text-center text-sm text-muted-foreground">Livraison offerte en France</p>
       {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
     </div>
+    </>
   );
 }
 
@@ -80,7 +86,7 @@ function SoldOut() {
   function submit(ev: FormEvent) { ev.preventDefault(); m.mutate(email); }
   return (
     <div className="mt-6">
-      <Button disabled className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none">Épuisé</Button>
+      <Button disabled className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none">Série {capProduct.series} épuisée</Button>
       {m.isSuccess ? (
         <p role="status" className="mt-4 text-sm">C'est noté : nous vous préviendrons de la prochaine série.</p>
       ) : (

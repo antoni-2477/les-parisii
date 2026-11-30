@@ -24,6 +24,11 @@ export async function recordOrder(s: { id: string; amount_total?: number | null;
   return data;
 }
 
+export async function markOutOfStock(id: string): Promise<void> {
+  const { error } = await supabaseAdmin.from("commandes").update({ hors_stock: true }).eq("id", id);
+  if (error) throw new Error(error.message);
+}
+
 export async function sendConfirmation(r: Row): Promise<void> {
   if (!r.customer_email) return;
   const { subject, html } = confirmationEmail(emailData(r));

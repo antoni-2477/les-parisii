@@ -15,8 +15,8 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<{ clientSecret: string } | { error: string }> => {
     try {
       const { readStock } = await import("@/lib/waitlist.server");
-      const stock = await readStock();
-      if (stock < data.quantity) return { error: stock === 0 ? "La casquette est épuisée" : `Il reste seulement ${stock} casquette(s)` };
+      const stock = (await readStock()).remaining;
+      if (stock < data.quantity) return { error: stock === 0 ? "Série 01 épuisée" : `Il reste seulement ${stock} casquette(s)` };
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [capProduct.priceId] });
       const price = prices.data[0];

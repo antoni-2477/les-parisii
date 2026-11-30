@@ -62,7 +62,7 @@ function OrderCard({ o }: { o: AdminOrder }) {
           <p className="font-medium">{o.customer_name ?? "Client"} · <span className="break-all text-muted-foreground">{o.customer_email}</span></p>
           <p className="text-sm text-muted-foreground">{o.address.join(", ")}</p>
         </div>
-        <p className="text-sm sm:text-right">{fmtDate(o.created_at)}<br />{o.quantity} × casquette · {total}{o.environment === "sandbox" && <span className="ml-2 text-xs text-muted-foreground">(test)</span>}</p>
+        <p className="text-sm sm:text-right">{fmtDate(o.created_at)}<br />{o.quantity} × casquette · {total}{o.environment === "sandbox" && <span className="ml-2 text-xs text-muted-foreground">(test)</span>}{o.hors_stock && <span className="ml-2 border border-border px-1.5 text-xs uppercase">Hors stock</span>}</p>
       </div>
       {o.status === "a_expedier" ? (
         <form className="mt-4 grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); ship.mutate(); }}>

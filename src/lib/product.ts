@@ -4,6 +4,7 @@ export const capProduct = {
   productId: "la_casquette",
   priceId: "la_casquette_unit",
   maxQuantity: 5,
+  series: "01",
   shippingCountries: ["FR"] as const,
   cottonPercent: 100,
   dispatchMinHours: 48,

@@ -25,6 +25,7 @@ export type Database = {
           customer_name: string | null
           email_sent_at: string | null
           environment: string
+          hors_stock: boolean
           id: string
           quantity: number
           shipped_at: string | null
@@ -43,6 +44,7 @@ export type Database = {
           customer_name?: string | null
           email_sent_at?: string | null
           environment: string
+          hors_stock?: boolean
           id?: string
           quantity?: number
           shipped_at?: string | null
@@ -61,6 +63,7 @@ export type Database = {
           customer_name?: string | null
           email_sent_at?: string | null
           environment?: string
+          hors_stock?: boolean
           id?: string
           quantity?: number
           shipped_at?: string | null
@@ -97,18 +100,24 @@ export type Database = {
       }
       stock: {
         Row: {
+          initial_quantity: number
           product_id: string
           quantity: number
+          sold: number
           updated_at: string
         }
         Insert: {
+          initial_quantity?: number
           product_id: string
           quantity?: number
+          sold?: number
           updated_at?: string
         }
         Update: {
+          initial_quantity?: number
           product_id?: string
           quantity?: number
+          sold?: number
           updated_at?: string
         }
         Relationships: []
@@ -168,6 +177,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      sell_stock: { Args: { _product: string; _qty: number }; Returns: number }
     }
     Enums: {
       app_role: "admin" | "user"

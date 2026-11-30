@@ -5,7 +5,7 @@ import { waitlistEmailSchema, waitlistToCsv } from "./waitlist";
 
 export const getStock = createServerFn({ method: "GET" }).handler(async () => {
   const { readStock } = await import("./waitlist.server");
-  return { quantity: await readStock() };
+  return await readStock();
 });
 
 export const joinWaitlist = createServerFn({ method: "POST" })
@@ -62,9 +62,7 @@ export const setStock = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ quantity: z.number().int().min(0).max(100000) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { capProduct } = await import("./product");
-    const { error } = await supabaseAdmin.from("stock").update({ quantity: data.quantity, updated_at: new Date().toISOString() }).eq("product_id", capProduct.productId);
-    if (error) throw new Error("Mise à jour impossible");
+    const { setInitialStock } = await import("./waitlist.server");
+    await setInitialStock(data.quantity);
     return { ok: true };
   });

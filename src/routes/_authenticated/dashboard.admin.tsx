@@ -41,8 +41,8 @@ function Admin() {
       </div>
       <form className="border-b border-border py-6" onSubmit={(e) => { e.preventDefault(); const n = Number(qty); if (Number.isInteger(n) && n >= 0) st.mutate(n); }}>
         <p className="caption mb-2">Stock de la casquette</p>
-        <p className="mb-3">{q.data.stock} en stock</p>
-        <label htmlFor="stock-qty" className="text-sm text-muted-foreground">Nouvelle quantité</label>
+        <p className="mb-3" data-testid="admin-stock">Initial {q.data.stock.initial} · Vendus {q.data.stock.sold} · Restants {q.data.stock.remaining}</p>
+        <label htmlFor="stock-qty" className="text-sm text-muted-foreground">Nouveau stock initial</label>
         <div className="mt-2 flex gap-2"><Input id="stock-qty" type="number" min={0} value={qty} onChange={(e) => setQty(e.target.value)} /><Button type="submit" disabled={st.isPending || qty === ""}>Mettre à jour</Button></div>
         {st.isError && <p role="alert" className="mt-2 text-sm text-destructive">La mise à jour a échoué.</p>}
       </form>
