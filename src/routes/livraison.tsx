@@ -24,7 +24,7 @@ function LivraisonPage() {
           <Link to="/" className="flex items-center gap-2 hover:text-foreground"><ArrowLeft className="size-4" strokeWidth={1.25} />Accueil</Link>
           <span aria-hidden="true">/</span><span>Livraison</span>
         </nav>
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-3xl">
           <section className="py-16 md:py-24">
             <h1 className="text-6xl md:text-8xl">Livraison</h1>
           </section>
@@ -37,7 +37,7 @@ function LivraisonPage() {
             ))}
           </section>
           <section className="grid gap-6 py-16 text-lg leading-relaxed">
-            <p>On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris.<br />Chaque casquette part dans une boîte qui protège sa forme.<br />Dès qu’elle est expédiée,<br />tu reçois un email avec ton numéro de suivi.</p>
+            <p>On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris.<br />Chaque casquette part dans une boîte qui protège sa forme.<br />Dès qu’elle est expédiée, tu reçois un email avec ton numéro de suivi.</p>
             <p>Pour l’instant, on livre uniquement en France métropolitaine.</p>
           </section>
           <section className="border-t border-border py-12 text-lg leading-relaxed">
