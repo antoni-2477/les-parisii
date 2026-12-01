@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,6 +14,10 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { I18nextProvider } from "react-i18next";
+import { i18nByLang } from "@/i18n";
+import { langFromPath } from "@/i18n/routes";
+import { LanguageRedirect } from "@/components/home/LanguageRedirect";
 
 function NotFoundComponent() {
   return (
@@ -111,8 +116,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useRouterState({ select: (s) => langFromPath(s.location.pathname) });
   return (
-    <html lang="fr">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>
@@ -126,11 +132,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const lang = useRouterState({ select: (s) => langFromPath(s.location.pathname) });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><Outlet /></AuthProvider>
+      <I18nextProvider i18n={i18nByLang[lang]}><AuthProvider><LanguageRedirect /><Outlet /></AuthProvider></I18nextProvider>
     </QueryClientProvider>
   );
 }

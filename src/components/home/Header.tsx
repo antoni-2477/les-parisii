@@ -4,33 +4,33 @@ import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Placeholder";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
+import { useLang } from "@/i18n/useLang";
+import { pagePath, type PageKey, type PagePath } from "@/i18n/routes";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
-type SubItem = { label: string; to?: "/les-parisii" | "/paris-en-cinq-lettres" };
-const NAV: { label: string; to?: "/la-casquette" | "/les-parisii" | "/manifeste" | "/bonjour"; children?: SubItem[] }[] = [
-  { label: "La Casquette", to: "/la-casquette" },
-  {
-    label: "Les Parisii",
-    to: "/les-parisii",
-    children: [
-      { label: "Histoire", to: "/les-parisii" },
-      { label: "Monogramme", to: "/paris-en-cinq-lettres" },
-      { label: "Esprit" },
-    ],
-  },
-  { label: "Manifeste", to: "/manifeste" },
-  { label: "Bonjour", to: "/bonjour" },
+type SubItem = { key: string; page?: PageKey };
+const NAV_DEF: { key: string; page?: PageKey; children?: SubItem[] }[] = [
+  { key: "cap", page: "cap" },
+  { key: "parisii", page: "parisii", children: [{ key: "history", page: "parisii" }, { key: "monogram", page: "monogram" }, { key: "spirit" }] },
+  { key: "manifesto", page: "manifesto" },
+  { key: "hello", page: "hello" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const { user } = useAuth();
+  const { t } = useTranslation();
+  const lang = useLang();
+  const to = (p?: PageKey): PagePath | undefined => (p ? pagePath(p, lang) : undefined);
+  const NAV = NAV_DEF.map((n) => ({ label: t(`nav.${n.key}`), to: to(n.page), children: n.children?.map((c) => ({ label: t(`nav.${c.key}`), to: to(c.page) })) }));
   return (
     <header className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-10">
       <div className="flex items-end justify-between pb-5 md:grid md:grid-cols-[1fr_auto_1fr]">
-        <a href="/" aria-label="Les Parisii — accueil">
+        <Link to={pagePath("home", lang)} aria-label={t("nav.homeLabel")}>
           <Logo className="h-20 md:h-[120px]" />
-        </a>
-        <nav className="hidden items-baseline gap-10 pb-1 text-sm leading-5 md:flex md:justify-self-center" aria-label="Menu principal">
+        </Link>
+        <nav className="hidden items-baseline gap-10 pb-1 text-sm leading-5 md:flex md:justify-self-center" aria-label={t("nav.main")}>
           {NAV.map((n) =>
             n.children && n.to ? (
               <div key={n.label} className="group relative leading-5">
@@ -57,16 +57,17 @@ export function Header() {
           )}
         </nav>
         <div className="flex items-center gap-5 pb-1 md:justify-self-end">
-          <button aria-label="Rechercher"><Search className="size-5" strokeWidth={1.25} /></button>
-          <Button asChild variant="ghost" size="icon" title={user ? "Mon compte" : "Se connecter"}><Link aria-label={user ? "Mon compte" : "Se connecter"} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-5" strokeWidth={1.25} /></Link></Button>
-          <button aria-label="Panier"><ShoppingBag className="size-5" strokeWidth={1.25} /></button>
-          <button aria-label="Menu" className="md:hidden" onClick={() => setOpen(!open)}>
+          <LanguageSwitcher />
+          <button aria-label={t("nav.search")}><Search className="size-5" strokeWidth={1.25} /></button>
+          <Button asChild variant="ghost" size="icon" title={user ? t("nav.account") : t("nav.signIn")}><Link aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-5" strokeWidth={1.25} /></Link></Button>
+          <button aria-label={t("nav.bag")}><ShoppingBag className="size-5" strokeWidth={1.25} /></button>
+          <button aria-label={t("nav.menu")} className="md:hidden" onClick={() => setOpen(!open)}>
             {open ? <X className="size-6" strokeWidth={1.25} /> : <Menu className="size-6" strokeWidth={1.25} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label="Menu mobile">
+        <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label={t("nav.mobile")}>
           {NAV.map((n) => (
             <div key={n.label} className="flex flex-col gap-3">
               {n.to ? (

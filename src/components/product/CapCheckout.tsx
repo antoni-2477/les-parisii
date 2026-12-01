@@ -12,8 +12,13 @@ import { capProduct } from "@/lib/product";
 import { isSoldOut, maxPurchasable, stockCounter } from "@/lib/stock";
 import { useStockRealtime } from "@/hooks/use-stock-realtime";
 import { createCheckoutSession } from "@/utils/payments.functions";
+import { useTranslation } from "react-i18next";
+import { useLang } from "@/i18n/useLang";
+import { pagePath } from "@/i18n/routes";
 
 export function CapCheckout() {
+  const { t } = useTranslation();
+  const lang = useLang();
   const [quantity, setQuantity] = useState(1);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
@@ -31,8 +36,9 @@ export function CapCheckout() {
     const result = await createCheckoutSession({ data: {
       quantity,
       notify,
+      locale: lang,
       environment: getStripeEnvironment(),
-      returnUrl: `${window.location.origin}/commande/confirmation?session_id={CHECKOUT_SESSION_ID}`,
+      returnUrl: `${window.location.origin}${pagePath("confirmation", lang)}?session_id={CHECKOUT_SESSION_ID}`,
     } });
     if ("error" in result) throw new Error(result.error);
     return result.clientSecret;
@@ -42,8 +48,8 @@ export function CapCheckout() {
     return (
       <div className="mt-6 border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
-          <p className="caption">Paiement · {quantity} × {capProduct.price} €</p>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Fermer le paiement" className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
+          <p className="caption">{t("checkout.payment", { qty: quantity, price: capProduct.price })}</p>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t("checkout.close")} className="text-muted-foreground hover:text-foreground"><X className="size-4" /></button>
         </div>
         <EmbeddedCheckoutProvider stripe={getStripe()} options={{ fetchClientSecret }}>
           <EmbeddedCheckout />
@@ -52,7 +58,7 @@ export function CapCheckout() {
     );
   }
 
-  const counter = stock && <p data-testid="stock-counter" className="caption mt-6 text-muted-foreground">Série {capProduct.series} · {stockCounter(stock)}</p>;
+  const counter = stock && <p data-testid="stock-counter" className="caption mt-6 text-muted-foreground">{t("checkout.series", { series: capProduct.series, counter: stockCounter(stock) })}</p>;
   if (stock && isSoldOut(stock)) return <>{counter}<SoldOut /></>;
   const maxQty = stock ? maxPurchasable(stock) : capProduct.maxQuantity;
 
@@ -60,19 +66,19 @@ export function CapCheckout() {
     <>{counter}
     <div className="mt-6">
       <div className="mb-3 flex items-center gap-4">
-        <span className="text-sm text-muted-foreground">Quantité</span>
+        <span className="text-sm text-muted-foreground">{t("checkout.quantity")}</span>
         <div className="flex items-center border border-border">
-          <button type="button" aria-label="Diminuer la quantité" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="p-2 disabled:opacity-40"><Minus className="size-4" /></button>
+          <button type="button" aria-label={t("checkout.less")} disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="p-2 disabled:opacity-40"><Minus className="size-4" /></button>
           <span aria-live="polite" className="w-8 text-center">{quantity}</span>
-          <button type="button" aria-label="Augmenter la quantité" disabled={quantity >= maxQty} onClick={() => setQuantity((q) => q + 1)} className="p-2 disabled:opacity-40"><Plus className="size-4" /></button>
+          <button type="button" aria-label={t("checkout.more")} disabled={quantity >= maxQty} onClick={() => setQuantity((q) => q + 1)} className="p-2 disabled:opacity-40"><Plus className="size-4" /></button>
         </div>
       </div>
       <label className="mb-4 flex cursor-pointer items-center gap-3 text-sm">
         <Checkbox checked={notify} onCheckedChange={(v) => setNotify(v === true)} />
-        Me prévenir des prochaines séries
+        {t("checkout.notify")}
       </label>
-      <Button onClick={start} className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none"><ShoppingBag />Ajouter au panier</Button>
-      <p className="mt-2 text-center text-sm text-muted-foreground">Livraison offerte en France</p>
+      <Button onClick={start} className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none"><ShoppingBag />{t("checkout.add")}</Button>
+      <p className="mt-2 text-center text-sm text-muted-foreground">{t("checkout.freeFrance")}</p>
       {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
     </div>
     </>
@@ -80,23 +86,24 @@ export function CapCheckout() {
 }
 
 function SoldOut() {
+  const { t } = useTranslation();
   const join = useServerFn(joinWaitlist);
   const [email, setEmail] = useState("");
   const m = useMutation({ mutationFn: (e: string) => join({ data: { email: e } }) });
   function submit(ev: FormEvent) { ev.preventDefault(); m.mutate(email); }
   return (
     <div className="mt-6">
-      <Button disabled className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none">Série {capProduct.series} épuisée</Button>
+      <Button disabled className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none">{t("checkout.soldOut", { series: capProduct.series })}</Button>
       {m.isSuccess ? (
-        <p role="status" className="mt-4 text-sm">C'est noté : nous vous préviendrons de la prochaine série.</p>
+        <p role="status" className="mt-4 text-sm">{t("checkout.waitlistDone")}</p>
       ) : (
         <form onSubmit={submit} className="mt-4">
-          <label htmlFor="waitlist-email" className="text-sm text-muted-foreground">Me prévenir des prochaines séries</label>
+          <label htmlFor="waitlist-email" className="text-sm text-muted-foreground">{t("checkout.notify")}</label>
           <div className="mt-2 flex gap-2">
-            <Input id="waitlist-email" type="email" required maxLength={255} placeholder="votre@email.fr" value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-none" />
-            <Button type="submit" disabled={m.isPending} className="rounded-none">Me prévenir</Button>
+            <Input id="waitlist-email" type="email" required maxLength={255} placeholder={t("checkout.emailPlaceholder")} value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-none" />
+            <Button type="submit" disabled={m.isPending} className="rounded-none">{t("checkout.notifyBtn")}</Button>
           </div>
-          {m.isError && <p role="alert" className="mt-2 text-sm text-destructive">Adresse email invalide ou erreur, réessayez.</p>}
+          {m.isError && <p role="alert" className="mt-2 text-sm text-destructive">{t("checkout.waitlistError")}</p>}
         </form>
       )}
     </div>

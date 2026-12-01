@@ -29,7 +29,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
                 method = r.metadata?.shipping_id ?? null;
               } catch (e) { console.error("Shipping rate lookup failed", s.id, e); }
             }
-            const recorded = await recordOrder(s, env, qty, { method, amount: s.shipping_cost?.amount_total ?? 0 });
+            const recorded = await recordOrder(s, env, qty, { method, amount: s.shipping_cost?.amount_total ?? 0 }, s.metadata?.["lang"] === "en" ? "en" : "fr");
             if (recorded) {
               const { capProduct } = await import("@/lib/product");
               const order = await sellForOrder(recorded, capProduct.productId);

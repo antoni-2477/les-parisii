@@ -45,3 +45,5 @@ use the editor.
 - Stripe checkout sessions never set payment_method_types: dynamic payment methods keep Apple Pay/Google Pay on the same webhook path as cards.
 - Contact messages (messages_contact) are service-role-only, inserted by sendContactMessage after zod + honeypot checks; the owner notification (Resend, reply_to = visitor) never blocks storing the message.
 - Shipping rates live only in src/lib/shipping.ts (Stripe shipping_options carry metadata.shipping_id); the webhook stores commandes.shipping_method/shipping_amount and admin preselects the carrier from it, so prices change in one place.
+- i18n: public-page copy lives only in src/i18n/fr.json and en.json (same keys, checked by src/test/i18n.test.ts); FR is the default at unprefixed URLs, EN under /en with translated slugs. The FR↔EN URL map is src/i18n/routes.ts (switcher, hreflang, links); page bodies are shared components in src/components/pages/ rendered by both route files. Admin/auth pages stay French.
+- Order language: checkout passes locale + metadata.lang; the webhook stores commandes.langue and customer emails (src/lib/orders.ts EMAIL_TEXT) use it. Owner notifications stay French.

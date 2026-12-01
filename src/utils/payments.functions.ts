@@ -6,10 +6,11 @@ import { stripeShippingOptions } from "@/lib/shipping";
 const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
 
 export const createCheckoutSession = createServerFn({ method: "POST" })
-  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv; notify: boolean }) => {
+  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv; notify: boolean; locale?: "fr" | "en" }) => {
     if (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > capProduct.maxQuantity) throw new Error("Quantité invalide");
     if (!isEnv(data.environment)) throw new Error("Environnement invalide");
     if (typeof data.notify !== "boolean") throw new Error("Choix invalide");
+    if (data.locale !== undefined && data.locale !== "fr" && data.locale !== "en") throw new Error("Langue invalide");
     if (typeof data.returnUrl !== "string" || !/^https?:\/\//.test(data.returnUrl)) throw new Error("URL invalide");
     return data;
   })
@@ -17,22 +18,23 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     try {
       const { readStock } = await import("@/lib/waitlist.server");
       const stock = (await readStock()).remaining;
-      if (stock < data.quantity) return { error: stock === 0 ? "Série 01 épuisée" : `Il reste seulement ${stock} casquette(s)` };
+      const en = data.locale === "en";
+      if (stock < data.quantity) return { error: stock === 0 ? (en ? "Series 01 sold out" : "Série 01 épuisée") : en ? `Only ${stock} cap(s) left` : `Il reste seulement ${stock} casquette(s)` };
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [capProduct.priceId] });
       const price = prices.data[0];
-      if (!price) return { error: "Produit introuvable" };
+      if (!price) return { error: en ? "Product not found" : "Produit introuvable" };
       const session = await stripe.checkout.sessions.create({
         line_items: [{ price: price.id, quantity: data.quantity }],
         mode: "payment",
         ui_mode: "embedded_page",
-        locale: "fr",
+        locale: en ? "en" : "fr",
         return_url: data.returnUrl,
         automatic_tax: { enabled: true },
         shipping_address_collection: { allowed_countries: [...capProduct.shippingCountries] },
-        shipping_options: stripeShippingOptions(),
+        shipping_options: stripeShippingOptions(en ? "en" : "fr"),
         payment_intent_data: { description: capProduct.name },
-        metadata: { managed_payments: "false", notify: data.notify ? "1" : "0" },
+        metadata: { managed_payments: "false", notify: data.notify ? "1" : "0", lang: en ? "en" : "fr" },
       });
       return { clientSecret: session.client_secret ?? "" };
     } catch (error) {

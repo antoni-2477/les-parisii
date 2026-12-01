@@ -27,6 +27,7 @@ export type Database = {
           environment: string
           hors_stock: boolean
           id: string
+          langue: string
           order_number: number
           quantity: number
           series_end: number | null
@@ -52,6 +53,7 @@ export type Database = {
           environment: string
           hors_stock?: boolean
           id?: string
+          langue?: string
           order_number?: number
           quantity?: number
           series_end?: number | null
@@ -76,6 +78,7 @@ export type Database = {
           environment?: string
           hors_stock?: boolean
           id?: string
+          langue?: string
           order_number?: number
           quantity?: number
           series_end?: number | null

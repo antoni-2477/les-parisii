@@ -1,0 +1,332 @@
+{
+ "meta": {
+  "home": {
+   "title": "Les Parisii — La casquette parisienne, 45 €",
+   "description": "La Casquette Les Parisii : l'essentiel du quotidien parisien. Sobre, premium, pensée pour ceux qui vivent la ville.",
+   "ogTitle": "Les Parisii — Paris se porte tous les jours",
+   "ogDescription": "Une casquette iconique, sobre et premium, pensée pour la ville et ceux qui la vivent."
+  },
+  "cap": {
+   "title": "La Casquette Les Parisii — Bleu marine · 45 €",
+   "description": "La Casquette Les Parisii en coton, bleu marine et monogramme blanc brodé. Sous-visière rouge, taille ajustable.",
+   "ogDescription": "La casquette essentielle du quotidien parisien. Coton, monogramme brodé et sous-visière rouge."
+  },
+  "parisii": {
+   "title": "Les Parisii, peuple de la Seine — Avant Paris",
+   "description": "Avant Paris, il y avait les Parisii : bateliers gaulois de la Seine, statères d'or, Pilier des Nautes, et le nom qui a traversé les siècles.",
+   "ogTitle": "Les Parisii, peuple de la Seine",
+   "ogDescription": "L'histoire du peuple gaulois qui a donné son nom à Paris, et inspiré le nôtre."
+  },
+  "monogram": {
+   "title": "Paris en cinq lettres — Le monogramme Les Parisii",
+   "description": "Les cinq lettres de PARIS réunies en un seul signe : l'histoire du monogramme Les Parisii.",
+   "ogTitle": "Le monogramme Les Parisii",
+   "ogDescription": "Les cinq lettres de PARIS réunies en un seul signe."
+  },
+  "manifesto": {
+   "title": "Le manifeste — Les Parisii",
+   "description": "New York a sa casquette. Paris n'en avait pas. Le manifeste Les Parisii.",
+   "ogTitle": "Le manifeste Les Parisii",
+   "ogDescription": "New York a sa casquette. Paris n'en avait pas."
+  },
+  "hello": {
+   "title": "Bonjour — Les Parisii",
+   "description": "Une question sur ta casquette ou ta commande ? Écris-nous. On répond nous-mêmes, en général sous 48 h.",
+   "ogDescription": "Écris-nous. On répond nous-mêmes, en général sous 48 h."
+  },
+  "shipping": {
+   "title": "Livraison — Les Parisii",
+   "description": "Point relais Mondial Relay offert, ou à domicile avec Colissimo. Expédié depuis Paris sous 2 à 3 jours ouvrés.",
+   "ogDescription": "Point relais offert. Expédié depuis Paris sous 2 à 3 jours ouvrés."
+  },
+  "confirmation": {
+   "title": "Merci pour votre commande — Les Parisii",
+   "description": "Confirmation de votre commande de La Casquette Les Parisii."
+  },
+  "unsubscribe": {
+   "title": "Désinscription",
+   "description": "Désinscription de la liste d'attente Les Parisii."
+  }
+ },
+ "nav": {
+  "cap": "La Casquette",
+  "parisii": "Les Parisii",
+  "history": "Histoire",
+  "monogram": "Monogramme",
+  "spirit": "Esprit",
+  "manifesto": "Manifeste",
+  "hello": "Bonjour",
+  "main": "Menu principal",
+  "mobile": "Menu mobile",
+  "menu": "Menu",
+  "search": "Rechercher",
+  "account": "Mon compte",
+  "signIn": "Se connecter",
+  "bag": "Panier",
+  "homeLabel": "Les Parisii — accueil",
+  "language": "Langue",
+  "home": "Accueil",
+  "breadcrumb": "Fil d’Ariane"
+ },
+ "footer": {
+  "newsletter": "Newsletter",
+  "newsletterText": "Inscrivez-vous pour recevoir des informations sur nos collections, nos offres exclusives et nos événements.",
+  "email": "Email",
+  "subscribe": "S'abonner",
+  "country": "pays : France",
+  "language": "langue : Français",
+  "help": "BESOIN D'AIDE ?",
+  "info": "Informations",
+  "brand": "Les Parisii",
+  "links": {
+   "faq": "faq",
+   "shipping": "livraison",
+   "returns": "retours",
+   "track": "suivre votre colis",
+   "hello": "bonjour",
+   "terms": "cgv",
+   "privacy": "politique de confidentialité",
+   "brand": "la marque",
+   "join": "nous rejoindre"
+  }
+ },
+ "common": {
+  "discoverCap": "Découvrir la casquette",
+  "backHome": "Retour à l’accueil"
+ },
+ "product": {
+  "name": "La Casquette Les Parisii",
+  "price": "{{price}} €",
+  "freeRelay": "Livraison offerte en point relais",
+  "pitch": "L’essentiel du quotidien parisien. Une casquette sobre, pensée pour la ville et ceux qui la vivent, vraiment.",
+  "color": "Coloris",
+  "colorValue": "Bleu marine · sous-visière rouge",
+  "size": "Taille",
+  "sizeValue": "Unique, ajustable",
+  "dispatch": "Expédition sous {{min}}–{{max}} h",
+  "returns": "Retours sous {{days}} jours (frais à ta charge)",
+  "descTitle": "Description & détails",
+  "desc": "Une silhouette classique à six panneaux, une visière courbe et le monogramme Les Parisii brodé en blanc. La sous-visière rouge signe le contraste ; la patte arrière permet d’ajuster la tenue. Étiquette Les Parisii à l’intérieur.",
+  "materialsTitle": "Matières & entretien",
+  "cotton": "{{pct}} % coton.",
+  "care": "Pour préserver la broderie et la forme, privilégiez un nettoyage délicat à la main et un séchage à l’air libre.",
+  "deliveryTitle": "Livraison & retours",
+  "deliveryText": "Votre commande est expédiée sous {{min}} à {{max}} heures.",
+  "returnsText": "Les retours sont acceptés sous {{days}} jours, frais de retour à ta charge."
+ },
+ "gallery": {
+  "photos": [
+   {
+    "label": "Vue de face",
+    "alt": "Casquette Les Parisii bleu marine, monogramme blanc brodé"
+   },
+   {
+    "label": "Vue de profil",
+    "alt": "Profil de la casquette Les Parisii et visière courbe"
+   },
+   {
+    "label": "Vue arrière",
+    "alt": "Arrière de la casquette Les Parisii et patte de réglage"
+   },
+   {
+    "label": "Vue intérieure",
+    "alt": "Intérieur de la casquette Les Parisii, sous-visière rouge et étiquette"
+   },
+   {
+    "label": "Étiquette",
+    "alt": "Étiquette intérieure Les Parisii, l’authentique casquette parisienne"
+   },
+   {
+    "label": "Broderie",
+    "alt": "Gros plan sur le monogramme Les Parisii brodé"
+   }
+  ],
+  "zoom": "Agrandir la photo",
+  "thumbs": "Photos de la casquette",
+  "prev": "Photo précédente",
+  "next": "Photo suivante"
+ },
+ "checkout": {
+  "payment": "Paiement · {{qty}} × {{price}} €",
+  "close": "Fermer le paiement",
+  "series": "Série {{series}} · {{counter}}",
+  "quantity": "Quantité",
+  "less": "Diminuer la quantité",
+  "more": "Augmenter la quantité",
+  "notify": "Me prévenir des prochaines séries",
+  "add": "Ajouter au panier",
+  "freeFrance": "Livraison offerte en France",
+  "soldOut": "Série {{series}} épuisée",
+  "waitlistDone": "C'est noté : nous vous préviendrons de la prochaine série.",
+  "emailPlaceholder": "votre@email.fr",
+  "notifyBtn": "Me prévenir",
+  "waitlistError": "Adresse email invalide ou erreur, réessayez.",
+  "errSoldOut": "Série 01 épuisée",
+  "errFew": "Il reste seulement {{count}} casquette(s)",
+  "errNoProduct": "Produit introuvable"
+ },
+ "home": {
+  "heroAlt": "Sami et Maëlle dans la ligne 7 du métro",
+  "hero1": "Paris se porte",
+  "hero2": "tous les jours.",
+  "heroText": "Paris se vit, elle ne se joue pas.<br/>Une ville monde, intime et toujours en mouvement.",
+  "order": "Commandez ici",
+  "heroCaption": "Sami & Maëlle — Ligne 7 — 23h17",
+  "capAlt": "Casquette Les Parisii bleu marine",
+  "capText": "L'essentiel du quotidien Parisien. Une casquette iconique, sobre et premium, pensée pour la ville et ceux qui la vivent, vraiment.",
+  "price": "45€",
+  "seeProduct": "Voir le produit",
+  "gallery": [
+   "Maëlle & Emma — Bastille — 21h22",
+   "Café de la rue Mansart — 19h42",
+   "Karim — Quai de Valmy — 15h08"
+  ],
+  "quote": "Avant Paris, il y avait les Parisii.<br/>Aujourd'hui, il y a ceux qui vivent la ville.",
+  "community": "Une communauté de Parisiens d'aujourd'hui.<br/>Curieux, exigeants, ancrés dans leur ville.",
+  "readManifesto": "Lire le manifeste",
+  "cards": [
+   {
+    "t": "Avant Paris, les Parisii",
+    "d": "Le peuple qui a donné son nom à la ville et inspiré le nôtre.",
+    "img": "Carte ancienne du territoire des Parisii"
+   },
+   {
+    "t": "Paris en cinq lettres",
+    "d": "Du premier trait de crayon à la broderie",
+    "img": "Dessin du monogramme Les Parisii"
+   },
+   {
+    "t": "Paris, à force d'y vivre",
+    "d": "Une ville qui nous inspire et où l'on se sent chez nous.",
+    "img": "Toits de Paris"
+   }
+  ]
+ },
+ "parisii": {
+  "crumb": "Les Parisii",
+  "kicker": "Histoire",
+  "title": "Les Parisii, peuple de la Seine",
+  "subtitle": "Avant Paris, il y avait les Parisii.",
+  "mapAlt": "Livre ancien ouvert sur la carte du territoire des Parisii",
+  "p1": "Vers le III<sup>e</sup> siècle avant notre ère, ce peuple gaulois s’installe sur les rives de la Seine. Bateliers, marchands, artisans, ils tiennent le fleuve et ses échanges. Au cœur de leur territoire, il y a Lutèce.",
+  "p2": "En 52 avant J.-C., ils se soulèvent contre Rome aux côtés de Vercingétorix. Ils préfèrent brûler leur ville et ses ponts plutôt que de la livrer.",
+  "coinAlt": "Gravure d'un statère d'or",
+  "goldTitle": "L’or et le cheval",
+  "gold": "Les Parisii frappent des statères d’or parmi les plus beaux de toute la Gaule. D’un côté, un profil aux mèches en volutes. De l’autre, un cheval stylisé lancé au galop, surmonté d’un filet. C’est un graphisme audacieux, presque moderne, et deux mille ans plus tard il n’a pas pris une ride.",
+  "pillarAlt": "Gravure du Pilier des Nautes",
+  "pillarTitle": "Le Pilier des Nautes",
+  "pillar": "Le plus vieux monument de Paris, ce sont eux. Sous Tibère, les bateliers de Lutèce élèvent un pilier sculpté où les dieux romains côtoient les dieux gaulois, dont Ésus et Cernunnos. Il a été retrouvé en 1711 sous Notre-Dame et on peut le voir aujourd’hui au musée de Cluny. Le navire qui figure sur les armoiries de Paris vient de ces nautes.",
+  "lutetiaTitle": "De Lutèce à Paris",
+  "lutetia": "Lutèce devient romaine, puis au IV<sup>e</sup> siècle elle prend le nom de son peuple : Paris.",
+  "quote": "Le nom des Parisii a traversé les siècles, et aujourd’hui nous le portons."
+ },
+ "monogram": {
+  "crumb": "Paris en cinq lettres",
+  "kicker": "Le monogramme",
+  "title": "Le monogramme Les Parisii",
+  "subtitle": "Paris en cinq lettres.",
+  "p1": "En France, entrelacer des lettres est une vieille tradition. Charlemagne signait d’un monogramme et Louis XIV a fait des deux L couronnés son emblème. Le chiffre d’Henri II, à Fontainebleau, se lit encore de deux façons. Le nôtre reprend cet héritage, pour une ville cette fois.",
+  "p2": "Les cinq lettres de PARIS y sont réunies en un seul signe. Le I sert de colonne, le R et le P partagent la même boucle, le A s’ouvre en arche et le S se cache à revers dans les courbes. Le point du I est la pointe de la tour Eiffel.",
+  "zoom": "Agrandir le tableau du monogramme",
+  "tableAlt": "Construction du monogramme : les lettres P, A, R, I, S réunies en un seul signe",
+  "tableTitle": "Tableau du monogramme",
+  "tableAlt2": "Construction du monogramme Les Parisii",
+  "quote": "C’est un code : il y a ceux qui savent et ceux qui ne savent pas. Il y a aussi ceux qui le portent et ceux qui ne le portent pas."
+ },
+ "manifesto": {
+  "crumb": "Le manifeste",
+  "photoAlt": "Une Parisienne coiffée de la casquette Les Parisii, adossée à un mur près de la Seine",
+  "title": "Le manifeste",
+  "subtitle": "New York a sa casquette. Paris n’en avait pas.",
+  "p1": "Le « Paris » qu’on porte aujourd’hui se trouve à deux endroits : dans les boutiques de souvenirs et dans les vitrines des grandes maisons. D’un côté, la tour Eiffel imprimée et les « I love Paris ». De l’autre, des prix hors de portée. Entre les deux, il n’y avait rien pour ceux qui vivent la ville.",
+  "p2": "Les Parisii viennent combler ce vide.",
+  "p3": "Avant que Lutèce ne devienne Paris, un peuple gaulois vivait sur les bords de la Seine : les Parisii. C’est d’eux que la ville tient son nom. <em>Nous portons le leur.</em>",
+  "p4": "Notre signe tient en cinq lettres. P, A, R, I et S sont entrelacés en un seul monogramme, comme les rois de France marquaient leurs châteaux et les familles brodaient leur linge. Le point du I est la pointe de la tour Eiffel. Le reste, il faut savoir le lire.",
+  "p5": "C’est un code. Il y a ceux qui savent et ceux qui ne savent pas. Il y a ceux qui le portent et ceux qui ne le portent pas.",
+  "p6": "Nous ne faisons pas de souvenirs ni de luxe. Nous faisons une casquette bien faite, à un prix juste. Elle est pour les Parisiens de naissance, pour ceux qui sont partis et pour ceux qui connaissent la ville mieux que ses cartes postales.",
+  "p7": "Pas de slogan ni de promesse en l’air. Nous commençons par cent casquettes, et ceux qui les porteront seront les premiers.",
+  "closing": "Paris a enfin son signe."
+ },
+ "hello": {
+  "crumb": "Bonjour",
+  "title": "Bonjour.",
+  "intro": "Une question sur ta casquette, ta commande, ou juste envie de dire bonjour ?\nÉcris-nous. On répond nous-mêmes, en général sous 48 h.",
+  "faq": "Questions fréquentes",
+  "qOrder": "Ma commande",
+  "aOrder": "Elle part sous {{min}} à {{max}} h. Au départ du colis, tu reçois un email avec le lien de suivi.",
+  "qSize": "Taille",
+  "aSize": "Taille unique, réglable à l’arrière.",
+  "qReturns": "Retours",
+  "aReturns": "Tu as {{days}} jours pour la retourner. Les frais de retour sont à ta charge. Une casquette retournée n’est jamais remise en vente.",
+  "qSeries": "Prochaines séries",
+  "aSeries": "Pour être prévenu de la prochaine série, inscris-toi sur la <link>page de la casquette</link>.",
+  "write": "Écris-nous",
+  "press": "Presse, boutiques, collabs : même adresse.",
+  "legal": "Mentions légales",
+  "terms": "CGV"
+ },
+ "contact": {
+  "firstName": "Prénom",
+  "email": "Email",
+  "subject": "Sujet",
+  "orderNumber": "Numéro de commande",
+  "message": "Message",
+  "website": "Site web",
+  "subjects": {
+   "commande": "Ma commande",
+   "retour": "Retour",
+   "presse": "Presse & collab",
+   "autre": "Autre"
+  },
+  "send": "Envoyer",
+  "sending": "Envoi…",
+  "sendError": "Envoi impossible.",
+  "success": "Bien reçu. On revient vers toi vite.",
+  "privacy": "Tes données servent uniquement à te répondre. Elles ne sont ni revendues ni utilisées pour de la publicité.",
+  "err": {
+   "firstName": "Ton prénom ?",
+   "max100": "100 caractères maximum",
+   "email": "Email invalide",
+   "emailLong": "Email trop long",
+   "subject": "Choisis un sujet",
+   "orderLong": "Numéro trop long",
+   "messageShort": "Quelques mots de plus ?",
+   "max2000": "2000 caractères maximum"
+  }
+ },
+ "shipping": {
+  "crumb": "Livraison",
+  "title": "Livraison",
+  "rates": "Tarifs",
+  "free": "offert",
+  "options": {
+   "mondial_relay": "Point relais Mondial Relay",
+   "colissimo": "À domicile avec Colissimo"
+  },
+  "days": "{{min}} jours ouvrés",
+  "daysRange": "{{min}} à {{max}} jours ouvrés",
+  "p1": "On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris.<br/>Chaque casquette part dans une boîte qui protège sa forme.<br/>Dès qu’elle est expédiée, tu reçois un email avec ton numéro de suivi.",
+  "p2": "Pour l’instant, on livre uniquement en France métropolitaine.",
+  "damaged": "Un colis abîmé ou qui n’arrive pas ? Écris-nous à <mail>{{email}}</mail><br/>avec ton numéro de commande. On s’en occupe."
+ },
+ "confirmation": {
+  "notFound": "Commande introuvable",
+  "notFoundText": "Nous n’avons pas pu retrouver cette commande.",
+  "loading": "Chargement de votre commande…",
+  "thanks": "Merci pour votre commande.",
+  "pending": "Paiement en cours de validation.",
+  "thanksText": "Votre casquette sera bientôt à Paris… ou chez vous.",
+  "pendingText": "Vous recevrez une confirmation dès que le paiement sera validé.",
+  "product": "Produit",
+  "quantity": "Quantité",
+  "total": "Total",
+  "delivery": "Livraison",
+  "footer": "Expédition sous {{min}}–{{max}} h · Retours sous {{days}} jours (frais à ta charge)."
+ },
+ "unsubscribe": {
+  "title": "Désinscription",
+  "invalid": "Ce lien de désinscription n'est pas valide.",
+  "done": "Vous êtes désinscrit : vous ne recevrez plus d'emails sur les prochaines séries.",
+  "pending": "Désinscription en cours…"
+ }
+}

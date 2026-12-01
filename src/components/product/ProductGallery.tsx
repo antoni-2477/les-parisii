@@ -8,17 +8,17 @@ import back from "@/assets/product-cap-back.jpg.asset.json";
 import inside from "@/assets/product-cap-inside.jpg.asset.json";
 import etiquette from "@/assets/product-cap-etiquette.png.asset.json";
 import broderie from "@/assets/product-cap-broderie.png.asset.json";
+import { useTranslation } from "react-i18next";
 
-const photos: { src: string; label: string; alt: string; cover?: boolean }[] = [
-  { src: front.url, label: "Vue de face", alt: "Casquette Les Parisii bleu marine, monogramme blanc brodé" },
-  { src: profile.url, label: "Vue de profil", alt: "Profil de la casquette Les Parisii et visière courbe" },
-  { src: back.url, label: "Vue arrière", alt: "Arrière de la casquette Les Parisii et patte de réglage" },
-  { src: inside.url, label: "Vue intérieure", alt: "Intérieur de la casquette Les Parisii, sous-visière rouge et étiquette" },
-  { src: etiquette.url, label: "Étiquette", alt: "Étiquette intérieure Les Parisii, l’authentique casquette parisienne", cover: true },
-  { src: broderie.url, label: "Broderie", alt: "Gros plan sur le monogramme Les Parisii brodé", cover: true },
+const media: { src: string; cover?: boolean }[] = [
+  { src: front.url }, { src: profile.url }, { src: back.url }, { src: inside.url },
+  { src: etiquette.url, cover: true }, { src: broderie.url, cover: true },
 ];
 
 export function ProductGallery() {
+  const { t } = useTranslation();
+  const texts = t("gallery.photos", { returnObjects: true }) as { label: string; alt: string }[];
+  const photos = media.map((m, i) => ({ ...m, label: texts[i]?.label ?? "", alt: texts[i]?.alt ?? "" }));
   const [selected, setSelected] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const photo = photos[selected] ?? photos[0];
@@ -29,11 +29,11 @@ export function ProductGallery() {
     <div className="min-w-0">
       <div className="relative aspect-square w-full overflow-hidden">
         <img src={photo.src} alt={photo.alt} className={`h-full w-full ${photo.cover ? "object-cover" : "object-contain"}`} fetchPriority="high" />
-        <Button variant="outline" size="icon" onClick={() => setZoomed(true)} aria-label="Agrandir la photo" title="Agrandir la photo" className="absolute bottom-4 right-4 rounded-none shadow-none">
+        <Button variant="outline" size="icon" onClick={() => setZoomed(true)} aria-label={t("gallery.zoom")} title={t("gallery.zoom")} className="absolute bottom-4 right-4 rounded-none shadow-none">
           <ZoomIn />
         </Button>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6" aria-label="Photos de la casquette">
+      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6" aria-label={t("gallery.thumbs")}>
         {photos.map((item, index) => (
           <Button key={item.label} variant="ghost" onClick={() => setSelected(index)} aria-label={item.label} aria-pressed={selected === index} className={`h-auto aspect-square w-full overflow-hidden rounded-none border-2 p-0 hover:opacity-80 ${selected === index ? "border-primary" : "border-transparent"}`}>
             <img src={item.src} alt={item.label} className={`h-full w-full ${item.cover ? "object-cover" : "object-contain"}`} />
@@ -46,13 +46,13 @@ export function ProductGallery() {
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);
         }}>
-          <DialogTitle className="font-serif font-normal tracking-normal">La Casquette Les Parisii</DialogTitle>
+          <DialogTitle className="font-serif font-normal tracking-normal">{t("product.name")}</DialogTitle>
           <DialogDescription className="sr-only">{photo.label}</DialogDescription>
           <img src={photo.src} alt={photo.alt} className="mx-auto max-h-[70vh] w-full object-contain" />
           <div className="flex items-center justify-between">
-            <Button variant="outline" size="icon" aria-label="Photo précédente" onClick={() => move(-1)}><ChevronLeft /></Button>
+            <Button variant="outline" size="icon" aria-label={t("gallery.prev")} onClick={() => move(-1)}><ChevronLeft /></Button>
             <span className="caption">{photo.label} — {selected + 1} / {photos.length}</span>
-            <Button variant="outline" size="icon" aria-label="Photo suivante" onClick={() => move(1)}><ChevronRight /></Button>
+            <Button variant="outline" size="icon" aria-label={t("gallery.next")} onClick={() => move(1)}><ChevronRight /></Button>
           </div>
         </DialogContent>
       </Dialog>

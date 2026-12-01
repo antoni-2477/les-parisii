@@ -25,10 +25,19 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CommandeConfirmationRouteImport } from './routes/commande/confirmation'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnHelloRouteImport } from './routes/en/hello'
+import { Route as EnLesParisiiRouteImport } from './routes/en/les-parisii'
+import { Route as EnManifestoRouteImport } from './routes/en/manifesto'
+import { Route as EnParisInFiveLettersRouteImport } from './routes/en/paris-in-five-letters'
+import { Route as EnShippingRouteImport } from './routes/en/shipping'
+import { Route as EnTheCapRouteImport } from './routes/en/the-cap'
+import { Route as EnUnsubscribeRouteImport } from './routes/en/unsubscribe'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardSplatRouteImport } from './routes/_authenticated/dashboard.$'
 import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
 import { Route as AuthenticatedDashboardCommandesRouteImport } from './routes/_authenticated/dashboard.commandes'
+import { Route as EnOrderConfirmationRouteImport } from './routes/en/order/confirmation'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -110,6 +119,46 @@ const CommandeConfirmationRoute = CommandeConfirmationRouteImport.update({
   path: '/commande/confirmation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnHelloRoute = EnHelloRouteImport.update({
+  id: '/en/hello',
+  path: '/en/hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLesParisiiRoute = EnLesParisiiRouteImport.update({
+  id: '/en/les-parisii',
+  path: '/en/les-parisii',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnManifestoRoute = EnManifestoRouteImport.update({
+  id: '/en/manifesto',
+  path: '/en/manifesto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnParisInFiveLettersRoute = EnParisInFiveLettersRouteImport.update({
+  id: '/en/paris-in-five-letters',
+  path: '/en/paris-in-five-letters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnShippingRoute = EnShippingRouteImport.update({
+  id: '/en/shipping',
+  path: '/en/shipping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnTheCapRoute = EnTheCapRouteImport.update({
+  id: '/en/the-cap',
+  path: '/en/the-cap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnUnsubscribeRoute = EnUnsubscribeRouteImport.update({
+  id: '/en/unsubscribe',
+  path: '/en/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardIndexRoute =
   AuthenticatedDashboardIndexRouteImport.update({
     id: '/',
@@ -134,6 +183,11 @@ const AuthenticatedDashboardCommandesRoute =
     path: '/commandes',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const EnOrderConfirmationRoute = EnOrderConfirmationRouteImport.update({
+  id: '/en/order/confirmation',
+  path: '/en/order/confirmation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -157,9 +211,18 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/hello': typeof EnHelloRoute
+  '/en/les-parisii': typeof EnLesParisiiRoute
+  '/en/manifesto': typeof EnManifestoRoute
+  '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/shipping': typeof EnShippingRoute
+  '/en/the-cap': typeof EnTheCapRoute
+  '/en/unsubscribe': typeof EnUnsubscribeRoute
+  '/en/': typeof EnIndexRoute
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -178,9 +241,18 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/hello': typeof EnHelloRoute
+  '/en/les-parisii': typeof EnLesParisiiRoute
+  '/en/manifesto': typeof EnManifestoRoute
+  '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/shipping': typeof EnShippingRoute
+  '/en/the-cap': typeof EnTheCapRoute
+  '/en/unsubscribe': typeof EnUnsubscribeRoute
+  '/en': typeof EnIndexRoute
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -202,9 +274,18 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/hello': typeof EnHelloRoute
+  '/en/les-parisii': typeof EnLesParisiiRoute
+  '/en/manifesto': typeof EnManifestoRoute
+  '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/shipping': typeof EnShippingRoute
+  '/en/the-cap': typeof EnTheCapRoute
+  '/en/unsubscribe': typeof EnUnsubscribeRoute
+  '/en/': typeof EnIndexRoute
   '/_authenticated/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/_authenticated/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/_authenticated/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
@@ -226,9 +307,18 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/hello'
+    | '/en/les-parisii'
+    | '/en/manifesto'
+    | '/en/paris-in-five-letters'
+    | '/en/shipping'
+    | '/en/the-cap'
+    | '/en/unsubscribe'
+    | '/en/'
     | '/dashboard/$'
     | '/dashboard/admin'
     | '/dashboard/commandes'
+    | '/en/order/confirmation'
     | '/dashboard/'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -247,9 +337,18 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/hello'
+    | '/en/les-parisii'
+    | '/en/manifesto'
+    | '/en/paris-in-five-letters'
+    | '/en/shipping'
+    | '/en/the-cap'
+    | '/en/unsubscribe'
+    | '/en'
     | '/dashboard/$'
     | '/dashboard/admin'
     | '/dashboard/commandes'
+    | '/en/order/confirmation'
     | '/dashboard'
     | '/api/public/payments/webhook'
   id:
@@ -270,9 +369,18 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/hello'
+    | '/en/les-parisii'
+    | '/en/manifesto'
+    | '/en/paris-in-five-letters'
+    | '/en/shipping'
+    | '/en/the-cap'
+    | '/en/unsubscribe'
+    | '/en/'
     | '/_authenticated/dashboard/$'
     | '/_authenticated/dashboard/admin'
     | '/_authenticated/dashboard/commandes'
+    | '/en/order/confirmation'
     | '/_authenticated/dashboard/'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
@@ -293,6 +401,15 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CommandeConfirmationRoute: typeof CommandeConfirmationRoute
+  EnHelloRoute: typeof EnHelloRoute
+  EnLesParisiiRoute: typeof EnLesParisiiRoute
+  EnManifestoRoute: typeof EnManifestoRoute
+  EnParisInFiveLettersRoute: typeof EnParisInFiveLettersRoute
+  EnShippingRoute: typeof EnShippingRoute
+  EnTheCapRoute: typeof EnTheCapRoute
+  EnUnsubscribeRoute: typeof EnUnsubscribeRoute
+  EnIndexRoute: typeof EnIndexRoute
+  EnOrderConfirmationRoute: typeof EnOrderConfirmationRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -410,6 +527,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommandeConfirmationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/hello': {
+      id: '/en/hello'
+      path: '/en/hello'
+      fullPath: '/en/hello'
+      preLoaderRoute: typeof EnHelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/les-parisii': {
+      id: '/en/les-parisii'
+      path: '/en/les-parisii'
+      fullPath: '/en/les-parisii'
+      preLoaderRoute: typeof EnLesParisiiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/manifesto': {
+      id: '/en/manifesto'
+      path: '/en/manifesto'
+      fullPath: '/en/manifesto'
+      preLoaderRoute: typeof EnManifestoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/paris-in-five-letters': {
+      id: '/en/paris-in-five-letters'
+      path: '/en/paris-in-five-letters'
+      fullPath: '/en/paris-in-five-letters'
+      preLoaderRoute: typeof EnParisInFiveLettersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/shipping': {
+      id: '/en/shipping'
+      path: '/en/shipping'
+      fullPath: '/en/shipping'
+      preLoaderRoute: typeof EnShippingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/the-cap': {
+      id: '/en/the-cap'
+      path: '/en/the-cap'
+      fullPath: '/en/the-cap'
+      preLoaderRoute: typeof EnTheCapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/unsubscribe': {
+      id: '/en/unsubscribe'
+      path: '/en/unsubscribe'
+      fullPath: '/en/unsubscribe'
+      preLoaderRoute: typeof EnUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard/': {
       id: '/_authenticated/dashboard/'
       path: '/'
@@ -437,6 +610,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard/commandes'
       preLoaderRoute: typeof AuthenticatedDashboardCommandesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/en/order/confirmation': {
+      id: '/en/order/confirmation'
+      path: '/en/order/confirmation'
+      fullPath: '/en/order/confirmation'
+      preLoaderRoute: typeof EnOrderConfirmationRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
@@ -495,6 +675,15 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CommandeConfirmationRoute: CommandeConfirmationRoute,
+  EnHelloRoute: EnHelloRoute,
+  EnLesParisiiRoute: EnLesParisiiRoute,
+  EnManifestoRoute: EnManifestoRoute,
+  EnParisInFiveLettersRoute: EnParisInFiveLettersRoute,
+  EnShippingRoute: EnShippingRoute,
+  EnTheCapRoute: EnTheCapRoute,
+  EnUnsubscribeRoute: EnUnsubscribeRoute,
+  EnIndexRoute: EnIndexRoute,
+  EnOrderConfirmationRoute: EnOrderConfirmationRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
