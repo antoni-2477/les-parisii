@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Placeholder";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/i18n/useLang";
 import { pagePath, type PageKey, type PagePath } from "@/i18n/routes";
@@ -56,12 +55,12 @@ export function Header() {
             ),
           )}
         </nav>
-        <div className="flex items-center gap-5 pb-1 md:justify-self-end">
-          <LanguageSwitcher />
-          <button aria-label={t("nav.search")}><Search className="size-5" strokeWidth={1.25} /></button>
-          <Button asChild variant="ghost" size="icon" title={user ? t("nav.account") : t("nav.signIn")}><Link aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-5" strokeWidth={1.25} /></Link></Button>
-          <button aria-label={t("nav.bag")}><ShoppingBag className="size-5" strokeWidth={1.25} /></button>
-          <button aria-label={t("nav.menu")} className="md:hidden" onClick={() => setOpen(!open)}>
+        <div className="flex h-5 items-center gap-5 pb-1 leading-5 box-content md:justify-self-end">
+          <LanguageSwitcher size="sm" />
+          <button aria-label={t("nav.search")} className="flex h-5 items-center"><Search className="size-5" strokeWidth={1.25} /></button>
+          <Link className="flex h-5 items-center hover:opacity-60" title={user ? t("nav.account") : t("nav.signIn")} aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-5" strokeWidth={1.25} /></Link>
+          <button aria-label={t("nav.bag")} className="flex h-5 items-center"><ShoppingBag className="size-5" strokeWidth={1.25} /></button>
+          <button aria-label={t("nav.menu")} className="flex h-5 items-center md:hidden" onClick={() => setOpen(!open)}>
             {open ? <X className="size-6" strokeWidth={1.25} /> : <Menu className="size-6" strokeWidth={1.25} />}
           </button>
         </div>
