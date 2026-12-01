@@ -37,11 +37,11 @@ function LivraisonPage() {
             ))}
           </section>
           <section className="grid gap-6 py-16 text-lg leading-relaxed">
-            <p>On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris. Chaque casquette part dans une boîte qui protège sa forme. Dès qu’elle est expédiée, tu reçois un email avec ton numéro de suivi.</p>
+            <p>On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris.<br />Chaque casquette part dans une boîte qui protège sa forme.<br />Dès qu’elle est expédiée,<br />tu reçois un email avec ton numéro de suivi.</p>
             <p>Pour l’instant, on livre uniquement en France métropolitaine.</p>
           </section>
           <section className="border-t border-border py-12 text-lg leading-relaxed">
-            <p>Un colis abîmé ou qui n’arrive pas&nbsp;? Écris-nous à <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a> avec ton numéro de commande. On s’en occupe.</p>
+            <p>Un colis abîmé ou qui n’arrive pas&nbsp;? Écris-nous à <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a><br />avec ton numéro de commande. On s’en occupe.</p>
           </section>
         </div>
       </main>
