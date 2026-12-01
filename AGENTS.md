@@ -42,3 +42,4 @@ use the editor.
 - Order and shipping emails go through the Resend connector gateway (src/lib/email.server.ts) from contact@lesparisii.com, as the owner chose; built from pure HTML builders in src/lib/orders.ts with escaped values.
 - Series numbers (commandes.series_start/end) are assigned by the atomic sell_stock_numbered RPC in the webhook, so no two caps share a number; status a_expedier is displayed "Payée" (not renamed, to keep existing rows valid).
 - Owner sale notifications run only after first order insertion in the verified webhook; claim_stock_alerts locks the stock row to claim thresholds once, restocking re-arms crossed thresholds, and email failures never interrupt customer confirmations.
+- Stripe checkout sessions never set payment_method_types: dynamic payment methods keep Apple Pay/Google Pay on the same webhook path as cards.
