@@ -33,6 +33,8 @@ export type Database = {
           series_start: number | null
           shipped_at: string | null
           shipping_address: NonNullable<Json>
+          shipping_amount: number
+          shipping_method: string | null
           status: string
           stripe_session_id: string
           tracking_number: string | null
@@ -56,6 +58,8 @@ export type Database = {
           series_start?: number | null
           shipped_at?: string | null
           shipping_address?: NonNullable<Json>
+          shipping_amount?: number
+          shipping_method?: string | null
           status?: string
           stripe_session_id: string
           tracking_number?: string | null
@@ -78,6 +82,8 @@ export type Database = {
           series_start?: number | null
           shipped_at?: string | null
           shipping_address?: NonNullable<Json>
+          shipping_amount?: number
+          shipping_method?: string | null
           status?: string
           stripe_session_id?: string
           tracking_number?: string | null

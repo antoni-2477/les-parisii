@@ -64,6 +64,13 @@
       "when": 1796139884074,
       "tag": "0008_create_messages_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796140603518,
+      "tag": "0009_add_shipping_to_commandes",
+      "breakpoints": true
     }
   ]
 }

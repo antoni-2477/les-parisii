@@ -18,9 +18,18 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
             const { addToWaitlist } = await import("@/lib/waitlist.server");
             const { recordOrder, sendConfirmation, sellForOrder } = await import("@/lib/orders.server");
             const { createStripeClient } = await import("@/lib/stripe.server");
-            const items = await createStripeClient(env).checkout.sessions.listLineItems(s.id);
+            const stripe = createStripeClient(env);
+            const items = await stripe.checkout.sessions.listLineItems(s.id);
             const qty = items.data.reduce((n, i) => n + (i.quantity ?? 0), 0);
-            const recorded = await recordOrder(s, env, qty);
+            const rate = s.shipping_cost?.shipping_rate;
+            let method: string | null = null;
+            if (rate) {
+              try {
+                const r = typeof rate === "string" ? await stripe.shippingRates.retrieve(rate) : rate;
+                method = r.metadata?.shipping_id ?? null;
+              } catch (e) { console.error("Shipping rate lookup failed", s.id, e); }
+            }
+            const recorded = await recordOrder(s, env, qty, { method, amount: s.shipping_cost?.amount_total ?? 0 });
             if (recorded) {
               const { capProduct } = await import("@/lib/product");
               const order = await sellForOrder(recorded, capProduct.productId);

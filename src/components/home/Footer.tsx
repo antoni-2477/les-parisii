@@ -44,7 +44,7 @@ export function Footer() {
                 <h3 className="caption text-sm">{c.title}</h3>
                 <ul className="mt-4 space-y-2">
                   {c.links.map((l) => (
-                    <li key={l}>{l === "bonjour" ? <Link to="/bonjour" className="hover:opacity-60">bonjour</Link> : <a href="#" className="hover:opacity-60">{l}</a>}</li>
+                    <li key={l}>{l === "bonjour" ? <Link to="/bonjour" className="hover:opacity-60">bonjour</Link> : l === "livraison" ? <Link to="/livraison" className="hover:opacity-60">livraison</Link> : <a href="#" className="hover:opacity-60">{l}</a>}</li>
                   ))}
                 </ul>
               </div>

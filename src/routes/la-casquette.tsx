@@ -36,6 +36,7 @@ function ProductPage() {
             <p className="caption mb-4">Les Parisii</p>
             <h1 className="text-4xl leading-tight md:text-5xl">{capProduct.name}</h1>
             <p className="mt-4 text-2xl italic">{capProduct.price} €</p>
+            <p className="mt-2 text-sm text-muted-foreground"><Link to="/livraison" className="underline-offset-4 hover:text-foreground hover:underline">Livraison offerte en point relais</Link></p>
             <p className="mt-6 max-w-md text-base leading-relaxed">L’essentiel du quotidien parisien. Une casquette sobre, pensée pour la ville et ceux qui la vivent, vraiment.</p>
             <dl className="mt-7 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 border-y border-border py-5 text-sm">
               <dt className="text-muted-foreground">Coloris</dt><dd>Bleu marine · sous-visière rouge</dd>

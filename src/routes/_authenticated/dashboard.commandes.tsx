@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
 import { carriers, formatOrderNumber, seriesLabel, statusLabel, type Carrier } from "@/lib/orders";
+import { carrierForShipping, shippingSummary } from "@/lib/shipping";
 import { getStock } from "@/lib/waitlist.functions";
 import { listOrders, markShipped, resendShippedEmail, type AdminOrder } from "@/lib/orders.functions";
 
@@ -51,7 +52,7 @@ function OrderCard({ o }: { o: AdminOrder }) {
   const qc = useQueryClient();
   const shipFn = useServerFn(markShipped);
   const resendFn = useServerFn(resendShippedEmail);
-  const [carrier, setCarrier] = useState<Carrier>("colissimo");
+  const [carrier, setCarrier] = useState<Carrier>(carrierForShipping(o.shipping_method));
   const [tracking, setTracking] = useState("");
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-orders"] });
   const ship = useMutation({ mutationFn: () => shipFn({ data: { orderId: o.id, carrier, trackingNumber: tracking } }), onSettled: refresh });
@@ -64,6 +65,7 @@ function OrderCard({ o }: { o: AdminOrder }) {
           <p className="caption text-muted-foreground">{formatOrderNumber(o.order_number)} · {statusLabel(o.status)}{o.series_start && o.series_end ? ` · ${seriesLabel(o.series_start, o.series_end, seriesTotal ?? o.series_end)}` : ""}</p>
           <p className="font-medium">{o.customer_name ?? "Client"} · <span className="break-all text-muted-foreground">{o.customer_email}</span></p>
           <p className="text-sm text-muted-foreground">{o.address.join(", ")}</p>
+          <p className="text-sm">Livraison : {shippingSummary(o.shipping_method, o.shipping_amount) ?? "non renseignée"}</p>
         </div>
         <p className="text-sm sm:text-right">{fmtDate(o.created_at)}<br />{o.quantity} × casquette · {total}{o.environment === "sandbox" && <span className="ml-2 text-xs text-muted-foreground">(test)</span>}{o.hors_stock && <span className="ml-2 border border-border px-1.5 text-xs uppercase">Hors stock</span>}</p>
       </div>

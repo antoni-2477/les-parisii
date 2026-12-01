@@ -16,6 +16,7 @@ import { Route as DesinscriptionRouteImport } from './routes/desinscription'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
 import { Route as LesParisiiRouteImport } from './routes/les-parisii'
+import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManifesteRouteImport } from './routes/manifeste'
 import { Route as ParisEnCinqLettresRouteImport } from './routes/paris-en-cinq-lettres'
@@ -62,6 +63,11 @@ const LaCasquetteRoute = LaCasquetteRouteImport.update({
 const LesParisiiRoute = LesParisiiRouteImport.update({
   id: '/les-parisii',
   path: '/les-parisii',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LivraisonRoute = LivraisonRouteImport.update({
+  id: '/livraison',
+  path: '/livraison',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
+  '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
+  '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
   '/les-parisii': typeof LesParisiiRoute
+  '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
@@ -208,6 +217,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
+    | '/livraison'
     | '/login'
     | '/manifeste'
     | '/paris-en-cinq-lettres'
@@ -229,6 +239,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
+    | '/livraison'
     | '/login'
     | '/manifeste'
     | '/paris-en-cinq-lettres'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/la-casquette'
     | '/les-parisii'
+    | '/livraison'
     | '/login'
     | '/manifeste'
     | '/paris-en-cinq-lettres'
@@ -273,6 +285,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LaCasquetteRoute: typeof LaCasquetteRoute
   LesParisiiRoute: typeof LesParisiiRoute
+  LivraisonRoute: typeof LivraisonRoute
   LoginRoute: typeof LoginRoute
   ManifesteRoute: typeof ManifesteRoute
   ParisEnCinqLettresRoute: typeof ParisEnCinqLettresRoute
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/les-parisii'
       fullPath: '/les-parisii'
       preLoaderRoute: typeof LesParisiiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/livraison': {
+      id: '/livraison'
+      path: '/livraison'
+      fullPath: '/livraison'
+      preLoaderRoute: typeof LivraisonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -467,6 +487,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   LaCasquetteRoute: LaCasquetteRoute,
   LesParisiiRoute: LesParisiiRoute,
+  LivraisonRoute: LivraisonRoute,
   LoginRoute: LoginRoute,
   ManifesteRoute: ManifesteRoute,
   ParisEnCinqLettresRoute: ParisEnCinqLettresRoute,

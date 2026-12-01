@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { capProduct } from "@/lib/product";
+import { stripeShippingOptions } from "@/lib/shipping";
 
 const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
 
@@ -29,6 +30,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         return_url: data.returnUrl,
         automatic_tax: { enabled: true },
         shipping_address_collection: { allowed_countries: [...capProduct.shippingCountries] },
+        shipping_options: stripeShippingOptions(),
         payment_intent_data: { description: capProduct.name },
         metadata: { managed_payments: "false", notify: data.notify ? "1" : "0" },
       });

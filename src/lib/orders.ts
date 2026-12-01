@@ -22,7 +22,7 @@ export function canShip(status: string): boolean {
   return status === "a_expedier";
 }
 
-export type OrderEmailData = { customerName: string | null; quantity: number; amountTotal: number; currency: string; address: string[]; orderNumber?: number | null; seriesStart?: number | null; seriesEnd?: number | null; seriesTotal?: number | null };
+export type OrderEmailData = { customerName: string | null; quantity: number; amountTotal: number; currency: string; address: string[]; orderNumber?: number | null; shipping?: string | null; seriesStart?: number | null; seriesEnd?: number | null; seriesTotal?: number | null };
 
 export const statusLabel = (status: string) => (status === "expediee" ? "Expédiée" : "Payée");
 export const formatOrderNumber = (n: number) => `LP-${String(n).padStart(4, "0")}`;
@@ -47,7 +47,7 @@ function layout(intro: string, o: OrderEmailData, closing: string, extra = ""): 
 <p style="font-size:20px;margin:0 0 12px">${prenom ? `Salut ${esc(prenom)}.` : "Salut."}</p>
 <p style="font-size:16px;line-height:1.6;margin:0 0 28px">${intro}</p>
 <table style="width:100%;border-top:1px solid #000000;border-bottom:1px solid #000000;padding:14px 0;font-size:14px;border-collapse:collapse">
-${o.orderNumber ? row("Commande", formatOrderNumber(o.orderNumber)) : ""}${row("Produit", `${esc(capProduct.name)}${o.quantity > 1 ? ` × ${o.quantity}` : ""}`)}${row("Payé", esc(total))}${addr ? row("Livraison", addr) : ""}
+${o.orderNumber ? row("Commande", formatOrderNumber(o.orderNumber)) : ""}${row("Produit", `${esc(capProduct.name)}${o.quantity > 1 ? ` × ${o.quantity}` : ""}`)}${row("Payé", esc(total))}${o.shipping ? row("Mode de livraison", esc(o.shipping)) : ""}${addr ? row("Livraison", addr) : ""}
 </table>${extra}
 <p style="font-size:15px;line-height:1.6;margin:28px 0 0">${closing}</p>
 <p style="font-size:15px;margin:24px 0 0">— Les Parisii</p>

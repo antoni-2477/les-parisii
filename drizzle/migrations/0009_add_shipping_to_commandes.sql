@@ -1,0 +1,1 @@
+ALTER TABLE public.commandes ADD COLUMN shipping_method text, ADD COLUMN shipping_amount integer NOT NULL DEFAULT 0;

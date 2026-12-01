@@ -44,3 +44,4 @@ use the editor.
 - Owner sale notifications run only after first order insertion in the verified webhook; claim_stock_alerts locks the stock row to claim thresholds once, restocking re-arms crossed thresholds, and email failures never interrupt customer confirmations.
 - Stripe checkout sessions never set payment_method_types: dynamic payment methods keep Apple Pay/Google Pay on the same webhook path as cards.
 - Contact messages (messages_contact) are service-role-only, inserted by sendContactMessage after zod + honeypot checks; the owner notification (Resend, reply_to = visitor) never blocks storing the message.
+- Shipping rates live only in src/lib/shipping.ts (Stripe shipping_options carry metadata.shipping_id); the webhook stores commandes.shipping_method/shipping_amount and admin preselects the carrier from it, so prices change in one place.
