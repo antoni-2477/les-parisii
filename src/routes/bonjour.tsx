@@ -31,7 +31,8 @@ function BonjourPage() {
         <div className="mx-auto max-w-2xl">
           <section className="py-16 md:py-24">
             <h1 className="text-6xl md:text-8xl">Bonjour.</h1>
-            <p className="mt-8 text-lg leading-relaxed md:-mr-24 md:text-xl lg:-mr-40">Une question sur ta casquette, ta commande, ou juste envie de dire bonjour&nbsp;? Écris-nous. On répond nous-mêmes, en général sous 48 h.</p>
+            <p className="mt-8 text-lg leading-relaxed md:-mr-24 md:text-xl lg:-mr-40">Une question sur ta casquette, ta commande, ou juste envie de dire bonjour&nbsp;?
+Écris-nous. On répond nous-mêmes, en général sous 48 h.</p>
           </section>
           <section aria-labelledby="faq" className="pb-20">
             <h2 id="faq" className="caption mb-4">Questions fréquentes</h2>
