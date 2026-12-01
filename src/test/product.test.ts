@@ -7,7 +7,8 @@ describe("Confirmed cap details", () => {
     expect(capProduct.dispatchMinHours).toBe(48);
     expect(capProduct.dispatchMaxHours).toBe(72);
   });
-  it("offers free returns for 14 days", () => expect(capProduct.freeReturnDays).toBe(14));
+  it("accepts returns for 14 days", () => expect(capProduct.returnDays).toBe(14));
+  it("leaves return shipping to the customer", () => expect(capProduct.returnShippingPaidByCustomer).toBe(true));
   it("costs 45 euros, one-time", () => {
     expect(capProduct.price).toBe(45);
     expect(capProduct.priceId).toBe("la_casquette_unit");

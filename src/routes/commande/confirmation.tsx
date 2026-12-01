@@ -53,7 +53,7 @@ function Confirmation() {
               <dt className="text-muted-foreground">Total</dt><dd>{o.total.toLocaleString("fr-FR", { style: "currency", currency: o.currency.toUpperCase() })}</dd>
               {o.address.length > 0 && (<><dt className="text-muted-foreground">Livraison</dt><dd>{o.name && <span className="block">{o.name}</span>}{o.address.map((l) => <span key={l} className="block">{l}</span>)}</dd></>)}
             </dl>
-            <p className="mt-6 text-sm">Expédition sous {capProduct.dispatchMinHours}–{capProduct.dispatchMaxHours} h · Retours offerts sous {capProduct.freeReturnDays} jours.</p>
+            <p className="mt-6 text-sm">Expédition sous {capProduct.dispatchMinHours}–{capProduct.dispatchMaxHours} h · Retours sous {capProduct.returnDays} jours (frais à ta charge).</p>
           </>
         )}
         <Link to="/" className="caption mt-10 inline-block underline">Retour à l’accueil</Link>

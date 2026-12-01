@@ -32,11 +32,12 @@ export type Database = {
           series_end: number | null
           series_start: number | null
           shipped_at: string | null
-          shipping_address: Json
+          shipping_address: NonNullable<Json>
           status: string
           stripe_session_id: string
           tracking_number: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_total?: number
           carrier?: string | null
@@ -54,7 +55,7 @@ export type Database = {
           series_end?: number | null
           series_start?: number | null
           shipped_at?: string | null
-          shipping_address?: Json
+          shipping_address?: NonNullable<Json>
           status?: string
           stripe_session_id: string
           tracking_number?: string | null
@@ -76,7 +77,7 @@ export type Database = {
           series_end?: number | null
           series_start?: number | null
           shipped_at?: string | null
-          shipping_address?: Json
+          shipping_address?: NonNullable<Json>
           status?: string
           stripe_session_id?: string
           tracking_number?: string | null
@@ -91,6 +92,7 @@ export type Database = {
           source: string
           unsubscribe_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -107,6 +109,40 @@ export type Database = {
         }
         Relationships: []
       }
+      messages_contact: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          notified_at: string | null
+          numero_commande: string | null
+          prenom: string
+          sujet: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          notified_at?: string | null
+          numero_commande?: string | null
+          prenom: string
+          sujet: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          notified_at?: string | null
+          numero_commande?: string | null
+          prenom?: string
+          sujet?: string
+        }
+        Relationships: []
+      }
       stock: {
         Row: {
           empty_alert_sent_at: string | null
@@ -117,6 +153,7 @@ export type Database = {
           sold: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           empty_alert_sent_at?: string | null
           initial_quantity?: number
@@ -143,6 +180,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -162,6 +200,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string

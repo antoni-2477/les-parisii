@@ -43,3 +43,4 @@ use the editor.
 - Series numbers (commandes.series_start/end) are assigned by the atomic sell_stock_numbered RPC in the webhook, so no two caps share a number; status a_expedier is displayed "Payée" (not renamed, to keep existing rows valid).
 - Owner sale notifications run only after first order insertion in the verified webhook; claim_stock_alerts locks the stock row to claim thresholds once, restocking re-arms crossed thresholds, and email failures never interrupt customer confirmations.
 - Stripe checkout sessions never set payment_method_types: dynamic payment methods keep Apple Pay/Google Pay on the same webhook path as cards.
+- Contact messages (messages_contact) are service-role-only, inserted by sendContactMessage after zod + honeypot checks; the owner notification (Resend, reply_to = visitor) never blocks storing the message.

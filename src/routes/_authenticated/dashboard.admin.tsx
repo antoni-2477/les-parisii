@@ -7,6 +7,8 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
+import { listContactMessages } from "@/lib/contact.functions";
+import { subjectLabel, type ContactSubject } from "@/lib/contact";
 import { exportWaitlistCsv, getAdminOverview, setStock } from "@/lib/waitlist.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/admin")({ staticData: { sitemap: false },
@@ -46,8 +48,30 @@ function Admin() {
         <div className="mt-2 flex gap-2"><Input id="stock-qty" type="number" min={0} value={qty} onChange={(e) => setQty(e.target.value)} /><Button type="submit" disabled={st.isPending || qty === ""}>Mettre à jour</Button></div>
         {st.isError && <p role="alert" className="mt-2 text-sm text-destructive">La mise à jour a échoué.</p>}
       </form>
+      <ContactMessages />
       <Link to="/dashboard/commandes" className="mt-6 block underline">Voir les commandes</Link>
       <Link to="/dashboard" className="mt-3 inline-block underline">Retour à mon compte</Link>
     </AuthLayout>
+  );
+}
+
+function ContactMessages() {
+  const listFn = useServerFn(listContactMessages);
+  const q = useQuery({ queryKey: ["contact-messages"], queryFn: () => listFn() });
+  return (
+    <section className="border-b border-border py-6">
+      <p className="caption mb-3">Messages</p>
+      {q.isPending ? <p className="text-sm">Chargement…</p> : q.isError ? <p role="alert" className="text-sm text-destructive">Lecture impossible.</p> : q.data.length === 0 ? <p className="text-sm text-muted-foreground">Aucun message pour l'instant.</p> : (
+        <ul className="grid gap-4">
+          {q.data.map((m) => (
+            <li key={m.id} className="border-t border-border pt-3 text-sm">
+              <p><strong>{m.prenom}</strong> · <a href={`mailto:${m.email}`} className="underline">{m.email}</a></p>
+              <p className="text-muted-foreground">{subjectLabel(m.sujet as ContactSubject)}{m.numero_commande ? ` · ${m.numero_commande}` : ""} · {new Date(m.created_at).toLocaleString("fr-FR")}</p>
+              <p className="mt-1 whitespace-pre-wrap">{m.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

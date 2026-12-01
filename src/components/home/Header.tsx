@@ -6,7 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/button";
 
 type SubItem = { label: string; to?: "/les-parisii" | "/paris-en-cinq-lettres" };
-const NAV: { label: string; to?: "/la-casquette" | "/les-parisii" | "/manifeste"; children?: SubItem[] }[] = [
+const NAV: { label: string; to?: "/la-casquette" | "/les-parisii" | "/manifeste" | "/bonjour"; children?: SubItem[] }[] = [
   { label: "La Casquette", to: "/la-casquette" },
   {
     label: "Les Parisii",
@@ -18,7 +18,7 @@ const NAV: { label: string; to?: "/la-casquette" | "/les-parisii" | "/manifeste"
     ],
   },
   { label: "Manifeste", to: "/manifeste" },
-  { label: "Bonjour" },
+  { label: "Bonjour", to: "/bonjour" },
 ];
 
 export function Header() {

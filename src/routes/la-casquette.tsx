@@ -44,7 +44,7 @@ function ProductPage() {
             <CapCheckout />
             <div className="my-7 grid gap-3 text-sm">
               <p className="flex items-center gap-3"><Truck className="size-4 shrink-0" strokeWidth={1.25} />Expédition sous {capProduct.dispatchMinHours}–{capProduct.dispatchMaxHours} h</p>
-              <p className="flex items-center gap-3"><RotateCcw className="size-4 shrink-0" strokeWidth={1.25} />Retours offerts sous {capProduct.freeReturnDays} jours</p>
+              <p className="flex items-center gap-3"><RotateCcw className="size-4 shrink-0" strokeWidth={1.25} />Retours sous {capProduct.returnDays} jours (frais à ta charge)</p>
             </div>
             <Accordion type="multiple" defaultValue={["description"]} className="border-t border-border">
               <AccordionItem value="description">
@@ -57,7 +57,7 @@ function ProductPage() {
               </AccordionItem>
               <AccordionItem value="delivery">
                 <AccordionTrigger className="font-caption text-base uppercase">Livraison & retours</AccordionTrigger>
-                <AccordionContent className="leading-relaxed text-muted-foreground"><p>Votre commande est expédiée sous {capProduct.dispatchMinHours} à {capProduct.dispatchMaxHours} heures.</p><p className="mt-2">Les retours sont offerts sous {capProduct.freeReturnDays} jours.</p></AccordionContent>
+                <AccordionContent className="leading-relaxed text-muted-foreground"><p>Votre commande est expédiée sous {capProduct.dispatchMinHours} à {capProduct.dispatchMaxHours} heures.</p><p className="mt-2">Les retours sont acceptés sous {capProduct.returnDays} jours, frais de retour à ta charge.</p></AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>

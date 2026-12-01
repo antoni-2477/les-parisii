@@ -1,8 +1,10 @@
 import { ChevronDown, ChevronRight, Instagram } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Logo } from "./Placeholder";
+import { INSTAGRAM_URL } from "@/lib/product";
 
 const COLS = [
-  { title: "BESOIN D'AIDE ?", links: ["faq", "livraison", "retours", "suivre votre colis", "nous contacter"] },
+  { title: "BESOIN D'AIDE ?", links: ["faq", "livraison", "retours", "suivre votre colis", "bonjour"] },
   { title: "Informations", links: ["cgv", "politique de confidentialité"] },
   { title: "Les Parisii", links: ["la marque", "nous rejoindre"] },
 ];
@@ -42,7 +44,7 @@ export function Footer() {
                 <h3 className="caption text-sm">{c.title}</h3>
                 <ul className="mt-4 space-y-2">
                   {c.links.map((l) => (
-                    <li key={l}><a href="#" className="hover:opacity-60">{l}</a></li>
+                    <li key={l}>{l === "bonjour" ? <Link to="/bonjour" className="hover:opacity-60">bonjour</Link> : <a href="#" className="hover:opacity-60">{l}</a>}</li>
                   ))}
                 </ul>
               </div>
@@ -52,7 +54,7 @@ export function Footer() {
       </div>
       <div className="mt-14 flex items-center justify-between text-sm">
         <div className="flex gap-6"><span>lesparisii.fr</span><span>© copyright 2026</span></div>
-        <a href="#" aria-label="Instagram" className="hover:opacity-60"><Instagram className="size-5" strokeWidth={1.5} /></a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-60"><Instagram className="size-5" strokeWidth={1.5} /></a>
       </div>
     </footer>
   );

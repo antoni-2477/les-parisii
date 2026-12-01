@@ -32,7 +32,7 @@ export function seriesLabel(start: number, end: number, total: number): string {
   return start === end ? `Casquette ${start} / ${total}` : `Casquettes ${start}–${end} / ${total}`;
 }
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 const SITE = "https://hassle-free-ai-hub.lovable.app";
 const LOGO = `${SITE}/__l5e/assets-v1/ec102108-5263-449e-9586-d39a2920902b/logo-parisii.png`;
 
@@ -69,7 +69,7 @@ export function shippedEmail(o: OrderEmailData, carrier: Carrier, number: string
   const url = trackingUrl(carrier, number);
   const extra = `<p style="font-size:14px;margin:24px 0 0">${esc(carriers[carrier].label)} · n° ${esc(number)}</p>
 <a href="${esc(url)}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:14px 28px;margin-top:16px">Suivre le colis</a>`;
-  return { subject: "Ta casquette est partie", html: layout("Ta casquette est partie. Elle file vers toi.", o, `Retours offerts sous ${capProduct.freeReturnDays} jours.`, extra) };
+  return { subject: "Ta casquette est partie", html: layout("Ta casquette est partie. Elle file vers toi.", o, `Retours sous ${capProduct.returnDays} jours (frais à ta charge).`, extra) };
 }
 
 function ownerEmail(subject: string, text: string) {

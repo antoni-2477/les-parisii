@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as BonjourRouteImport } from './routes/bonjour'
 import { Route as DesinscriptionRouteImport } from './routes/desinscription'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
@@ -36,6 +37,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BonjourRoute = BonjourRouteImport.update({
+  id: '/bonjour',
+  path: '/bonjour',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesinscriptionRoute = DesinscriptionRouteImport.update({
@@ -131,6 +137,7 @@ const ApiPublicPaymentsWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bonjour': typeof BonjourRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bonjour': typeof BonjourRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/bonjour': typeof BonjourRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bonjour'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bonjour'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/bonjour'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -256,6 +268,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  BonjourRoute: typeof BonjourRoute
   DesinscriptionRoute: typeof DesinscriptionRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LaCasquetteRoute: typeof LaCasquetteRoute
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bonjour': {
+      id: '/bonjour'
+      path: '/bonjour'
+      fullPath: '/bonjour'
+      preLoaderRoute: typeof BonjourRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/desinscription': {
@@ -442,6 +462,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  BonjourRoute: BonjourRoute,
   DesinscriptionRoute: DesinscriptionRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LaCasquetteRoute: LaCasquetteRoute,
