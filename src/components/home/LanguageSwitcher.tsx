@@ -11,7 +11,7 @@ export function LanguageSwitcher({ className = "", size = "xs" }: { className?: 
   const current = langFromPath(pathname);
   const remember = (l: Lang) => { try { localStorage.setItem(LANG_STORAGE_KEY, l); } catch { /* storage blocked */ } };
   return (
-    <nav aria-label={t("nav.language")} className={`flex items-center gap-1.5 uppercase tracking-wider ${size === "sm" ? "text-sm leading-5" : "text-xs"} ${className}`}>
+    <nav aria-label={t("nav.language")} className={`flex items-center gap-1.5 uppercase tracking-wider ${size === "sm" ? "text-[15.4px] leading-5" : "text-xs"} ${className}`}>
       {LANGS.map((l, i) => (
         <span key={l} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden="true" className="text-muted-foreground">/</span>}

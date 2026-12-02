@@ -57,9 +57,9 @@ export function Header() {
         </nav>
         <div className="flex h-5 items-center gap-5 pb-1 leading-5 box-content md:justify-self-end">
           <LanguageSwitcher size="sm" />
-          <button aria-label={t("nav.search")} className="flex h-5 items-center"><Search className="size-5" strokeWidth={1.25} /></button>
-          <Link className="flex h-5 items-center hover:opacity-60" title={user ? t("nav.account") : t("nav.signIn")} aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-5" strokeWidth={1.25} /></Link>
-          <button aria-label={t("nav.bag")} className="flex h-5 items-center"><ShoppingBag className="size-5" strokeWidth={1.25} /></button>
+          <button aria-label={t("nav.search")} className="flex h-5 items-center"><Search className="size-[22px]" strokeWidth={1.25} /></button>
+          <Link className="flex h-5 items-center hover:opacity-60" title={user ? t("nav.account") : t("nav.signIn")} aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-[22px]" strokeWidth={1.25} /></Link>
+          <button aria-label={t("nav.bag")} className="flex h-5 items-center"><ShoppingBag className="size-[22px]" strokeWidth={1.25} /></button>
           <button aria-label={t("nav.menu")} className="flex h-5 items-center md:hidden" onClick={() => setOpen(!open)}>
             {open ? <X className="size-6" strokeWidth={1.25} /> : <Menu className="size-6" strokeWidth={1.25} />}
           </button>
