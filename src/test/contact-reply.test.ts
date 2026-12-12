@@ -45,7 +45,12 @@ describe("reply email", () => {
 });
 
 describe("admin restriction", () => {
-  const client = (v: boolean) => ({ rpc: async () => ({ data: v }) });
+  const client = (v: boolean) => ({
+    from: (table: string) => {
+      expect(table).toBe("user_roles");
+      return { select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data: v ? { role: "admin" } : null, error: null }) }) }) }) };
+    },
+  }) as never;
   it("refuses a non-admin", async () => await expect(assertAdmin(client(false), "u")).rejects.toThrow("administrateurs"));
   it("allows an admin", async () => await expect(assertAdmin(client(true), "u")).resolves.toBeUndefined());
 });

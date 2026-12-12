@@ -19,6 +19,7 @@ export const contactSchema = z
     numeroCommande: z.string().trim().max(30, "contact.err.orderLong").optional(),
     message: z.string().trim().min(10, "contact.err.messageShort").max(2000, "contact.err.max2000"),
     website: z.string().max(200).optional(),
+    lang: z.enum(["fr", "en"]).optional(),
   })
   .transform((d) => ({ ...d, numeroCommande: d.sujet === "commande" && d.numeroCommande ? d.numeroCommande : undefined }));
 export type ContactInput = z.input<typeof contactSchema>;

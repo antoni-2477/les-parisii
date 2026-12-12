@@ -6,6 +6,9 @@ import { contactNotificationEmail, contactSchema, isSpam, type ContactSubject } 
 export const sendContactMessage = createServerFn({ method: "POST" })
   .inputValidator((d) => contactSchema.parse(d))
   .handler(async ({ data }) => {
+    const lang = data.lang ?? "fr";
+    const { assertWithinRateLimit } = await import("./rate-limit.server");
+    await assertWithinRateLimit("contact", lang);
     if (isSpam(data)) return { ok: true };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin

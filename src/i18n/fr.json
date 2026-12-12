@@ -46,6 +46,10 @@
   "unsubscribe": {
    "title": "Désinscription",
    "description": "Désinscription de la liste d'attente Les Parisii."
+  },
+  "waitlistConfirmation": {
+   "title": "Confirmation d’inscription",
+   "description": "Confirmation de votre inscription à la liste d’attente Les Parisii."
   }
  },
  "nav": {
@@ -158,6 +162,7 @@
   "freeFrance": "Livraison offerte en France",
   "soldOut": "Série {{series}} épuisée",
   "waitlistDone": "C'est noté : nous vous préviendrons de la prochaine série.",
+  "waitlistPending": "Vérifie ta boîte mail pour confirmer ton inscription.",
   "emailPlaceholder": "votre@email.fr",
   "notifyBtn": "Me prévenir",
   "waitlistError": "Adresse email invalide ou erreur, réessayez.",
@@ -328,5 +333,11 @@
   "invalid": "Ce lien de désinscription n'est pas valide.",
   "done": "Vous êtes désinscrit : vous ne recevrez plus d'emails sur les prochaines séries.",
   "pending": "Désinscription en cours…"
+ },
+ "waitlistConfirmation": {
+  "title": "Confirmation d’inscription",
+  "invalid": "Ce lien de confirmation n'est pas valide.",
+  "done": "Ton inscription est confirmée. Nous te préviendrons de la prochaine série.",
+  "pending": "Confirmation en cours…"
  }
 }

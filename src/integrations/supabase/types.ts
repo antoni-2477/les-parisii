@@ -95,24 +95,36 @@ export type Database = {
       }
       liste_attente: {
         Row: {
+          confirmation_sent_at: string | null
+          confirmation_token: string
+          confirmed_at: string | null
           created_at: string
           email: string
           id: string
+          langue: string
           source: string
           unsubscribe_token: string
         }
         ComputedFields: never
         Insert: {
+          confirmation_sent_at?: string | null
+          confirmation_token?: string
+          confirmed_at?: string | null
           created_at?: string
           email: string
           id?: string
+          langue?: string
           source?: string
           unsubscribe_token?: string
         }
         Update: {
+          confirmation_sent_at?: string | null
+          confirmation_token?: string
+          confirmed_at?: string | null
           created_at?: string
           email?: string
           id?: string
+          langue?: string
           source?: string
           unsubscribe_token?: string
         }
@@ -155,6 +167,34 @@ export type Database = {
           replied_at?: string | null
           reply_body?: string | null
           sujet?: string
+        }
+        Relationships: []
+      }
+      rate_limits: {
+        Row: {
+          action: string
+          attempts: number
+          created_at: string
+          ip_hash: string
+          updated_at: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          attempts?: number
+          created_at?: string
+          ip_hash: string
+          updated_at?: string
+          window_start: string
+        }
+        Update: {
+          action?: string
+          attempts?: number
+          created_at?: string
+          ip_hash?: string
+          updated_at?: string
+          window_start?: string
         }
         Relationships: []
       }
@@ -243,6 +283,10 @@ export type Database = {
           remaining: number
         }[]
       }
+      consume_rate_limit: {
+        Args: { _action: string; _ip_hash: string; _limit: number }
+        Returns: boolean
+      }
       decrement_stock: {
         Args: { _product: string; _qty: number }
         Returns: number
@@ -253,6 +297,17 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      join_waitlist: {
+        Args: { _email: string; _lang: string; _source: string }
+        Returns: {
+          confirm_token: string
+          confirmed: boolean
+          send_confirmation: boolean
+          subscriber_email: string
+          subscriber_id: string
+          unsub_token: string
+        }[]
       }
       sell_stock: { Args: { _product: string; _qty: number }; Returns: number }
       sell_stock_numbered: {

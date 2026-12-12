@@ -5,6 +5,10 @@ const base = { prenom: "Léa", email: " Lea@Mail.FR ", sujet: "autre", message: 
 
 describe("contact form", () => {
   it("accepts a valid message and normalizes the email", () => expect(contactSchema.parse(base).email).toBe("lea@mail.fr"));
+  it("carries the form language for localized errors", () => {
+    expect(contactSchema.parse({ ...base, lang: "en" }).lang).toBe("en");
+    expect(() => contactSchema.parse({ ...base, lang: "de" })).toThrow();
+  });
   it("rejects an unknown subject", () => expect(() => contactSchema.parse({ ...base, sujet: "pub" })).toThrow());
   it("rejects an invalid email", () => expect(() => contactSchema.parse({ ...base, email: "nope" })).toThrow());
   it("keeps the order number only for 'Ma commande'", () => {

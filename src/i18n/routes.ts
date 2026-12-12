@@ -13,6 +13,7 @@ export const PAGES = {
   shipping: { fr: "/livraison", en: "/en/shipping" },
   confirmation: { fr: "/commande/confirmation", en: "/en/order/confirmation" },
   unsubscribe: { fr: "/desinscription", en: "/en/unsubscribe" },
+  waitlistConfirmation: { fr: "/confirmation-inscription", en: "/en/confirm-subscription" },
 } as const;
 export type PageKey = keyof typeof PAGES;
 export type PagePath = (typeof PAGES)[PageKey][Lang];

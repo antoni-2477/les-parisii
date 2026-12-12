@@ -8,7 +8,8 @@
     "hello": { "title": "Hello — Les Parisii", "description": "A question about your cap or your order? Write to us. We answer ourselves, usually within 48 hours.", "ogDescription": "Write to us. We answer ourselves, usually within 48 hours." },
     "shipping": { "title": "Shipping — Les Parisii", "description": "Free Mondial Relay pickup point, or home delivery with Colissimo. Shipped from Paris within 2 to 3 business days.", "ogDescription": "Free pickup point delivery. Shipped from Paris within 2 to 3 business days." },
     "confirmation": { "title": "Thanks for your order — Les Parisii", "description": "Your Les Parisii cap order confirmation." },
-    "unsubscribe": { "title": "Unsubscribe", "description": "Unsubscribe from the Les Parisii waiting list." }
+    "unsubscribe": { "title": "Unsubscribe", "description": "Unsubscribe from the Les Parisii waiting list." },
+    "waitlistConfirmation": { "title": "Confirm your subscription", "description": "Confirm your subscription to the Les Parisii waiting list." }
   },
   "nav": {
     "cap": "The Cap", "parisii": "Les Parisii", "history": "History", "monogram": "Monogram", "spirit": "Spirit", "manifesto": "Manifesto", "hello": "Hello",
@@ -45,7 +46,7 @@
     "payment": "Payment · {{qty}} × €{{price}}", "close": "Close payment", "series": "Series {{series}} · {{counter}}",
     "quantity": "Quantity", "less": "Decrease quantity", "more": "Increase quantity", "notify": "Tell me about the next series",
     "add": "Add to bag", "freeFrance": "Free delivery in France", "soldOut": "Series {{series}} sold out",
-    "waitlistDone": "Noted. We'll let you know about the next series.", "emailPlaceholder": "your@email.com", "notifyBtn": "Notify me",
+    "waitlistDone": "Noted. We'll let you know about the next series.", "waitlistPending": "Check your inbox to confirm your subscription.", "emailPlaceholder": "your@email.com", "notifyBtn": "Notify me",
     "waitlistError": "Invalid email or something went wrong, try again.",
     "errSoldOut": "Series 01 sold out", "errFew": "Only {{count}} cap(s) left", "errNoProduct": "Product not found"
   },
@@ -117,5 +118,6 @@
     "product": "Product", "quantity": "Quantity", "total": "Total", "delivery": "Delivery",
     "footer": "Ships within {{min}}–{{max}} h · Returns within {{days}} days (at your cost)."
   },
-  "unsubscribe": { "title": "Unsubscribe", "invalid": "This unsubscribe link isn't valid.", "done": "You're unsubscribed: no more emails about upcoming series.", "pending": "Unsubscribing…" }
+  "unsubscribe": { "title": "Unsubscribe", "invalid": "This unsubscribe link isn't valid.", "done": "You're unsubscribed: no more emails about upcoming series.", "pending": "Unsubscribing…" },
+  "waitlistConfirmation": { "title": "Confirm your subscription", "invalid": "This confirmation link isn't valid.", "done": "Your subscription is confirmed. We'll let you know about the next series.", "pending": "Confirming…" }
 }

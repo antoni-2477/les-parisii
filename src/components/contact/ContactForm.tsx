@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_SUBJECTS, contactSchema, type ContactSubject } from "@/lib/contact";
+import { CONTACT_SUBJECTS, contactSchema, type ContactInput, type ContactSubject } from "@/lib/contact";
+import { useLang } from "@/i18n/useLang";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { useTranslation } from "react-i18next";
 
@@ -13,10 +14,11 @@ const field = "h-12 rounded-none border-0 border-b border-foreground bg-transpar
 
 export function ContactForm() {
   const { t } = useTranslation();
+  const lang = useLang();
   const send = useServerFn(sendContactMessage);
   const [form, setForm] = useState({ prenom: "", email: "", sujet: "" as ContactSubject | "", numeroCommande: "", message: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const m = useMutation({ mutationFn: (data: typeof form) => send({ data }) });
+  const m = useMutation({ mutationFn: (data: ContactInput) => send({ data }) });
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => { setForm((f) => ({ ...f, [k]: e.target.value })); setErrors((x) => ({ ...x, [k]: undefined })); };
 
   if (m.isSuccess) return <p role="status" className="py-16 text-3xl italic">{t("contact.success")}</p>;
@@ -31,7 +33,7 @@ export function ContactForm() {
       return;
     }
     setErrors({});
-    m.mutate(form);
+    m.mutate({ ...r.data, lang });
   };
   const err = (k: keyof Errors) => errors[k] && <p id={`${k}-err`} className="mt-2 text-sm text-destructive">{t(errors[k] ?? "")}</p>;
 
@@ -60,7 +62,7 @@ export function ContactForm() {
       </div>
       <div>
         <Button type="submit" disabled={m.isPending} className="h-12 w-full rounded-none uppercase md:w-auto md:px-12">{m.isPending ? t("contact.sending") : t("contact.send")}</Button>
-        {m.isError && <p role="alert" className="mt-3 text-sm text-destructive">{t("contact.sendError")}</p>}
+        {m.isError && <p role="alert" className="mt-3 text-sm text-destructive">{m.error instanceof Error ? m.error.message : t("contact.sendError")}</p>}
         <p className="mt-4 max-w-md text-xs text-muted-foreground">{t("contact.privacy")}</p>
       </div>
     </form>

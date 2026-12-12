@@ -14,7 +14,6 @@ import { useStockRealtime } from "@/hooks/use-stock-realtime";
 import { createCheckoutSession } from "@/utils/payments.functions";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/i18n/useLang";
-import { pagePath } from "@/i18n/routes";
 
 export function CapCheckout() {
   const { t } = useTranslation();
@@ -38,7 +37,6 @@ export function CapCheckout() {
       notify,
       locale: lang,
       environment: getStripeEnvironment(),
-      returnUrl: `${window.location.origin}${pagePath("confirmation", lang)}?session_id={CHECKOUT_SESSION_ID}`,
     } });
     if ("error" in result) throw new Error(result.error);
     return result.clientSecret;
@@ -87,15 +85,16 @@ export function CapCheckout() {
 
 function SoldOut() {
   const { t } = useTranslation();
+  const lang = useLang();
   const join = useServerFn(joinWaitlist);
   const [email, setEmail] = useState("");
-  const m = useMutation({ mutationFn: (e: string) => join({ data: { email: e } }) });
+  const m = useMutation({ mutationFn: (e: string) => join({ data: { email: e, locale: lang } }) });
   function submit(ev: FormEvent) { ev.preventDefault(); m.mutate(email); }
   return (
     <div className="mt-6">
       <Button disabled className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none">{t("checkout.soldOut", { series: capProduct.series })}</Button>
       {m.isSuccess ? (
-        <p role="status" className="mt-4 text-sm">{t("checkout.waitlistDone")}</p>
+        <p role="status" className="mt-4 text-sm">{t(m.data.status === "confirmed" ? "checkout.waitlistDone" : "checkout.waitlistPending")}</p>
       ) : (
         <form onSubmit={submit} className="mt-4">
           <label htmlFor="waitlist-email" className="text-sm text-muted-foreground">{t("checkout.notify")}</label>
@@ -103,7 +102,7 @@ function SoldOut() {
             <Input id="waitlist-email" type="email" required maxLength={255} placeholder={t("checkout.emailPlaceholder")} value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-none" />
             <Button type="submit" disabled={m.isPending} className="rounded-none">{t("checkout.notifyBtn")}</Button>
           </div>
-          {m.isError && <p role="alert" className="mt-2 text-sm text-destructive">{t("checkout.waitlistError")}</p>}
+          {m.isError && <p role="alert" className="mt-2 text-sm text-destructive">{m.error instanceof Error ? m.error.message : t("checkout.waitlistError")}</p>}
         </form>
       )}
     </div>

@@ -2,23 +2,26 @@ import { createServerFn } from "@tanstack/react-start";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { capProduct } from "@/lib/product";
 import { stripeShippingOptions } from "@/lib/shipping";
+import { checkoutReturnUrl } from "@/lib/checkout";
 
 const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
 
 export const createCheckoutSession = createServerFn({ method: "POST" })
-  .inputValidator((data: { quantity: number; returnUrl: string; environment: StripeEnv; notify: boolean; locale?: "fr" | "en" }) => {
+  .inputValidator((data: { quantity: number; environment: StripeEnv; notify: boolean; locale?: "fr" | "en" }) => {
     if (!Number.isInteger(data.quantity) || data.quantity < 1 || data.quantity > capProduct.maxQuantity) throw new Error("Quantité invalide");
     if (!isEnv(data.environment)) throw new Error("Environnement invalide");
     if (typeof data.notify !== "boolean") throw new Error("Choix invalide");
     if (data.locale !== undefined && data.locale !== "fr" && data.locale !== "en") throw new Error("Langue invalide");
-    if (typeof data.returnUrl !== "string" || !/^https?:\/\//.test(data.returnUrl)) throw new Error("URL invalide");
     return data;
   })
   .handler(async ({ data }): Promise<{ clientSecret: string } | { error: string }> => {
+    const lang = data.locale ?? "fr";
     try {
+      const { assertWithinRateLimit } = await import("@/lib/rate-limit.server");
+      await assertWithinRateLimit("checkout", lang);
       const { readStock } = await import("@/lib/waitlist.server");
       const stock = (await readStock()).remaining;
-      const en = data.locale === "en";
+      const en = lang === "en";
       if (stock < data.quantity) return { error: stock === 0 ? (en ? "Series 01 sold out" : "Série 01 épuisée") : en ? `Only ${stock} cap(s) left` : `Il reste seulement ${stock} casquette(s)` };
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [capProduct.priceId] });
@@ -29,7 +32,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         mode: "payment",
         ui_mode: "embedded_page",
         locale: en ? "en" : "fr",
-        return_url: data.returnUrl,
+        return_url: checkoutReturnUrl(process.env["VITE_SITE_URL"], lang),
         automatic_tax: { enabled: true },
         shipping_address_collection: { allowed_countries: [...capProduct.shippingCountries] },
         shipping_options: stripeShippingOptions(en ? "en" : "fr"),

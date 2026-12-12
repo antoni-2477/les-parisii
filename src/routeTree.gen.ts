@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as BonjourRouteImport } from './routes/bonjour'
+import { Route as ConfirmationInscriptionRouteImport } from './routes/confirmation-inscription'
 import { Route as DesinscriptionRouteImport } from './routes/desinscription'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LaCasquetteRouteImport } from './routes/la-casquette'
@@ -26,6 +27,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as CommandeConfirmationRouteImport } from './routes/commande/confirmation'
 import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnConfirmSubscriptionRouteImport } from './routes/en/confirm-subscription'
 import { Route as EnHelloRouteImport } from './routes/en/hello'
 import { Route as EnLesParisiiRouteImport } from './routes/en/les-parisii'
 import { Route as EnManifestoRouteImport } from './routes/en/manifesto'
@@ -52,6 +54,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const BonjourRoute = BonjourRouteImport.update({
   id: '/bonjour',
   path: '/bonjour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmationInscriptionRoute = ConfirmationInscriptionRouteImport.update({
+  id: '/confirmation-inscription',
+  path: '/confirmation-inscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesinscriptionRoute = DesinscriptionRouteImport.update({
@@ -122,6 +129,11 @@ const CommandeConfirmationRoute = CommandeConfirmationRouteImport.update({
 const EnIndexRoute = EnIndexRouteImport.update({
   id: '/en/',
   path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnConfirmSubscriptionRoute = EnConfirmSubscriptionRouteImport.update({
+  id: '/en/confirm-subscription',
+  path: '/en/confirm-subscription',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnHelloRoute = EnHelloRouteImport.update({
@@ -198,6 +210,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bonjour': typeof BonjourRoute
+  '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -211,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
@@ -229,6 +243,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bonjour': typeof BonjourRoute
+  '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -241,6 +256,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
@@ -261,6 +277,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/bonjour': typeof BonjourRoute
+  '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/la-casquette': typeof LaCasquetteRoute
@@ -274,6 +291,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/commande/confirmation': typeof CommandeConfirmationRoute
+  '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
@@ -294,6 +312,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bonjour'
+    | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -307,6 +326,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/confirm-subscription'
     | '/en/hello'
     | '/en/les-parisii'
     | '/en/manifesto'
@@ -325,6 +345,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bonjour'
+    | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -337,6 +358,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/confirm-subscription'
     | '/en/hello'
     | '/en/les-parisii'
     | '/en/manifesto'
@@ -356,6 +378,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/bonjour'
+    | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
     | '/la-casquette'
@@ -369,6 +392,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/auth/callback'
     | '/commande/confirmation'
+    | '/en/confirm-subscription'
     | '/en/hello'
     | '/en/les-parisii'
     | '/en/manifesto'
@@ -389,6 +413,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   BonjourRoute: typeof BonjourRoute
+  ConfirmationInscriptionRoute: typeof ConfirmationInscriptionRoute
   DesinscriptionRoute: typeof DesinscriptionRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LaCasquetteRoute: typeof LaCasquetteRoute
@@ -401,6 +426,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CommandeConfirmationRoute: typeof CommandeConfirmationRoute
+  EnConfirmSubscriptionRoute: typeof EnConfirmSubscriptionRoute
   EnHelloRoute: typeof EnHelloRoute
   EnLesParisiiRoute: typeof EnLesParisiiRoute
   EnManifestoRoute: typeof EnManifestoRoute
@@ -434,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/bonjour'
       fullPath: '/bonjour'
       preLoaderRoute: typeof BonjourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirmation-inscription': {
+      id: '/confirmation-inscription'
+      path: '/confirmation-inscription'
+      fullPath: '/confirmation-inscription'
+      preLoaderRoute: typeof ConfirmationInscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/desinscription': {
@@ -532,6 +565,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en/'
       preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/confirm-subscription': {
+      id: '/en/confirm-subscription'
+      path: '/en/confirm-subscription'
+      fullPath: '/en/confirm-subscription'
+      preLoaderRoute: typeof EnConfirmSubscriptionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/hello': {
@@ -663,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   BonjourRoute: BonjourRoute,
+  ConfirmationInscriptionRoute: ConfirmationInscriptionRoute,
   DesinscriptionRoute: DesinscriptionRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LaCasquetteRoute: LaCasquetteRoute,
@@ -675,6 +716,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CommandeConfirmationRoute: CommandeConfirmationRoute,
+  EnConfirmSubscriptionRoute: EnConfirmSubscriptionRoute,
   EnHelloRoute: EnHelloRoute,
   EnLesParisiiRoute: EnLesParisiiRoute,
   EnManifestoRoute: EnManifestoRoute,

@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
               const { capProduct } = await import("@/lib/product");
               const order = await sellForOrder(recorded, capProduct.productId);
               const email = waitlistEmailFromCheckout({ ...s, payment_status: "paid" });
-              if (email) await addToWaitlist(email, "achat");
+              if (email) await addToWaitlist(email, "achat", s.metadata?.["lang"] === "en" ? "en" : "fr");
               try { await sendConfirmation(order); } catch (e) { console.error("Confirmation email failed", s.id, e); }
               try {
                 const { notifyOwnerOfSale } = await import("@/lib/owner-notifications.server");
