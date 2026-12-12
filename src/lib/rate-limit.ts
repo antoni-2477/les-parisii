@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Lang } from "@/i18n/routes";
 
-export const RATE_LIMITS = { contact: 5, waitlist: 5, checkout: 20 } as const;
+export const RATE_LIMITS = { contact: 5, waitlist: 5, checkout: 20, ai_draft: 30 } as const;
 export type RateLimitAction = keyof typeof RATE_LIMITS;
 
 export function rateLimitMessage(lang: Lang): string {

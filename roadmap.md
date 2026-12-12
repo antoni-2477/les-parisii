@@ -15,3 +15,9 @@
 - [x] Retirer les droits publics superflus et conserver uniquement le compteur de stock et les rôles personnels.
 - [x] 85 tests réussis ; seuil de limitation, déduplication et consentement vérifiés en base ; compteur public et abonnement realtime vérifiés sans toucher au stock ni aux commandes.
 - [ ] Privilèges par défaut du rôle interne supabase_admin : Supabase refuse leur modification ; les privilèges par défaut du rôle utilisé par les migrations du site sont fermés.
+
+# Réactivation des brouillons IA
+- [x] Remplacer la passerelle Lovable par le SDK Anthropic direct, avec consignes contre l’injection, une correction checkDraft et des erreurs françaises.
+- [x] Ajouter la limitation ai_draft de 30 par heure en base et conserver l’envoi exclusivement manuel.
+- [x] 95 tests réussis, types et compilation vérifiés ; ancienne passerelle et types générés supprimés.
+- [ ] Appel Anthropic réel et écran admin connecté sur Vercel : attend ANTHROPIC_API_KEY et le déploiement ; aucune session automatique n’est disponible pour ce Supabase externe.

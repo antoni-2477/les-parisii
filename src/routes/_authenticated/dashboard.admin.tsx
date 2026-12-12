@@ -83,10 +83,11 @@ function ContactReply({ id, repliedAt, replyBody }: { id: string; repliedAt: str
   const qc = useQueryClient();
   const [body, setBody] = useState("");
   const [aiError, setAiError] = useState<string | null>(null);
+  const [aiWarning, setAiWarning] = useState<string | null>(null);
   const draft = useMutation({
     mutationFn: () => draftFn({ data: { id } }),
-    onSuccess: (r) => { if (r.draft) { setBody(r.draft); setAiError(null); } else setAiError(r.error ?? "L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."); },
-    onError: () => setAiError("L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."),
+    onSuccess: (r) => { if (r.draft) { setBody(r.draft); setAiWarning(r.warning ?? null); setAiError(null); } else { setAiWarning(null); setAiError(r.error ?? "L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."); } },
+    onError: () => { setAiWarning(null); setAiError("L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."); },
   });
   const send = useMutation({ mutationFn: () => sendFn({ data: { id, body } }), onSuccess: () => void qc.invalidateQueries({ queryKey: ["contact-messages"] }) });
   if (repliedAt) return (
@@ -99,8 +100,9 @@ function ContactReply({ id, repliedAt, replyBody }: { id: string; repliedAt: str
     <div className="mt-3 grid gap-2">
       <Button type="button" variant="outline" size="sm" className="justify-self-start" onClick={() => draft.mutate()} disabled={draft.isPending}>{draft.isPending ? "Rédaction…" : "Proposer une réponse"}</Button>
       {aiError && <p role="alert" className="text-sm text-destructive">{aiError}</p>}
+      {aiWarning && <p className="text-sm text-muted-foreground">{aiWarning}</p>}
       <label htmlFor={`reply-${id}`} className="sr-only">Ta réponse</label>
-      <textarea id={`reply-${id}`} value={body} onChange={(e) => setBody(e.target.value)} rows={6} placeholder="Ta réponse…" className="w-full border border-border bg-background p-2 text-sm" />
+      <textarea id={`reply-${id}`} value={body} onChange={(e) => { setBody(e.target.value); setAiWarning(null); }} rows={6} placeholder="Ta réponse…" className="w-full border border-border bg-background p-2 text-sm" />
       <Button type="button" size="sm" className="justify-self-start" onClick={() => send.mutate()} disabled={send.isPending || body.trim().length < 2}>{send.isPending ? "Envoi…" : "Envoyer"}</Button>
       {send.isError && <p role="alert" className="text-sm text-destructive">L'envoi a échoué, ta réponse est conservée. Réessaie.</p>}
     </div>
