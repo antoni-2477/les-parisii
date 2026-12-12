@@ -7,7 +7,7 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
-import { listContactMessages } from "@/lib/contact.functions";
+import { draftContactReply, listContactMessages, sendContactReply } from "@/lib/contact.functions";
 import { subjectLabel, type ContactSubject } from "@/lib/contact";
 import { exportWaitlistCsv, getAdminOverview, setStock } from "@/lib/waitlist.functions";
 
@@ -68,10 +68,41 @@ function ContactMessages() {
               <p><strong>{m.prenom}</strong> · <a href={`mailto:${m.email}`} className="underline">{m.email}</a></p>
               <p className="text-muted-foreground">{subjectLabel(m.sujet as ContactSubject)}{m.numero_commande ? ` · ${m.numero_commande}` : ""} · {new Date(m.created_at).toLocaleString("fr-FR")}</p>
               <p className="mt-1 whitespace-pre-wrap">{m.message}</p>
+              <ContactReply id={m.id} repliedAt={m.replied_at} replyBody={m.reply_body} />
             </li>
           ))}
         </ul>
       )}
     </section>
+  );
+}
+
+function ContactReply({ id, repliedAt, replyBody }: { id: string; repliedAt: string | null; replyBody: string | null }) {
+  const draftFn = useServerFn(draftContactReply);
+  const sendFn = useServerFn(sendContactReply);
+  const qc = useQueryClient();
+  const [body, setBody] = useState("");
+  const [aiError, setAiError] = useState<string | null>(null);
+  const draft = useMutation({
+    mutationFn: () => draftFn({ data: { id } }),
+    onSuccess: (r) => { if (r.draft) { setBody(r.draft); setAiError(null); } else setAiError(r.error ?? "L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."); },
+    onError: () => setAiError("L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous."),
+  });
+  const send = useMutation({ mutationFn: () => sendFn({ data: { id, body } }), onSuccess: () => void qc.invalidateQueries({ queryKey: ["contact-messages"] }) });
+  if (repliedAt) return (
+    <div className="mt-3 border-l-2 border-foreground pl-3">
+      <p className="caption">Répondu le {new Date(repliedAt).toLocaleDateString("fr-FR")} à {new Date(repliedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</p>
+      <p className="mt-1 whitespace-pre-wrap">{replyBody}</p>
+    </div>
+  );
+  return (
+    <div className="mt-3 grid gap-2">
+      <Button type="button" variant="outline" size="sm" className="justify-self-start" onClick={() => draft.mutate()} disabled={draft.isPending}>{draft.isPending ? "Rédaction…" : "Proposer une réponse"}</Button>
+      {aiError && <p role="alert" className="text-sm text-destructive">{aiError}</p>}
+      <label htmlFor={`reply-${id}`} className="sr-only">Ta réponse</label>
+      <textarea id={`reply-${id}`} value={body} onChange={(e) => setBody(e.target.value)} rows={6} placeholder="Ta réponse…" className="w-full border border-border bg-background p-2 text-sm" />
+      <Button type="button" size="sm" className="justify-self-start" onClick={() => send.mutate()} disabled={send.isPending || body.trim().length < 2}>{send.isPending ? "Envoi…" : "Envoyer"}</Button>
+      {send.isError && <p role="alert" className="text-sm text-destructive">L'envoi a échoué, ta réponse est conservée. Réessaie.</p>}
+    </div>
   );
 }
