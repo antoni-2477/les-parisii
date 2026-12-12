@@ -1,0 +1,1 @@
+ALTER TABLE public.messages_contact ADD COLUMN reply_body text, ADD COLUMN replied_at timestamptz;

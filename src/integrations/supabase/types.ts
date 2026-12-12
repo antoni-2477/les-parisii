@@ -127,6 +127,8 @@ export type Database = {
           notified_at: string | null
           numero_commande: string | null
           prenom: string
+          replied_at: string | null
+          reply_body: string | null
           sujet: string
         }
         ComputedFields: never
@@ -138,6 +140,8 @@ export type Database = {
           notified_at?: string | null
           numero_commande?: string | null
           prenom: string
+          replied_at?: string | null
+          reply_body?: string | null
           sujet: string
         }
         Update: {
@@ -148,6 +152,8 @@ export type Database = {
           notified_at?: string | null
           numero_commande?: string | null
           prenom?: string
+          replied_at?: string | null
+          reply_body?: string | null
           sujet?: string
         }
         Relationships: []
