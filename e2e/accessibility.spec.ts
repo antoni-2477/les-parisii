@@ -46,9 +46,12 @@ test.describe("@safe accessibilité", () => {
       await expect(nav).not.toBeVisible();
       await page.goto(PAGES.hello[lang]);
       await expect(page.getByRole("main")).toBeVisible();
-      const subject = page.getByRole("button", { name: lang === "fr" ? "Une commande" : "An order", exact: true });
-      await subject.focus();
-      await page.keyboard.press("Enter");
+      const subject = page.getByRole("group", { name: lang === "fr" ? "Sujet" : "Subject", exact: true }).getByRole("button", { name: lang === "fr" ? "Ma commande" : "My order", exact: true });
+      await expect(async () => {
+        await subject.focus();
+        await page.keyboard.press("Enter");
+        await expect(subject).toHaveAttribute("aria-pressed", "true");
+      }).toPass();
       await expect(page.getByLabel(lang === "fr" ? "Numéro de commande" : "Order number", { exact: true })).toBeVisible();
       // Restart at the top before traversing all fields with Tab.
       await page.getByRole("link", { name: lang === "fr" ? "Les Parisii — accueil" : "Les Parisii — home", exact: true }).focus();
@@ -67,6 +70,14 @@ test.describe("@safe accessibilité", () => {
         if (reached.size === ids.length) break;
       }
       expect([...reached].sort()).toEqual([...ids].sort());
+      const newsletter = page.getByRole("contentinfo").getByRole("textbox", { name: "Email", exact: true });
+      for (let i = 0; i < 40; i++) {
+        await page.keyboard.press("Tab");
+        if (await newsletter.evaluate(el => el === document.activeElement)) break;
+      }
+      await expect(newsletter).toBeFocused();
+      const outline = await newsletter.evaluate(el => getComputedStyle(el).outlineStyle);
+      expect(outline).not.toBe("none");
     });
   }
 });

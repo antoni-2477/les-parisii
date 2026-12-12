@@ -58,3 +58,5 @@ use the editor.
 - The order confirmation summary returns only first name, postal code, city, quantity and total, refuses sessions older than 24 h and is rate limited; Stripe error details are logged server-side only.
 - Retention (GDPR) runs nightly via pg_cron calling public.purge_retention(); change durations there only.
 - E2E: Playwright lives in e2e/ (outside vitest's src/ include and tsconfig), runs only in GitHub Actions against Vercel; @safe tests never submit valid forms or pay, @full is manual and refuses pk_live keys.
+- Axe/keyboard tests stay in e2e under @safe; attach axe results and never submit valid forms.
+- Contact–order links are assigned by the database trigger from strict order numbers; indexed optional foreign keys preserve messages when an order is deleted.

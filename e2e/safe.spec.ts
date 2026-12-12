@@ -126,3 +126,26 @@ test.describe("@safe formulaires (jamais de soumission valide)", () => {
     w.check();
   });
 });
+
+test.describe("@safe newsletter", () => {
+  for (const lang of ["fr", "en"] as const) {
+    test(`newsletter invalide sans envoi ${lang}`, async ({ page }) => {
+      await setLang(page, lang);
+      await page.goto(PAGES.home[lang]);
+      const footer = page.getByRole("contentinfo");
+      const email = footer.getByRole("textbox", { name: "Email", exact: true });
+      const subscribe = footer.getByRole("button", { name: lang === "fr" ? "S'abonner" : "Subscribe", exact: true });
+      const writes: string[] = [];
+      page.on("request", request => { if (request.method() === "POST") writes.push(request.url()); });
+      await subscribe.click();
+      await expect(email).toBeFocused();
+      for (const value of ["not-an-email", "😀", "<script>alert(1)</script>"]) {
+        await email.fill(value);
+        await subscribe.click();
+        expect(await email.evaluate(el => (el as HTMLInputElement).validity.valid)).toBe(false);
+      }
+      expect(writes).toEqual([]);
+      await expect(email).toHaveAttribute("maxlength", "255");
+    });
+  }
+});

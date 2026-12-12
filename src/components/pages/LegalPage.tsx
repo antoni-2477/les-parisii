@@ -15,7 +15,7 @@ export function LegalPage({ kind }: { kind: "terms" | "legal" | "privacy" }) {
         <h1 className="py-16 text-5xl md:py-24 md:text-7xl">{t(`legalPages.${kind}.title`)}</h1>
         {sections.map((section, index) => <section key={section.heading} id={kind === "terms" && index === 6 ? "retractation" : undefined} className="scroll-mt-8 border-t border-border py-8">
           <h2 className="text-2xl md:text-3xl">{section.heading}</h2>
-          {section.paragraphs.map((paragraph, i) => <p key={i} className="mt-5 whitespace-pre-line break-words text-lg leading-relaxed">{paragraph}</p>)}
+          {section.paragraphs.map((paragraph, i) => <p key={i} className="mt-5 whitespace-pre-line break-words text-lg leading-relaxed">{paragraph.split(/(https:\/\/lovable\.dev\/privacy)/g).map((part, j) => part === "https://lovable.dev/privacy" ? <a key={j} href={part} className="underline" target="_blank" rel="noopener noreferrer">{part}</a> : part)}</p>)}
         </section>)}
       </article>
     </main>

@@ -28,6 +28,8 @@
 
 # Checklist qualité
 - [x] Source newsletter et relations des tables par migration ; pages légales FR/EN, liens et consentement paiement.
-- [ ] Tests newsletter/relations/purge.
-- [ ] Tests axe et clavier, corrections sans changement de design.
-- [ ] Documentation, README et vérifications finales.
+- [x] Relations, newsletter et purge vérifiées par test transactionnel annulé.
+- [x] 28 audits axe et 4 parcours clavier réussis, corrections sans changement de design.
+- [x] docs/ERD.md, docs/ACCESSIBILITE.md et README remplacé ; audit copié à l’identique.
+- [ ] Vérification finale de toute la suite safe.
+- [x] Corriger la TVA en FR/EN : FR10828381616.
