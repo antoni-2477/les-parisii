@@ -1,0 +1,58 @@
+name: Tests Playwright
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: "Niveau de tests"
+        type: choice
+        options: [safe, full]
+        default: safe
+      base_url:
+        description: "URL à tester (vide = https://les-parisii.vercel.app)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: "1"
+      E2E_LEVEL: ${{ github.event.inputs.level || 'safe' }}
+      BASE_URL: ${{ github.event.inputs.base_url || github.event.deployment_status.target_url || 'https://les-parisii.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - name: Dépendances
+        run: bun install --frozen-lockfile
+      - name: Cache des navigateurs Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+      - name: Navigateurs Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Tests (${{ env.E2E_LEVEL }}) sur ${{ env.BASE_URL }}
+        run: npx playwright test
+      - name: Résumé en français
+        if: always()
+        run: node e2e/summary.mjs
+      - name: Rapport et captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

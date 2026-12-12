@@ -57,3 +57,4 @@ use the editor.
 - Rate-limit IP hashes use RATE_LIMIT_SECRET (fallback to the service role key with a logged warning) so rotating Supabase keys never resets limits.
 - The order confirmation summary returns only first name, postal code, city, quantity and total, refuses sessions older than 24 h and is rate limited; Stripe error details are logged server-side only.
 - Retention (GDPR) runs nightly via pg_cron calling public.purge_retention(); change durations there only.
+- E2E: Playwright lives in e2e/ (outside vitest's src/ include and tsconfig), runs only in GitHub Actions against Vercel; @safe tests never submit valid forms or pay, @full is manual and refuses pk_live keys.

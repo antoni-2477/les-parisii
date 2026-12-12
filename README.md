@@ -22,3 +22,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Tests Playwright
+
+Les tests de bout en bout (dossier `e2e/`) tournent sur GitHub Actions contre le site Vercel ; rien à installer sur ton ordinateur.
+
+- **Automatique** : après chaque déploiement Production réussi sur Vercel, les tests « safe » se lancent (ils n'écrivent rien, n'envoient aucun e-mail et ne paient rien).
+- **Résultats** : onglet **Actions** du dépôt → « Tests Playwright » → la dernière exécution. Le résumé en français liste les échecs ; le rapport complet et les captures sont dans l'artefact **playwright-report** en bas de la page.
+- **Lancer « full » à la main** : onglet **Actions** → « Tests Playwright » → **Run workflow** → choisir `full` → **Run workflow**. Il fait un vrai paiement de test (carte 4242), un abandon de paiement et un envoi du formulaire Bonjour avec une adresse @example.com. Il refuse de tourner si le site utilise une clé Stripe live. Attention : le paiement test décompte une casquette du stock réel et crée une commande de test.

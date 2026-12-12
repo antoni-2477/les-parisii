@@ -21,3 +21,7 @@
 - [x] Ajouter la limitation ai_draft de 30 par heure en base et conserver l’envoi exclusivement manuel.
 - [x] 95 tests réussis, types et compilation vérifiés ; ancienne passerelle et types générés supprimés.
 - [ ] Appel Anthropic réel et écran admin connecté sur Vercel : attend ANTHROPIC_API_KEY et le déploiement ; aucune session automatique n’est disponible pour ce Supabase externe.
+
+- [x] Audit sécurité n°2 (confirmation minimale, erreurs Stripe, RATE_LIMIT_SECRET, purge RGPD)
+- [ ] Ajouter RATE_LIMIT_SECRET dans Vercel (attend le propriétaire)
+- [x] Tests Playwright sur GitHub Actions
