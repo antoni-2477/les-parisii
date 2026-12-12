@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Lang } from "@/i18n/routes";
 
-export const RATE_LIMITS = { contact: 5, waitlist: 5, checkout: 20, ai_draft: 30 } as const;
+export const RATE_LIMITS = { contact: 5, waitlist: 5, checkout: 20, ai_draft: 30, order_summary: 30 } as const;
 export type RateLimitAction = keyof typeof RATE_LIMITS;
 
 export function rateLimitMessage(lang: Lang): string {
@@ -31,7 +31,7 @@ export function requestIp(headers: Pick<Headers, "get">): string {
 
 /** A keyed HMAC prevents both plaintext storage and offline IP dictionary lookups. */
 export async function hashIpForRateLimit(ip: string, secret: string): Promise<string> {
-  if (!secret) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not configured");
+  if (!secret) throw new Error("RATE_LIMIT_SECRET is not configured");
   const encoder = new TextEncoder();
   const key = await globalThis.crypto.subtle.importKey(
     "raw",
@@ -42,4 +42,12 @@ export async function hashIpForRateLimit(ip: string, secret: string): Promise<st
   );
   const signature = await globalThis.crypto.subtle.sign("HMAC", key, encoder.encode(ip.toLowerCase()));
   return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/** Dedicated secret; falls back to the service role key (with a warning) until RATE_LIMIT_SECRET is set. */
+export function rateLimitSecret(env: Record<string, string | undefined>, warn: (msg: string) => void = console.warn): string {
+  const own = env["RATE_LIMIT_SECRET"];
+  if (own) return own;
+  warn("RATE_LIMIT_SECRET is missing; falling back to SUPABASE_SERVICE_ROLE_KEY for rate-limit hashing");
+  return env["SUPABASE_SERVICE_ROLE_KEY"] ?? "";
 }

@@ -248,28 +248,6 @@ export type Database = {
         }
         Relationships: []
       }
-      users: {
-        Row: {
-          created_at: string
-          email: string
-          id: string
-          name: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          email: string
-          id?: string
-          name: string
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          id?: string
-          name?: string
-        }
-        Relationships: []
-      }
     }
     Views: {
       [_ in never]: never
@@ -309,6 +287,7 @@ export type Database = {
           unsub_token: string
         }[]
       }
+      purge_retention: { Args: Record<PropertyKey, never>; Returns: undefined }
       sell_stock: { Args: { _product: string; _qty: number }; Returns: number }
       sell_stock_numbered: {
         Args: { _product: string; _qty: number }

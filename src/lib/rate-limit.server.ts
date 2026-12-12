@@ -1,13 +1,13 @@
 import { getRequest } from "@tanstack/react-start/server";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Lang } from "@/i18n/routes";
-import { hashIpForRateLimit, RATE_LIMITS, rateLimitMessage, requestIp, temporaryFailureMessage, type RateLimitAction } from "./rate-limit";
+import { hashIpForRateLimit, RATE_LIMITS, rateLimitMessage, rateLimitSecret, requestIp, temporaryFailureMessage, type RateLimitAction } from "./rate-limit";
 
 /** Atomic counters in Postgres work across isolated Vercel serverless invocations. */
 export async function assertWithinRateLimit(action: RateLimitAction, lang: Lang): Promise<void> {
   const request = getRequest();
   const ip = requestIp(request?.headers ?? new Headers());
-  const secret = process.env["SUPABASE_SERVICE_ROLE_KEY"] ?? "";
+  const secret = rateLimitSecret(process.env);
   const ipHash = await hashIpForRateLimit(ip, secret);
   const { data, error } = await supabaseAdmin.rpc("consume_rate_limit", {
     _action: action,

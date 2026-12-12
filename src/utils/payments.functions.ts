@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { capProduct } from "@/lib/product";
 import { stripeShippingOptions } from "@/lib/shipping";
-import { checkoutReturnUrl } from "@/lib/checkout";
+import { checkoutReturnUrl, genericPaymentError, isOrderSummaryExpired, orderSummaryExpiredMessage, toOrderSummary, type OrderSummary } from "@/lib/checkout";
 
 const isEnv = (e: unknown): e is StripeEnv => e === "sandbox" || e === "live";
 
@@ -41,40 +41,33 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       });
       return { clientSecret: session.client_secret ?? "" };
     } catch (error) {
-      return { error: getStripeErrorMessage(error) };
+      return { error: getStripeErrorMessage(error, lang) };
     }
   });
 
-export type OrderSummary = {
-  paid: boolean;
-  quantity: number;
-  total: number;
-  currency: string;
-  name: string | null;
-  address: string[];
-};
+export type { OrderSummary } from "@/lib/checkout";
 
 export const getOrderSummary = createServerFn({ method: "POST" })
-  .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
+  .inputValidator((data: { sessionId: string; environment: StripeEnv; locale?: "fr" | "en" }) => {
     if (!/^cs_[a-zA-Z0-9_]+$/.test(data.sessionId)) throw new Error("Commande invalide");
     if (!isEnv(data.environment)) throw new Error("Environnement invalide");
+    if (data.locale !== undefined && data.locale !== "fr" && data.locale !== "en") throw new Error("Langue invalide");
     return data;
   })
   .handler(async ({ data }): Promise<OrderSummary | { error: string }> => {
+    const lang = data.locale ?? "fr";
+    try {
+      const { assertWithinRateLimit } = await import("@/lib/rate-limit.server");
+      await assertWithinRateLimit("order_summary", lang);
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : genericPaymentError(lang) };
+    }
     try {
       const stripe = createStripeClient(data.environment);
       const s = await stripe.checkout.sessions.retrieve(data.sessionId, { expand: ["line_items"] });
-      const ship = s.collected_information?.shipping_details;
-      const a = ship?.address;
-      return {
-        paid: s.payment_status !== "unpaid",
-        quantity: s.line_items?.data[0]?.quantity ?? 1,
-        total: (s.amount_total ?? 0) / 100,
-        currency: s.currency ?? "eur",
-        name: ship?.name ?? null,
-        address: a ? [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(" ")].filter((x): x is string => !!x) : [],
-      };
+      if (isOrderSummaryExpired(s.created)) return { error: orderSummaryExpiredMessage(lang) };
+      return toOrderSummary(s);
     } catch (error) {
-      return { error: getStripeErrorMessage(error) };
+      return { error: getStripeErrorMessage(error, lang) };
     }
   });

@@ -15,10 +15,10 @@ export function ConfirmationPage() {
   const search = useSearch({ strict: false }) as { session_id?: string };
   const session_id = search.session_id;
   const q = useQuery({
-    queryKey: ["order", session_id],
+    queryKey: ["order", session_id, lang],
     enabled: !!session_id,
     queryFn: async () => {
-      const r = await getOrderSummary({ data: { sessionId: session_id!, environment: getStripeEnvironment() } });
+      const r = await getOrderSummary({ data: { sessionId: session_id!, environment: getStripeEnvironment(), locale: lang } });
       if ("error" in r) throw new Error(r.error);
       return r;
     },
@@ -29,7 +29,7 @@ export function ConfirmationPage() {
       <Header />
       <main className="mx-auto max-w-2xl border-t border-border px-4 py-14 md:px-6">
         {!session_id || q.isError ? (
-          <><h1 className="text-4xl">{t("confirmation.notFound")}</h1><p className="mt-4 text-muted-foreground">{t("confirmation.notFoundText")}</p></>
+          <><h1 className="text-4xl">{t("confirmation.notFound")}</h1><p className="mt-4 text-muted-foreground">{q.isError && q.error instanceof Error && q.error.message ? q.error.message : t("confirmation.notFoundText")}</p></>
         ) : !o ? (
           <p className="text-muted-foreground">{t("confirmation.loading")}</p>
         ) : (
@@ -41,7 +41,7 @@ export function ConfirmationPage() {
               <dt className="text-muted-foreground">{t("confirmation.product")}</dt><dd>{t("product.name")}</dd>
               <dt className="text-muted-foreground">{t("confirmation.quantity")}</dt><dd>{o.quantity}</dd>
               <dt className="text-muted-foreground">{t("confirmation.total")}</dt><dd>{o.total.toLocaleString(lang === "en" ? "en-GB" : "fr-FR", { style: "currency", currency: o.currency.toUpperCase() })}</dd>
-              {o.address.length > 0 && (<><dt className="text-muted-foreground">{t("confirmation.delivery")}</dt><dd>{o.name && <span className="block">{o.name}</span>}{o.address.map((l) => <span key={l} className="block">{l}</span>)}</dd></>)}
+              {(o.firstName || o.city) && (<><dt className="text-muted-foreground">{t("confirmation.delivery")}</dt><dd>{[o.firstName, [o.postalCode, o.city].filter(Boolean).join(" ")].filter(Boolean).join(" · ")}</dd></>)}
             </dl>
             <p className="mt-6 text-sm">{t("confirmation.footer", { min: capProduct.dispatchMinHours, max: capProduct.dispatchMaxHours, days: capProduct.returnDays })}</p>
           </>

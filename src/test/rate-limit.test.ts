@@ -3,7 +3,7 @@ import { hashIpForRateLimit, RATE_LIMITS, rateLimitMessage, requestIp } from "@/
 
 describe("persistent IP rate limiting", () => {
   it("applies the audited hourly limits", () => {
-    expect(RATE_LIMITS).toEqual({ contact: 5, waitlist: 5, checkout: 20, ai_draft: 30 });
+    expect(RATE_LIMITS).toEqual({ contact: 5, waitlist: 5, checkout: 20, ai_draft: 30, order_summary: 30 });
   });
   it("prefers Vercel's real IP header and otherwise reads forwarded IPs", () => {
     expect(requestIp(new Headers({ "x-real-ip": "203.0.113.8", "x-forwarded-for": "198.51.100.2" }))).toBe("203.0.113.8");
