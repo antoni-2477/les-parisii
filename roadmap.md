@@ -31,5 +31,5 @@
 - [x] Relations, newsletter et purge vérifiées par test transactionnel annulé.
 - [x] 28 audits axe et 4 parcours clavier réussis, corrections sans changement de design.
 - [x] docs/ERD.md, docs/ACCESSIBILITE.md et README remplacé ; audit copié à l’identique.
-- [ ] Vérification finale de toute la suite safe.
+- [x] Suite safe : 88 réussis, 2 ignorés (stock non épuisé), aucun échec ; 105 Vitest réussis, compilation OK.
 - [x] Corriger la TVA en FR/EN : FR10828381616.
