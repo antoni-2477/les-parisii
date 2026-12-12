@@ -1,123 +1,533 @@
 {
-  "meta": {
-    "home": { "title": "Les Parisii — The Parisian cap, €45", "description": "The Les Parisii cap: an everyday Paris essential. Simple, well made, for the people who live the city.", "ogTitle": "Les Parisii — Paris, worn every day", "ogDescription": "An iconic cap, simple and well made, for the city and the people who live it." },
-    "cap": { "title": "The Les Parisii Cap — Navy · €45", "description": "The Les Parisii cap in cotton, navy with an embroidered white monogram. Red under-visor, adjustable size.", "ogDescription": "The everyday Paris cap. Cotton, embroidered monogram, red under-visor." },
-    "parisii": { "title": "The Parisii, people of the Seine — Before Paris", "description": "Before Paris, there were the Parisii: Gallic boatmen of the Seine, gold staters, the Pillar of the Boatmen, and a name that has lasted centuries.", "ogTitle": "The Parisii, people of the Seine", "ogDescription": "The Gallic people who gave Paris its name, and gave us ours." },
-    "monogram": { "title": "Paris in five letters — The Les Parisii monogram", "description": "The five letters of PARIS in a single sign: the story of the Les Parisii monogram.", "ogTitle": "The Les Parisii monogram", "ogDescription": "The five letters of PARIS in a single sign." },
-    "manifesto": { "title": "The manifesto — Les Parisii", "description": "New York has its cap. Paris didn't. The Les Parisii manifesto.", "ogTitle": "The Les Parisii manifesto", "ogDescription": "New York has its cap. Paris didn't." },
-    "hello": { "title": "Hello — Les Parisii", "description": "A question about your cap or your order? Write to us. We answer ourselves, usually within 48 hours.", "ogDescription": "Write to us. We answer ourselves, usually within 48 hours." },
-    "shipping": { "title": "Shipping — Les Parisii", "description": "Free Mondial Relay pickup point, or home delivery with Colissimo. Shipped from Paris within 2 to 3 business days.", "ogDescription": "Free pickup point delivery. Shipped from Paris within 2 to 3 business days." },
-    "confirmation": { "title": "Thanks for your order — Les Parisii", "description": "Your Les Parisii cap order confirmation." },
-    "unsubscribe": { "title": "Unsubscribe", "description": "Unsubscribe from the Les Parisii waiting list." },
-    "waitlistConfirmation": { "title": "Confirm your subscription", "description": "Confirm your subscription to the Les Parisii waiting list." }
-  },
-  "nav": {
-    "cap": "The Cap", "parisii": "Les Parisii", "history": "History", "monogram": "Monogram", "spirit": "Spirit", "manifesto": "Manifesto", "hello": "Hello",
-    "main": "Main menu", "mobile": "Mobile menu", "menu": "Menu", "search": "Search", "account": "My account", "signIn": "Sign in", "bag": "Bag", "homeLabel": "Les Parisii — home", "language": "Language", "home": "Home", "breadcrumb": "Breadcrumb"
-  },
-  "footer": {
-    "newsletter": "Newsletter", "newsletterText": "Sign up for news about our collections, exclusive offers and events.", "email": "Email", "subscribe": "Subscribe",
-    "country": "country: France", "language": "language: English",
-    "help": "NEED HELP?", "info": "Information", "brand": "Les Parisii",
-    "links": { "faq": "faq", "shipping": "shipping", "returns": "returns", "track": "track your parcel", "hello": "hello", "terms": "terms of sale", "privacy": "privacy policy", "brand": "the brand", "join": "join us" }
-  },
-  "common": { "discoverCap": "Discover the cap", "backHome": "Back to home" },
-  "product": {
-    "name": "The Les Parisii Cap", "price": "€{{price}}", "freeRelay": "Free delivery to a pickup point",
-    "pitch": "An everyday Paris essential. A simple cap, made for the city and the people who really live it.",
-    "color": "Colour", "colorValue": "Navy · red under-visor", "size": "Size", "sizeValue": "One size, adjustable",
-    "dispatch": "Ships within {{min}}–{{max}} h", "returns": "Returns within {{days}} days (at your cost)",
-    "descTitle": "Description & details", "desc": "A classic six-panel shape, a curved visor and the Les Parisii monogram embroidered in white. The red under-visor brings the contrast; the back strap adjusts the fit. Les Parisii label inside.",
-    "materialsTitle": "Materials & care", "cotton": "{{pct}}% cotton.", "care": "To keep the embroidery and the shape, hand wash gently and let it air dry.",
-    "deliveryTitle": "Shipping & returns", "deliveryText": "Your order ships within {{min}} to {{max}} hours.", "returnsText": "Returns accepted within {{days}} days, return shipping at your cost."
-  },
-  "gallery": {
-    "photos": [
-      { "label": "Front", "alt": "Navy Les Parisii cap, embroidered white monogram" },
-      { "label": "Side", "alt": "Side view of the Les Parisii cap and its curved visor" },
-      { "label": "Back", "alt": "Back of the Les Parisii cap and adjustment strap" },
-      { "label": "Inside", "alt": "Inside the Les Parisii cap, red under-visor and label" },
-      { "label": "Label", "alt": "Les Parisii inside label, the authentic Parisian cap" },
-      { "label": "Embroidery", "alt": "Close-up of the embroidered Les Parisii monogram" }
-    ],
-    "zoom": "Enlarge photo", "thumbs": "Photos of the cap", "prev": "Previous photo", "next": "Next photo"
-  },
-  "checkout": {
-    "payment": "Payment · {{qty}} × €{{price}}", "close": "Close payment", "series": "Series {{series}} · {{counter}}",
-    "quantity": "Quantity", "less": "Decrease quantity", "more": "Increase quantity", "notify": "Tell me about the next series",
-    "add": "Add to bag", "freeFrance": "Free delivery in France", "soldOut": "Series {{series}} sold out",
-    "waitlistDone": "Noted. We'll let you know about the next series.", "waitlistPending": "Check your inbox to confirm your subscription.", "emailPlaceholder": "your@email.com", "notifyBtn": "Notify me",
-    "waitlistError": "Invalid email or something went wrong, try again.",
-    "errSoldOut": "Series 01 sold out", "errFew": "Only {{count}} cap(s) left", "errNoProduct": "Product not found"
-  },
+ "meta": {
   "home": {
-    "heroAlt": "Sami and Maëlle on metro line 7", "hero1": "Paris is worn", "hero2": "every day.",
-    "heroText": "Paris is lived, not performed.<br/>A world city, intimate and always moving.", "order": "Order here", "heroCaption": "Sami & Maëlle — Line 7 — 11:17 pm",
-    "capAlt": "Navy Les Parisii cap", "capText": "An everyday Paris essential. An iconic cap, simple and well made, for the city and the people who really live it.", "price": "€45", "seeProduct": "See the cap",
-    "gallery": ["Maëlle & Emma — Bastille — 9:22 pm", "Café on rue Mansart — 7:42 pm", "Karim — Quai de Valmy — 3:08 pm"],
-    "quote": "Before Paris, there were the Parisii.<br/>Today, there are the people who live the city.", "community": "A community of today's Parisians.<br/>Curious, demanding, rooted in their city.", "readManifesto": "Read the manifesto",
-    "cards": [
-      { "t": "Before Paris, the Parisii", "d": "The people who gave the city its name, and gave us ours.", "img": "Old map of the Parisii territory" },
-      { "t": "Paris in five letters", "d": "From the first pencil line to the embroidery", "img": "Drawing of the Les Parisii monogram" },
-      { "t": "Paris, from living here", "d": "A city that inspires us and feels like home.", "img": "Paris rooftops" }
-    ]
+   "title": "Les Parisii — The Parisian cap, €45",
+   "description": "The Les Parisii cap: an everyday Paris essential. Simple, well made, for the people who live the city.",
+   "ogTitle": "Les Parisii — Paris, worn every day",
+   "ogDescription": "An iconic cap, simple and well made, for the city and the people who live it."
+  },
+  "cap": {
+   "title": "The Les Parisii Cap — Navy · €45",
+   "description": "The Les Parisii cap in cotton, navy with an embroidered white monogram. Red under-visor, adjustable size.",
+   "ogDescription": "The everyday Paris cap. Cotton, embroidered monogram, red under-visor."
   },
   "parisii": {
-    "crumb": "Les Parisii", "kicker": "History", "title": "The Parisii, people of the Seine", "subtitle": "Before Paris, there were the Parisii.", "mapAlt": "Old book open on a map of the Parisii territory",
-    "p1": "Around the 3<sup>rd</sup> century BC, this Gallic people settled on the banks of the Seine. Boatmen, traders, craftsmen, they held the river and its trade. At the heart of their land stood Lutetia.",
-    "p2": "In 52 BC, they rose against Rome alongside Vercingetorix. They chose to burn their town and its bridges rather than hand it over.",
-    "coinAlt": "Engraving of a gold stater", "goldTitle": "Gold and the horse", "gold": "The Parisii struck some of the finest gold staters in all of Gaul. On one side, a profile with swirling locks. On the other, a stylised horse at full gallop under a net. Bold, almost modern design. Two thousand years later, it hasn't aged a day.",
-    "pillarAlt": "Engraving of the Pillar of the Boatmen", "pillarTitle": "The Pillar of the Boatmen", "pillar": "The oldest monument in Paris is theirs. Under Tiberius, the boatmen of Lutetia raised a carved pillar where Roman gods stand next to Gallic ones, Esus and Cernunnos among them. It was found in 1711 under Notre-Dame and can be seen today at the Musée de Cluny. The ship on the Paris coat of arms comes from these boatmen.",
-    "lutetiaTitle": "From Lutetia to Paris", "lutetia": "Lutetia became Roman, then in the 4<sup>th</sup> century it took the name of its people: Paris.", "quote": "The name of the Parisii has crossed the centuries, and today we wear it."
+   "title": "The Parisii, people of the Seine — Before Paris",
+   "description": "Before Paris, there were the Parisii: Gallic boatmen of the Seine, gold staters, the Pillar of the Boatmen, and a name that has lasted centuries.",
+   "ogTitle": "The Parisii, people of the Seine",
+   "ogDescription": "The Gallic people who gave Paris its name, and gave us ours."
   },
   "monogram": {
-    "crumb": "Paris in five letters", "kicker": "The monogram", "title": "The Les Parisii monogram", "subtitle": "Paris in five letters.",
-    "p1": "In France, interlacing letters is an old tradition. Charlemagne signed with a monogram and Louis XIV made two crowned Ls his emblem. Henri II's cipher at Fontainebleau can still be read two ways. Ours carries on that heritage, this time for a city.",
-    "p2": "The five letters of PARIS come together in a single sign. The I is the column, the R and the P share one loop, the A opens like an arch and the S hides backwards in the curves. The dot on the I is the tip of the Eiffel Tower.",
-    "zoom": "Enlarge the monogram chart", "tableAlt": "How the monogram is built: P, A, R, I, S in a single sign", "tableTitle": "Monogram chart", "tableAlt2": "How the Les Parisii monogram is built",
-    "quote": "It's a code: there are those who know and those who don't. And there are those who wear it and those who don't."
+   "title": "Paris in five letters — The Les Parisii monogram",
+   "description": "The five letters of PARIS in a single sign: the story of the Les Parisii monogram.",
+   "ogTitle": "The Les Parisii monogram",
+   "ogDescription": "The five letters of PARIS in a single sign."
   },
   "manifesto": {
-    "crumb": "The manifesto", "photoAlt": "A Parisian woman wearing the Les Parisii cap, leaning on a wall by the Seine", "title": "The manifesto", "subtitle": "New York has its cap. Paris didn't.",
-    "p1": "The “Paris” people wear today is found in two places: souvenir shops and luxury house windows. On one side, printed Eiffel Towers and “I love Paris”. On the other, prices out of reach. In between, there was nothing for the people who live the city.",
-    "p2": "Les Parisii fill that gap.",
-    "p3": "Before Lutetia became Paris, a Gallic people lived on the banks of the Seine: the Parisii. The city takes its name from them. <em>We wear theirs.</em>",
-    "p4": "Our sign fits in five letters. P, A, R, I and S interlace in a single monogram, the way French kings marked their castles and families embroidered their linen. The dot on the I is the tip of the Eiffel Tower. The rest, you have to know how to read.",
-    "p5": "It's a code. There are those who know and those who don't. There are those who wear it and those who don't.",
-    "p6": "We don't make souvenirs or luxury. We make a well-made cap at a fair price. It's for Parisians by birth, for those who left, and for those who know the city better than its postcards.",
-    "p7": "No slogan, no empty promises. We're starting with one hundred caps, and the people who wear them will be the first.",
-    "closing": "Paris finally has its sign."
+   "title": "The manifesto — Les Parisii",
+   "description": "New York has its cap. Paris didn't. The Les Parisii manifesto.",
+   "ogTitle": "The Les Parisii manifesto",
+   "ogDescription": "New York has its cap. Paris didn't."
   },
   "hello": {
-    "crumb": "Hello", "title": "Bonjour.", "intro": "A question about your cap, your order, or just want to say hello?\nWrite to us. We answer ourselves, usually within 48 hours.",
-    "faq": "Frequently asked",
-    "qOrder": "My order", "aOrder": "It ships within {{min}} to {{max}} hours. When it leaves, you get an email with the tracking link.",
-    "qSize": "Size", "aSize": "One size, adjustable at the back.",
-    "qReturns": "Returns", "aReturns": "You have {{days}} days to send it back. Return shipping is at your cost. A returned cap is never resold.",
-    "qSeries": "Next series", "aSeries": "To hear about the next series, sign up on the <link>cap page</link>.",
-    "write": "Write to us", "press": "Press, shops, collabs: same address.", "legal": "Legal notice", "terms": "Terms of sale"
-  },
-  "contact": {
-    "firstName": "First name", "email": "Email", "subject": "Subject", "orderNumber": "Order number", "message": "Message", "website": "Website",
-    "subjects": { "commande": "My order", "retour": "Return", "presse": "Press & collab", "autre": "Other" },
-    "send": "Send", "sending": "Sending…", "sendError": "Couldn't send.", "success": "Got it. We'll get back to you soon.",
-    "privacy": "Your details are only used to reply to you. They are never sold or used for advertising.",
-    "err": { "firstName": "Your first name?", "max100": "100 characters max", "email": "Invalid email", "emailLong": "Email too long", "subject": "Pick a subject", "orderLong": "Number too long", "messageShort": "A few more words?", "max2000": "2000 characters max" }
+   "title": "Hello — Les Parisii",
+   "description": "A question about your cap or your order? Write to us. We answer ourselves, usually within 48 hours.",
+   "ogDescription": "Write to us. We answer ourselves, usually within 48 hours."
   },
   "shipping": {
-    "crumb": "Shipping", "title": "Shipping", "rates": "Rates", "free": "free",
-    "options": { "mondial_relay": "Mondial Relay pickup point", "colissimo": "Home delivery with Colissimo" },
-    "days": "{{min}} business days", "daysRange": "{{min}} to {{max}} business days",
-    "p1": "We ship within 2 to 3 business days after your payment, from Paris.<br/>Each cap travels in a box that protects its shape.<br/>As soon as it ships, you get an email with your tracking number.",
-    "p2": "For now, we only deliver in mainland France.",
-    "damaged": "Damaged parcel, or it never arrived? Write to us at <mail>{{email}}</mail><br/>with your order number. We'll sort it out."
+   "title": "Shipping — Les Parisii",
+   "description": "Free Mondial Relay pickup point, or home delivery with Colissimo. Shipped from Paris within 2 to 3 business days.",
+   "ogDescription": "Free pickup point delivery. Shipped from Paris within 2 to 3 business days."
   },
   "confirmation": {
-    "notFound": "Order not found", "notFoundText": "We couldn't find this order.", "loading": "Loading your order…",
-    "thanks": "Thanks for your order.", "pending": "Payment being confirmed.", "thanksText": "Your cap will soon be in Paris… or at your place.", "pendingText": "You'll get a confirmation as soon as the payment goes through.",
-    "product": "Product", "quantity": "Quantity", "total": "Total", "delivery": "Delivery",
-    "footer": "Ships within {{min}}–{{max}} h · Returns within {{days}} days (at your cost)."
+   "title": "Thanks for your order — Les Parisii",
+   "description": "Your Les Parisii cap order confirmation."
   },
-  "unsubscribe": { "title": "Unsubscribe", "invalid": "This unsubscribe link isn't valid.", "done": "You're unsubscribed: no more emails about upcoming series.", "pending": "Unsubscribing…" },
-  "waitlistConfirmation": { "title": "Confirm your subscription", "invalid": "This confirmation link isn't valid.", "done": "Your subscription is confirmed. We'll let you know about the next series.", "pending": "Confirming…" }
+  "unsubscribe": {
+   "title": "Unsubscribe",
+   "description": "Unsubscribe from the Les Parisii waiting list."
+  },
+  "waitlistConfirmation": {
+   "title": "Confirm your subscription",
+   "description": "Confirm your subscription to the Les Parisii waiting list."
+  },
+  "legal": {
+   "title": "Legal notice — Les Parisii",
+   "description": "Legal notice for the Les Parisii website."
+  },
+  "terms": {
+   "title": "Terms and conditions of sale — Les Parisii",
+   "description": "Terms and conditions of sale for the Les Parisii website."
+  },
+  "privacy": {
+   "title": "Privacy policy — Les Parisii",
+   "description": "Privacy policy for the Les Parisii website."
+  }
+ },
+ "nav": {
+  "cap": "The Cap",
+  "parisii": "Les Parisii",
+  "history": "History",
+  "monogram": "Monogram",
+  "spirit": "Spirit",
+  "manifesto": "Manifesto",
+  "hello": "Hello",
+  "main": "Main menu",
+  "mobile": "Mobile menu",
+  "menu": "Menu",
+  "search": "Search",
+  "account": "My account",
+  "signIn": "Sign in",
+  "bag": "Bag",
+  "homeLabel": "Les Parisii — home",
+  "language": "Language",
+  "home": "Home",
+  "breadcrumb": "Breadcrumb"
+ },
+ "footer": {
+  "newsletter": "Newsletter",
+  "newsletterText": "Sign up for news about our collections, exclusive offers and events.",
+  "email": "Email",
+  "subscribe": "Subscribe",
+  "country": "country: France",
+  "language": "language: English",
+  "help": "NEED HELP?",
+  "info": "Information",
+  "brand": "Les Parisii",
+  "links": {
+   "faq": "faq",
+   "shipping": "shipping",
+   "returns": "returns",
+   "track": "track your parcel",
+   "hello": "hello",
+   "terms": "terms of sale",
+   "privacy": "privacy policy",
+   "brand": "the brand",
+   "join": "join us",
+   "legal": "legal notice"
+  },
+  "pending": "Thanks! Confirm your subscription in the email you'll receive.",
+  "error": "Subscription is unavailable right now. Please try again shortly."
+ },
+ "common": {
+  "discoverCap": "Discover the cap",
+  "backHome": "Back to home"
+ },
+ "product": {
+  "name": "The Les Parisii Cap",
+  "price": "€{{price}}",
+  "freeRelay": "Free delivery to a pickup point",
+  "pitch": "An everyday Paris essential. A simple cap, made for the city and the people who really live it.",
+  "color": "Colour",
+  "colorValue": "Navy · red under-visor",
+  "size": "Size",
+  "sizeValue": "One size, adjustable",
+  "dispatch": "Ships within {{min}}–{{max}} h",
+  "returns": "Returns within {{days}} days (at your cost)",
+  "descTitle": "Description & details",
+  "desc": "A classic six-panel shape, a curved visor and the Les Parisii monogram embroidered in white. The red under-visor brings the contrast; the back strap adjusts the fit. Les Parisii label inside.",
+  "materialsTitle": "Materials & care",
+  "cotton": "{{pct}}% cotton.",
+  "care": "To keep the embroidery and the shape, hand wash gently and let it air dry.",
+  "deliveryTitle": "Shipping & returns",
+  "deliveryText": "Your order ships within {{min}} to {{max}} hours.",
+  "returnsText": "Returns accepted within {{days}} days, return shipping at your cost."
+ },
+ "gallery": {
+  "photos": [
+   {
+    "label": "Front",
+    "alt": "Navy Les Parisii cap, embroidered white monogram"
+   },
+   {
+    "label": "Side",
+    "alt": "Side view of the Les Parisii cap and its curved visor"
+   },
+   {
+    "label": "Back",
+    "alt": "Back of the Les Parisii cap and adjustment strap"
+   },
+   {
+    "label": "Inside",
+    "alt": "Inside the Les Parisii cap, red under-visor and label"
+   },
+   {
+    "label": "Label",
+    "alt": "Les Parisii inside label, the authentic Parisian cap"
+   },
+   {
+    "label": "Embroidery",
+    "alt": "Close-up of the embroidered Les Parisii monogram"
+   }
+  ],
+  "zoom": "Enlarge photo",
+  "thumbs": "Photos of the cap",
+  "prev": "Previous photo",
+  "next": "Next photo"
+ },
+ "checkout": {
+  "payment": "Payment · {{qty}} × €{{price}}",
+  "close": "Close payment",
+  "series": "Series {{series}} · {{counter}}",
+  "quantity": "Quantity",
+  "less": "Decrease quantity",
+  "more": "Increase quantity",
+  "notify": "Tell me about the next series",
+  "add": "Add to bag",
+  "freeFrance": "Free delivery in France",
+  "soldOut": "Series {{series}} sold out",
+  "waitlistDone": "Noted. We'll let you know about the next series.",
+  "waitlistPending": "Check your inbox to confirm your subscription.",
+  "emailPlaceholder": "your@email.com",
+  "notifyBtn": "Notify me",
+  "waitlistError": "Invalid email or something went wrong, try again.",
+  "errSoldOut": "Series 01 sold out",
+  "errFew": "Only {{count}} cap(s) left",
+  "errNoProduct": "Product not found",
+  "accept": "By paying, you accept our"
+ },
+ "home": {
+  "heroAlt": "Sami and Maëlle on metro line 7",
+  "hero1": "Paris is worn",
+  "hero2": "every day.",
+  "heroText": "Paris is lived, not performed.<br/>A world city, intimate and always moving.",
+  "order": "Order here",
+  "heroCaption": "Sami & Maëlle — Line 7 — 11:17 pm",
+  "capAlt": "Navy Les Parisii cap",
+  "capText": "An everyday Paris essential. An iconic cap, simple and well made, for the city and the people who really live it.",
+  "price": "€45",
+  "seeProduct": "See the cap",
+  "gallery": [
+   "Maëlle & Emma — Bastille — 9:22 pm",
+   "Café on rue Mansart — 7:42 pm",
+   "Karim — Quai de Valmy — 3:08 pm"
+  ],
+  "quote": "Before Paris, there were the Parisii.<br/>Today, there are the people who live the city.",
+  "community": "A community of today's Parisians.<br/>Curious, demanding, rooted in their city.",
+  "readManifesto": "Read the manifesto",
+  "cards": [
+   {
+    "t": "Before Paris, the Parisii",
+    "d": "The people who gave the city its name, and gave us ours.",
+    "img": "Old map of the Parisii territory"
+   },
+   {
+    "t": "Paris in five letters",
+    "d": "From the first pencil line to the embroidery",
+    "img": "Drawing of the Les Parisii monogram"
+   },
+   {
+    "t": "Paris, from living here",
+    "d": "A city that inspires us and feels like home.",
+    "img": "Paris rooftops"
+   }
+  ]
+ },
+ "parisii": {
+  "crumb": "Les Parisii",
+  "kicker": "History",
+  "title": "The Parisii, people of the Seine",
+  "subtitle": "Before Paris, there were the Parisii.",
+  "mapAlt": "Old book open on a map of the Parisii territory",
+  "p1": "Around the 3<sup>rd</sup> century BC, this Gallic people settled on the banks of the Seine. Boatmen, traders, craftsmen, they held the river and its trade. At the heart of their land stood Lutetia.",
+  "p2": "In 52 BC, they rose against Rome alongside Vercingetorix. They chose to burn their town and its bridges rather than hand it over.",
+  "coinAlt": "Engraving of a gold stater",
+  "goldTitle": "Gold and the horse",
+  "gold": "The Parisii struck some of the finest gold staters in all of Gaul. On one side, a profile with swirling locks. On the other, a stylised horse at full gallop under a net. Bold, almost modern design. Two thousand years later, it hasn't aged a day.",
+  "pillarAlt": "Engraving of the Pillar of the Boatmen",
+  "pillarTitle": "The Pillar of the Boatmen",
+  "pillar": "The oldest monument in Paris is theirs. Under Tiberius, the boatmen of Lutetia raised a carved pillar where Roman gods stand next to Gallic ones, Esus and Cernunnos among them. It was found in 1711 under Notre-Dame and can be seen today at the Musée de Cluny. The ship on the Paris coat of arms comes from these boatmen.",
+  "lutetiaTitle": "From Lutetia to Paris",
+  "lutetia": "Lutetia became Roman, then in the 4<sup>th</sup> century it took the name of its people: Paris.",
+  "quote": "The name of the Parisii has crossed the centuries, and today we wear it."
+ },
+ "monogram": {
+  "crumb": "Paris in five letters",
+  "kicker": "The monogram",
+  "title": "The Les Parisii monogram",
+  "subtitle": "Paris in five letters.",
+  "p1": "In France, interlacing letters is an old tradition. Charlemagne signed with a monogram and Louis XIV made two crowned Ls his emblem. Henri II's cipher at Fontainebleau can still be read two ways. Ours carries on that heritage, this time for a city.",
+  "p2": "The five letters of PARIS come together in a single sign. The I is the column, the R and the P share one loop, the A opens like an arch and the S hides backwards in the curves. The dot on the I is the tip of the Eiffel Tower.",
+  "zoom": "Enlarge the monogram chart",
+  "tableAlt": "How the monogram is built: P, A, R, I, S in a single sign",
+  "tableTitle": "Monogram chart",
+  "tableAlt2": "How the Les Parisii monogram is built",
+  "quote": "It's a code: there are those who know and those who don't. And there are those who wear it and those who don't."
+ },
+ "manifesto": {
+  "crumb": "The manifesto",
+  "photoAlt": "A Parisian woman wearing the Les Parisii cap, leaning on a wall by the Seine",
+  "title": "The manifesto",
+  "subtitle": "New York has its cap. Paris didn't.",
+  "p1": "The “Paris” people wear today is found in two places: souvenir shops and luxury house windows. On one side, printed Eiffel Towers and “I love Paris”. On the other, prices out of reach. In between, there was nothing for the people who live the city.",
+  "p2": "Les Parisii fill that gap.",
+  "p3": "Before Lutetia became Paris, a Gallic people lived on the banks of the Seine: the Parisii. The city takes its name from them. <em>We wear theirs.</em>",
+  "p4": "Our sign fits in five letters. P, A, R, I and S interlace in a single monogram, the way French kings marked their castles and families embroidered their linen. The dot on the I is the tip of the Eiffel Tower. The rest, you have to know how to read.",
+  "p5": "It's a code. There are those who know and those who don't. There are those who wear it and those who don't.",
+  "p6": "We don't make souvenirs or luxury. We make a well-made cap at a fair price. It's for Parisians by birth, for those who left, and for those who know the city better than its postcards.",
+  "p7": "No slogan, no empty promises. We're starting with one hundred caps, and the people who wear them will be the first.",
+  "closing": "Paris finally has its sign."
+ },
+ "hello": {
+  "crumb": "Hello",
+  "title": "Bonjour.",
+  "intro": "A question about your cap, your order, or just want to say hello?\nWrite to us. We answer ourselves, usually within 48 hours.",
+  "faq": "Frequently asked",
+  "qOrder": "My order",
+  "aOrder": "It ships within {{min}} to {{max}} hours. When it leaves, you get an email with the tracking link.",
+  "qSize": "Size",
+  "aSize": "One size, adjustable at the back.",
+  "qReturns": "Returns",
+  "aReturns": "You have {{days}} days to send it back. Return shipping is at your cost. A returned cap is never resold.",
+  "qSeries": "Next series",
+  "aSeries": "To hear about the next series, sign up on the <link>cap page</link>.",
+  "write": "Write to us",
+  "press": "Press, shops, collabs: same address.",
+  "legal": "Legal notice",
+  "terms": "Terms of sale"
+ },
+ "contact": {
+  "firstName": "First name",
+  "email": "Email",
+  "subject": "Subject",
+  "orderNumber": "Order number",
+  "message": "Message",
+  "website": "Website",
+  "subjects": {
+   "commande": "My order",
+   "retour": "Return",
+   "presse": "Press & collab",
+   "autre": "Other"
+  },
+  "send": "Send",
+  "sending": "Sending…",
+  "sendError": "Couldn't send.",
+  "success": "Got it. We'll get back to you soon.",
+  "privacy": "Your details are only used to reply to you. They are never sold or used for advertising.",
+  "err": {
+   "firstName": "Your first name?",
+   "max100": "100 characters max",
+   "email": "Invalid email",
+   "emailLong": "Email too long",
+   "subject": "Pick a subject",
+   "orderLong": "Number too long",
+   "messageShort": "A few more words?",
+   "max2000": "2000 characters max"
+  }
+ },
+ "shipping": {
+  "crumb": "Shipping",
+  "title": "Shipping",
+  "rates": "Rates",
+  "free": "free",
+  "options": {
+   "mondial_relay": "Mondial Relay pickup point",
+   "colissimo": "Home delivery with Colissimo"
+  },
+  "days": "{{min}} business days",
+  "daysRange": "{{min}} to {{max}} business days",
+  "p1": "We ship within 2 to 3 business days after your payment, from Paris.<br/>Each cap travels in a box that protects its shape.<br/>As soon as it ships, you get an email with your tracking number.",
+  "p2": "For now, we only deliver in mainland France.",
+  "damaged": "Damaged parcel, or it never arrived? Write to us at <mail>{{email}}</mail><br/>with your order number. We'll sort it out."
+ },
+ "confirmation": {
+  "notFound": "Order not found",
+  "notFoundText": "We couldn't find this order.",
+  "loading": "Loading your order…",
+  "thanks": "Thanks for your order.",
+  "pending": "Payment being confirmed.",
+  "thanksText": "Your cap will soon be in Paris… or at your place.",
+  "pendingText": "You'll get a confirmation as soon as the payment goes through.",
+  "product": "Product",
+  "quantity": "Quantity",
+  "total": "Total",
+  "delivery": "Delivery",
+  "footer": "Ships within {{min}}–{{max}} h · Returns within {{days}} days (at your cost)."
+ },
+ "unsubscribe": {
+  "title": "Unsubscribe",
+  "invalid": "This unsubscribe link isn't valid.",
+  "done": "You're unsubscribed: no more emails about upcoming series.",
+  "pending": "Unsubscribing…"
+ },
+ "waitlistConfirmation": {
+  "title": "Confirm your subscription",
+  "invalid": "This confirmation link isn't valid.",
+  "done": "Your subscription is confirmed. We'll let you know about the next series.",
+  "pending": "Confirming…"
+ },
+ "legalPages": {
+  "legal": {
+   "title": "Legal notice",
+   "sections": [
+    {
+     "heading": "Website publisher",
+     "paragraphs": [
+      "The les-parisii website (current address: les-parisii.vercel.app; domain: lesparisii.com) is published by SASU BAD, a single-member simplified joint-stock company with share capital of €11,000, whose registered office is at 10, rue Fromentin, 75009 Paris, registered with the Paris Trade and Companies Register under number 828 381 616. Intra-community VAT number: 828 381 616 (to be verified).",
+      "Contact: bonjour@lesparisii.com, or the form on the Hello page.",
+      "Publication director: Antoni Bellanger."
+     ]
+    },
+    {
+     "heading": "Hosting",
+     "paragraphs": [
+      "Website: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com).\nDatabase: Supabase, data hosted in the European Union (Ireland)."
+     ]
+    },
+    {
+     "heading": "Intellectual property",
+     "paragraphs": [
+      "The name “Les Parisii” and the P-A-R-I-S monogram are trademarks registered with the INPI. The website’s text, photographs, logos and graphic elements are protected by copyright. Any reproduction, even in part, without written permission is prohibited."
+     ]
+    },
+    {
+     "heading": "Personal data",
+     "paragraphs": [
+      "The processing of personal data is described in the privacy policy."
+     ]
+    }
+   ]
+  },
+  "terms": {
+   "title": "Terms and conditions of sale",
+   "sections": [
+    {
+     "heading": "1. Scope",
+     "paragraphs": [
+      "These terms apply to any order placed on the les-parisii website by a consumer. They govern the sale of the Les Parisii cap by SASU BAD. By confirming an order, the customer accepts them without reservation."
+     ]
+    },
+    {
+     "heading": "2. Product",
+     "paragraphs": [
+      "The website sells a single product: the Les Parisii cap, made of cotton and embroidered with the P-A-R-I-S monogram. It is a limited, numbered edition (series 01: 100 pieces). Photographs are as faithful as possible; slight colour differences may occur depending on the screen.",
+      "Sales are subject to available stock, displayed in real time. Serial numbers are assigned in the order in which payments are validated: when only one piece remains, the first paid order takes priority."
+     ]
+    },
+    {
+     "heading": "3. Prices",
+     "paragraphs": [
+      "The price is €45 including VAT per cap. Delivery charges are shown before payment: delivery to a Mondial Relay collection point is free; Colissimo home delivery costs €4.90 including VAT. The seller may change prices at any time; the price applied is the one displayed when the order is placed."
+     ]
+    },
+    {
+     "heading": "4. Orders",
+     "paragraphs": [
+      "The customer chooses the quantity (up to 5 caps per order), then enters contact details and a delivery address in the payment form. The order is binding once payment is confirmed. A confirmation email provides the order summary and the assigned serial number or numbers."
+     ]
+    },
+    {
+     "heading": "5. Payment",
+     "paragraphs": [
+      "Payment is made online when ordering, by bank card, Apple Pay or Google Pay, through the secure payment provider Stripe. The seller never has access to the customer’s banking details."
+     ]
+    },
+    {
+     "heading": "6. Delivery",
+     "paragraphs": [
+      "Delivery is available in mainland France only. Orders are dispatched within 48 to 72 hours after payment, then delivered:\n- to a Mondial Relay collection point: 3 to 5 working days, free;\n- to your home with Colissimo: 2 working days, €4.90.",
+      "An email with the tracking number is sent on dispatch. Delivery times are indicative. If delivery is more than 7 days later than the announced date, the customer may cancel the order under the conditions laid down in the French Consumer Code. The customer checks the parcel’s condition on receipt and reports any damage to the carrier and seller within 48 hours.",
+      "Ownership and risk pass when the parcel is handed to the customer or a person designated by them."
+     ]
+    },
+    {
+     "heading": "7. Right of withdrawal",
+     "paragraphs": [
+      "The customer has 14 days from receipt of the order to withdraw without giving a reason. They inform the seller by email at bonjour@lesparisii.com, through the Hello page, or using the standard form below.",
+      "They then return the cap, unworn and with its label, within 14 days of their decision, to 10, rue Fromentin, 75009 Paris. Return shipping costs are borne by the customer.",
+      "The seller refunds all sums paid, including the original delivery charges up to the cost of the least expensive standard delivery option, no later than 14 days after being informed of the withdrawal. The seller may wait until the cap has been received before refunding. The refund uses the same payment method. A returned cap is never offered for sale again: its serial number is withdrawn.",
+      "Standard withdrawal form (complete and return only if you wish to withdraw):",
+      "To SASU BAD, 10, rue Fromentin, 75009 Paris, bonjour@lesparisii.com: I hereby give notice that I withdraw from my contract of sale for the following goods: [order number, number of caps]. Ordered on [date] / received on [date]. Consumer’s name: [name]. Consumer’s address: [address]. Date and signature (only for notification on paper)."
+     ]
+    },
+    {
+     "heading": "8. Statutory guarantees",
+     "paragraphs": [
+      "The cap is covered by the statutory guarantee of conformity (articles L217-3 and following of the French Consumer Code) for 2 years from delivery, and the guarantee against hidden defects (articles 1641 and following of the French Civil Code). In the event of a defect, the customer contacts the seller at bonjour@lesparisii.com; the seller offers repair or replacement, or otherwise a refund."
+     ]
+    },
+    {
+     "heading": "9. Customer service",
+     "paragraphs": [
+      "For any question: the Hello page or bonjour@lesparisii.com. Reply within 2 working days."
+     ]
+    },
+    {
+     "heading": "10. Personal data",
+     "paragraphs": [
+      "Data collected when ordering is processed in accordance with the privacy policy."
+     ]
+    },
+    {
+     "heading": "11. Mediation and disputes",
+     "paragraphs": [
+      "These terms are governed by French law. In the event of a dispute, the customer first contacts customer service. If no agreement is reached, they may refer the matter free of charge to the consumer mediator: [Mediator: to be completed]. If no amicable resolution is reached, jurisdiction is determined by law.",
+      "Last updated: 12 December 2026."
+     ]
+    }
+   ]
+  },
+  "privacy": {
+   "title": "Privacy policy",
+   "sections": [
+    {
+     "heading": "1. Data controller",
+     "paragraphs": [
+      "SASU BAD, 10, rue Fromentin, 75009 Paris, represented by Antoni Bellanger, is responsible for data collected on the les-parisii website. For any question about your data: bonjour@lesparisii.com."
+     ]
+    },
+    {
+     "heading": "2. Data collected, purposes and retention periods",
+     "paragraphs": [
+      "We collect only necessary data. We never sell or rent any data.",
+      "Processing and delivering an order: name, email, delivery address, quantity, amount and serial numbers. Legal basis: performance of the contract. Address and email erased 2 years after dispatch; accounting data retained for 10 years (legal obligation).",
+      "Payment: card details processed only by Stripe, never stored by us. Legal basis: performance of the contract.",
+      "Replying to messages (Hello page): first name, email, subject, order number, message and reply. Legal basis: legitimate interest in answering your enquiries. Retention: 2 years after receipt.",
+      "Waitlist and newsletter: email, language and consent date. Legal basis: consent confirmed by email (double opt-in). Retained until unsubscription; unconfirmed signups erased after 30 days.",
+      "Website security: an irreversible fingerprint of the IP address to limit abusive submissions. Legal basis: legitimate interest in protecting the website. Retention: approximately 2 hours.",
+      "Administration area: the administrator account’s email and password. Legal basis: legitimate interest. Retention: for the lifetime of the account.",
+      "The customer may unsubscribe from the waitlist or newsletter at any time using the link in each email."
+     ]
+    },
+    {
+     "heading": "3. Help drafting replies",
+     "paragraphs": [
+      "To reply more quickly, the content of a message sent through the Hello page (first name, subject, order number and message) may be sent to an artificial intelligence service (Anthropic), which suggests a draft reply. No reply is sent without human review and approval. Your email address is not sent to this service."
+     ]
+    },
+    {
+     "heading": "4. Recipients and processors",
+     "paragraphs": [
+      "Your data is accessible only to the website operator and the following technical providers, within the scope of their tasks:",
+      "Supabase: database and accounts, European Union (Ireland). Vercel: website hosting, United States. Stripe: payments, European Union and United States. Resend: emails, United States. Anthropic: draft replies, United States. Mondial Relay and Colissimo: delivery, France.",
+      "When data is transferred outside the European Union, the transfer is subject to safeguards provided by the GDPR (European Commission standard contractual clauses or the EU–US Data Privacy Framework)."
+     ]
+    },
+    {
+     "heading": "5. Cookies",
+     "paragraphs": [
+      "The website uses no advertising cookies. Secure Stripe payments (fraud prevention), the administration sign-in session and remembering the chosen language use necessary cookies or storage.",
+      "On the version hosted by Lovable, our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days. Signing in to view this version of the site also sets the cookies that keep you signed in.",
+      "On the version hosted by Lovable, we measure visits without cookies, without storing anything on your device, without keeping IP addresses and without identifying visitors. Lovable collects this data for us. Lovable’s privacy policy (https://lovable.dev/privacy) explains how it handles it.",
+      "These statistics record pages visited, where visitors came from, country, browser, operating system, device type, time spent, page speed, errors and clicks on buttons and links. Detailed data is retained for 90 days and daily summaries for a year.",
+      "We record clicks for every visitor, unless their browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you. This Lovable measurement is not integrated into the website deployed on Vercel."
+     ]
+    },
+    {
+     "heading": "6. Security",
+     "paragraphs": [
+      "Data is protected by strict access rules: no customer data is readable from the public website, connections are encrypted (HTTPS), and only authorised administrators can access orders."
+     ]
+    },
+    {
+     "heading": "7. Your rights",
+     "paragraphs": [
+      "You have the right to access, rectify, erase, restrict, object to and port your data, to withdraw your consent at any time, and to give instructions about your data after your death. To exercise these rights: bonjour@lesparisii.com. We reply within one month.",
+      "If you believe your rights have not been respected, you may complain to the CNIL (cnil.fr).",
+      "Last updated: 12 December 2026."
+     ]
+    }
+   ]
+  }
+ }
 }

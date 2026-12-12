@@ -14,7 +14,7 @@ export type WaitlistJoin = {
 };
 
 /** The database atomically deduplicates signups and claims one confirmation email. */
-export async function addToWaitlist(email: string, source: "achat" | "formulaire", lang: Lang = "fr"): Promise<WaitlistJoin> {
+export async function addToWaitlist(email: string, source: "achat" | "formulaire" | "newsletter", lang: Lang = "fr"): Promise<WaitlistJoin> {
   const { data, error } = await supabaseAdmin.rpc("join_waitlist", {
     _email: normalizeEmail(email),
     _source: source,

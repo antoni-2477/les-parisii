@@ -1,3 +1,4 @@
+import { LLink } from "@/i18n/useLang";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -76,6 +77,7 @@ export function CapCheckout() {
         {t("checkout.notify")}
       </label>
       <Button onClick={start} className="h-12 w-full rounded-none font-caption text-base uppercase shadow-none"><ShoppingBag />{t("checkout.add")}</Button>
+      <p className="mt-2 text-center text-sm">{t("checkout.accept")} <LLink page="terms" className="underline">{t("footer.links.terms")}</LLink></p>
       <p className="mt-2 text-center text-sm text-muted-foreground">{t("checkout.freeFrance")}</p>
       {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
     </div>

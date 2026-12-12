@@ -29,6 +29,7 @@ export type Database = {
           id: string
           langue: string
           order_number: number
+          product_id: string
           quantity: number
           series_end: number | null
           series_start: number | null
@@ -55,6 +56,7 @@ export type Database = {
           id?: string
           langue?: string
           order_number?: number
+          product_id?: string
           quantity?: number
           series_end?: number | null
           series_start?: number | null
@@ -80,6 +82,7 @@ export type Database = {
           id?: string
           langue?: string
           order_number?: number
+          product_id?: string
           quantity?: number
           series_end?: number | null
           series_start?: number | null
@@ -91,7 +94,15 @@ export type Database = {
           stripe_session_id?: string
           tracking_number?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "commandes_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "stock"
+            referencedColumns: ["product_id"]
+          },
+        ]
       }
       liste_attente: {
         Row: {
@@ -132,6 +143,7 @@ export type Database = {
       }
       messages_contact: {
         Row: {
+          commande_id: string | null
           created_at: string
           email: string
           id: string
@@ -145,6 +157,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          commande_id?: string | null
           created_at?: string
           email: string
           id?: string
@@ -157,6 +170,7 @@ export type Database = {
           sujet: string
         }
         Update: {
+          commande_id?: string | null
           created_at?: string
           email?: string
           id?: string
@@ -168,7 +182,15 @@ export type Database = {
           reply_body?: string | null
           sujet?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "messages_contact_commande_id_fkey"
+            columns: ["commande_id"]
+            isOneToOne: false
+            referencedRelation: "commandes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       rate_limits: {
         Row: {

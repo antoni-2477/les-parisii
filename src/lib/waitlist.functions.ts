@@ -14,6 +14,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({
     email: waitlistEmailSchema,
     website: z.string().max(0).optional(),
+    source: z.enum(["formulaire", "newsletter"]).default("formulaire"),
     locale: z.enum(["fr", "en"]).optional(),
   }).parse(d))
   .handler(async ({ data }) => {
@@ -21,7 +22,7 @@ export const joinWaitlist = createServerFn({ method: "POST" })
     const { assertWithinRateLimit } = await import("./rate-limit.server");
     await assertWithinRateLimit("waitlist", lang);
     const { addToWaitlist, releaseWaitlistConfirmationClaim, sendWaitlistConfirmation } = await import("./waitlist.server");
-    const join = await addToWaitlist(data.email, "formulaire", lang);
+    const join = await addToWaitlist(data.email, data.source, lang);
     if (join.sendConfirmation) {
       try {
         await sendWaitlistConfirmation(join, lang);

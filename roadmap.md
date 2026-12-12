@@ -25,3 +25,9 @@
 - [x] Audit sécurité n°2 (confirmation minimale, erreurs Stripe, RATE_LIMIT_SECRET, purge RGPD)
 - [ ] Ajouter RATE_LIMIT_SECRET dans Vercel (attend le propriétaire)
 - [x] Tests Playwright sur GitHub Actions
+
+# Checklist qualité
+- [x] Source newsletter et relations des tables par migration ; pages légales FR/EN, liens et consentement paiement.
+- [ ] Tests newsletter/relations/purge.
+- [ ] Tests axe et clavier, corrections sans changement de design.
+- [ ] Documentation, README et vérifications finales.

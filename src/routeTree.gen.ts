@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as BonjourRouteImport } from './routes/bonjour'
+import { Route as CgvRouteImport } from './routes/cgv'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConfirmationInscriptionRouteImport } from './routes/confirmation-inscription'
 import { Route as DesinscriptionRouteImport } from './routes/desinscription'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -20,6 +22,7 @@ import { Route as LesParisiiRouteImport } from './routes/les-parisii'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManifesteRouteImport } from './routes/manifeste'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as ParisEnCinqLettresRouteImport } from './routes/paris-en-cinq-lettres'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -29,10 +32,13 @@ import { Route as CommandeConfirmationRouteImport } from './routes/commande/conf
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnConfirmSubscriptionRouteImport } from './routes/en/confirm-subscription'
 import { Route as EnHelloRouteImport } from './routes/en/hello'
+import { Route as EnLegalNoticeRouteImport } from './routes/en/legal-notice'
 import { Route as EnLesParisiiRouteImport } from './routes/en/les-parisii'
 import { Route as EnManifestoRouteImport } from './routes/en/manifesto'
 import { Route as EnParisInFiveLettersRouteImport } from './routes/en/paris-in-five-letters'
+import { Route as EnPrivacyRouteImport } from './routes/en/privacy'
 import { Route as EnShippingRouteImport } from './routes/en/shipping'
+import { Route as EnTermsRouteImport } from './routes/en/terms'
 import { Route as EnTheCapRouteImport } from './routes/en/the-cap'
 import { Route as EnUnsubscribeRouteImport } from './routes/en/unsubscribe'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
@@ -54,6 +60,16 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const BonjourRoute = BonjourRouteImport.update({
   id: '/bonjour',
   path: '/bonjour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CgvRoute = CgvRouteImport.update({
+  id: '/cgv',
+  path: '/cgv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfirmationInscriptionRoute = ConfirmationInscriptionRouteImport.update({
@@ -94,6 +110,11 @@ const LoginRoute = LoginRouteImport.update({
 const ManifesteRoute = ManifesteRouteImport.update({
   id: '/manifeste',
   path: '/manifeste',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParisEnCinqLettresRoute = ParisEnCinqLettresRouteImport.update({
@@ -141,6 +162,11 @@ const EnHelloRoute = EnHelloRouteImport.update({
   path: '/en/hello',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnLegalNoticeRoute = EnLegalNoticeRouteImport.update({
+  id: '/en/legal-notice',
+  path: '/en/legal-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnLesParisiiRoute = EnLesParisiiRouteImport.update({
   id: '/en/les-parisii',
   path: '/en/les-parisii',
@@ -156,9 +182,19 @@ const EnParisInFiveLettersRoute = EnParisInFiveLettersRouteImport.update({
   path: '/en/paris-in-five-letters',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnPrivacyRoute = EnPrivacyRouteImport.update({
+  id: '/en/privacy',
+  path: '/en/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnShippingRoute = EnShippingRouteImport.update({
   id: '/en/shipping',
   path: '/en/shipping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnTermsRoute = EnTermsRouteImport.update({
+  id: '/en/terms',
+  path: '/en/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnTheCapRoute = EnTheCapRouteImport.update({
@@ -210,6 +246,8 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/bonjour': typeof BonjourRoute
+  '/cgv': typeof CgvRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -218,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -226,10 +265,13 @@ export interface FileRoutesByFullPath {
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
   '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/privacy': typeof EnPrivacyRoute
   '/en/shipping': typeof EnShippingRoute
+  '/en/terms': typeof EnTermsRoute
   '/en/the-cap': typeof EnTheCapRoute
   '/en/unsubscribe': typeof EnUnsubscribeRoute
   '/en/': typeof EnIndexRoute
@@ -243,6 +285,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/bonjour': typeof BonjourRoute
+  '/cgv': typeof CgvRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -251,6 +295,7 @@ export interface FileRoutesByTo {
   '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -258,10 +303,13 @@ export interface FileRoutesByTo {
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
   '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/privacy': typeof EnPrivacyRoute
   '/en/shipping': typeof EnShippingRoute
+  '/en/terms': typeof EnTermsRoute
   '/en/the-cap': typeof EnTheCapRoute
   '/en/unsubscribe': typeof EnUnsubscribeRoute
   '/en': typeof EnIndexRoute
@@ -277,6 +325,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/bonjour': typeof BonjourRoute
+  '/cgv': typeof CgvRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/confirmation-inscription': typeof ConfirmationInscriptionRoute
   '/desinscription': typeof DesinscriptionRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -285,6 +335,7 @@ export interface FileRoutesById {
   '/livraison': typeof LivraisonRoute
   '/login': typeof LoginRoute
   '/manifeste': typeof ManifesteRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
   '/paris-en-cinq-lettres': typeof ParisEnCinqLettresRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -293,10 +344,13 @@ export interface FileRoutesById {
   '/commande/confirmation': typeof CommandeConfirmationRoute
   '/en/confirm-subscription': typeof EnConfirmSubscriptionRoute
   '/en/hello': typeof EnHelloRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/les-parisii': typeof EnLesParisiiRoute
   '/en/manifesto': typeof EnManifestoRoute
   '/en/paris-in-five-letters': typeof EnParisInFiveLettersRoute
+  '/en/privacy': typeof EnPrivacyRoute
   '/en/shipping': typeof EnShippingRoute
+  '/en/terms': typeof EnTermsRoute
   '/en/the-cap': typeof EnTheCapRoute
   '/en/unsubscribe': typeof EnUnsubscribeRoute
   '/en/': typeof EnIndexRoute
@@ -312,6 +366,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bonjour'
+    | '/cgv'
+    | '/confidentialite'
     | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
@@ -320,6 +376,7 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/login'
     | '/manifeste'
+    | '/mentions-legales'
     | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
@@ -328,10 +385,13 @@ export interface FileRouteTypes {
     | '/commande/confirmation'
     | '/en/confirm-subscription'
     | '/en/hello'
+    | '/en/legal-notice'
     | '/en/les-parisii'
     | '/en/manifesto'
     | '/en/paris-in-five-letters'
+    | '/en/privacy'
     | '/en/shipping'
+    | '/en/terms'
     | '/en/the-cap'
     | '/en/unsubscribe'
     | '/en/'
@@ -345,6 +405,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bonjour'
+    | '/cgv'
+    | '/confidentialite'
     | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
@@ -353,6 +415,7 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/login'
     | '/manifeste'
+    | '/mentions-legales'
     | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
@@ -360,10 +423,13 @@ export interface FileRouteTypes {
     | '/commande/confirmation'
     | '/en/confirm-subscription'
     | '/en/hello'
+    | '/en/legal-notice'
     | '/en/les-parisii'
     | '/en/manifesto'
     | '/en/paris-in-five-letters'
+    | '/en/privacy'
     | '/en/shipping'
+    | '/en/terms'
     | '/en/the-cap'
     | '/en/unsubscribe'
     | '/en'
@@ -378,6 +444,8 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/bonjour'
+    | '/cgv'
+    | '/confidentialite'
     | '/confirmation-inscription'
     | '/desinscription'
     | '/forgot-password'
@@ -386,6 +454,7 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/login'
     | '/manifeste'
+    | '/mentions-legales'
     | '/paris-en-cinq-lettres'
     | '/reset-password'
     | '/sitemap.xml'
@@ -394,10 +463,13 @@ export interface FileRouteTypes {
     | '/commande/confirmation'
     | '/en/confirm-subscription'
     | '/en/hello'
+    | '/en/legal-notice'
     | '/en/les-parisii'
     | '/en/manifesto'
     | '/en/paris-in-five-letters'
+    | '/en/privacy'
     | '/en/shipping'
+    | '/en/terms'
     | '/en/the-cap'
     | '/en/unsubscribe'
     | '/en/'
@@ -413,6 +485,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   BonjourRoute: typeof BonjourRoute
+  CgvRoute: typeof CgvRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
   ConfirmationInscriptionRoute: typeof ConfirmationInscriptionRoute
   DesinscriptionRoute: typeof DesinscriptionRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -421,6 +495,7 @@ export interface RootRouteChildren {
   LivraisonRoute: typeof LivraisonRoute
   LoginRoute: typeof LoginRoute
   ManifesteRoute: typeof ManifesteRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
   ParisEnCinqLettresRoute: typeof ParisEnCinqLettresRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -428,10 +503,13 @@ export interface RootRouteChildren {
   CommandeConfirmationRoute: typeof CommandeConfirmationRoute
   EnConfirmSubscriptionRoute: typeof EnConfirmSubscriptionRoute
   EnHelloRoute: typeof EnHelloRoute
+  EnLegalNoticeRoute: typeof EnLegalNoticeRoute
   EnLesParisiiRoute: typeof EnLesParisiiRoute
   EnManifestoRoute: typeof EnManifestoRoute
   EnParisInFiveLettersRoute: typeof EnParisInFiveLettersRoute
+  EnPrivacyRoute: typeof EnPrivacyRoute
   EnShippingRoute: typeof EnShippingRoute
+  EnTermsRoute: typeof EnTermsRoute
   EnTheCapRoute: typeof EnTheCapRoute
   EnUnsubscribeRoute: typeof EnUnsubscribeRoute
   EnIndexRoute: typeof EnIndexRoute
@@ -460,6 +538,20 @@ declare module '@tanstack/react-router' {
       path: '/bonjour'
       fullPath: '/bonjour'
       preLoaderRoute: typeof BonjourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cgv': {
+      id: '/cgv'
+      path: '/cgv'
+      fullPath: '/cgv'
+      preLoaderRoute: typeof CgvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/confirmation-inscription': {
@@ -516,6 +608,13 @@ declare module '@tanstack/react-router' {
       path: '/manifeste'
       fullPath: '/manifeste'
       preLoaderRoute: typeof ManifesteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paris-en-cinq-lettres': {
@@ -581,6 +680,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnHelloRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/legal-notice': {
+      id: '/en/legal-notice'
+      path: '/en/legal-notice'
+      fullPath: '/en/legal-notice'
+      preLoaderRoute: typeof EnLegalNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/les-parisii': {
       id: '/en/les-parisii'
       path: '/en/les-parisii'
@@ -602,11 +708,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnParisInFiveLettersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/privacy': {
+      id: '/en/privacy'
+      path: '/en/privacy'
+      fullPath: '/en/privacy'
+      preLoaderRoute: typeof EnPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/shipping': {
       id: '/en/shipping'
       path: '/en/shipping'
       fullPath: '/en/shipping'
       preLoaderRoute: typeof EnShippingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/terms': {
+      id: '/en/terms'
+      path: '/en/terms'
+      fullPath: '/en/terms'
+      preLoaderRoute: typeof EnTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/the-cap': {
@@ -703,6 +823,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   BonjourRoute: BonjourRoute,
+  CgvRoute: CgvRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
   ConfirmationInscriptionRoute: ConfirmationInscriptionRoute,
   DesinscriptionRoute: DesinscriptionRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
@@ -711,6 +833,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivraisonRoute: LivraisonRoute,
   LoginRoute: LoginRoute,
   ManifesteRoute: ManifesteRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
   ParisEnCinqLettresRoute: ParisEnCinqLettresRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -718,10 +841,13 @@ const rootRouteChildren: RootRouteChildren = {
   CommandeConfirmationRoute: CommandeConfirmationRoute,
   EnConfirmSubscriptionRoute: EnConfirmSubscriptionRoute,
   EnHelloRoute: EnHelloRoute,
+  EnLegalNoticeRoute: EnLegalNoticeRoute,
   EnLesParisiiRoute: EnLesParisiiRoute,
   EnManifestoRoute: EnManifestoRoute,
   EnParisInFiveLettersRoute: EnParisInFiveLettersRoute,
+  EnPrivacyRoute: EnPrivacyRoute,
   EnShippingRoute: EnShippingRoute,
+  EnTermsRoute: EnTermsRoute,
   EnTheCapRoute: EnTheCapRoute,
   EnUnsubscribeRoute: EnUnsubscribeRoute,
   EnIndexRoute: EnIndexRoute,
