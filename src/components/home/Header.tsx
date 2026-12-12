@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Placeholder";
@@ -18,6 +18,8 @@ const NAV_DEF: { key: string; page?: PageKey; children?: SubItem[] }[] = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [submenuClosed, setSubmenuClosed] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { user } = useAuth();
@@ -26,7 +28,7 @@ export function Header() {
   const to = (p?: PageKey): PagePath | undefined => (p ? pagePath(p, lang) : undefined);
   const NAV = NAV_DEF.map((n) => ({ label: t(`nav.${n.key}`), to: to(n.page), children: n.children?.map((c) => ({ label: t(`nav.${c.key}`), to: to(c.page) })) }));
   return (
-    <header className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-10">
+    <header data-interactive={ready ? "true" : "false"} className="mx-auto max-w-7xl px-4 pt-8 md:px-6 md:pt-10">
       <div className="flex items-end justify-between pb-5 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link to={pagePath("home", lang)} aria-label={t("nav.homeLabel")}>
           <Logo className="h-20 md:h-[120px]" />

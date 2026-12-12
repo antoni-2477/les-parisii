@@ -19,6 +19,7 @@ test.describe("@safe accessibilité", () => {
     test(`navigation clavier ${lang}`, async ({ page }, info) => {
       await setLang(page, lang);
       await page.goto(PAGES.cap[lang]);
+      await expect(page.getByRole("banner")).toHaveAttribute("data-interactive", "true");
       const mobile = info.project.name === "mobile";
       const names = mobile
         ? ["Menu", "EN", lang === "fr" ? "Ajouter au panier" : "Add to bag", lang === "fr" ? "Augmenter la quantité" : "Increase quantity"]
@@ -46,6 +47,7 @@ test.describe("@safe accessibilité", () => {
       await expect(nav).not.toBeVisible();
       await page.goto(PAGES.hello[lang]);
       await expect(page.getByRole("main")).toBeVisible();
+      await expect(page.getByRole("banner")).toHaveAttribute("data-interactive", "true");
       const subject = page.getByRole("group", { name: lang === "fr" ? "Sujet" : "Subject", exact: true }).getByRole("button", { name: lang === "fr" ? "Ma commande" : "My order", exact: true });
       await expect(async () => {
         await subject.focus();

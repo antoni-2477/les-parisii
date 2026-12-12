@@ -33,7 +33,7 @@ Les 14 pages sont testées sur deux projets : Chrome ordinateur et mobile iPhone
 
 ## Résultats
 
-Premier audit Python Playwright + axe : **28 pages/tailles, aucune violation** pour les règles wcag2a/wcag2aa. Premier passage de la suite : **28 audits axe réussis**, 4 tests clavier arrêtés sur un sélecteur ambigu entre « Ma commande » dans la FAQ et dans le formulaire. Le sélecteur a été limité au groupe « Sujet » (sans modification des attentes). Son activation clavier est confirmée par aria-pressed avant la vérification du champ conditionnel, pour ne pas agir avant le chargement des interactions.
+Premier audit Python Playwright + axe : **28 pages/tailles, aucune violation** pour les règles wcag2a/wcag2aa. Premier passage de la suite : **28 audits axe réussis**, 4 tests clavier arrêtés sur un sélecteur ambigu entre « Ma commande » dans la FAQ et dans le formulaire. Le sélecteur a été limité au groupe « Sujet » (sans modification des attentes). Les parcours attendent explicitement que les interactions de l’en-tête soient chargées avant d’utiliser le clavier ; aria-pressed confirme aussi l’activation du sujet avant de contrôler le champ conditionnel.
 
 Dernière exécution ciblée : **32 tests réussis** (28 audits axe sans violation + 4 parcours clavier FR/EN ordinateur/mobile), en 33 secondes. Tous les niveaux A/AA automatisables demandés sont activés. Les 105 tests Vitest passent également. Les tests de newsletter invalide vérifient qu’aucune requête d’envoi ne part, avec champs vides, e-mail invalide, emojis et texte script.
 
