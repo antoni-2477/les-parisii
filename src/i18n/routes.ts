@@ -1,6 +1,6 @@
 export type Lang = "fr" | "en";
 export const LANGS: readonly Lang[] = ["fr", "en"];
-export const SITE_URL = "https://hassle-free-ai-hub.lovable.app";
+export const SITE_URL = (import.meta.env["VITE_SITE_URL"] as string | undefined)?.replace(/\/+$/, "") || "http://localhost:8080";
 
 /** Single FR ↔ EN URL map: switcher, hreflang, links and sitemap all read it. */
 export const PAGES = {

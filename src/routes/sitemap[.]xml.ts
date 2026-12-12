@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
-
-const BASE_URL = "https://hassle-free-ai-hub.lovable.app";
+import { SITE_URL } from "@/i18n/routes";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
@@ -17,7 +16,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             { status: 404, headers: { "Cache-Control": "no-store" } },
           );
         }
-        return new Response(sitemapXML(BASE_URL, entries), {
+        return new Response(sitemapXML(SITE_URL, entries), {
           headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
         });
       },

@@ -31,7 +31,7 @@ use the editor.
 
 - Home page sections live in src/components/home/; image slots use the Placeholder component so real photos can be swapped in one place.
 - Product pages use separate leaf routes and a reusable gallery under src/components/product/; this keeps photo interactions isolated from page content.
-- Confirmed product facts live in src/lib/product.ts and have focused tests; checkout uses embedded built-in Stripe sessions created server-side from those facts, never client-supplied prices.
+- Confirmed product facts live in src/lib/product.ts and have focused tests; checkout uses embedded direct Stripe sessions created server-side from those facts, never client-supplied prices.
 - All dashboard routes belong under the client-only _authenticated gate, which validates getUser and redirects to /login; private server handlers must independently authenticate callers.
 - AuthProvider owns the only session listener and recovery-session marker; auth accounts do not populate the unrelated public.users table.
 - Sitemap: each route declares staticData.sitemap; /sitemap.xml is generated from the router so public pages are never forgotten.
@@ -48,3 +48,8 @@ use the editor.
 - i18n: public-page copy lives only in src/i18n/fr.json and en.json (same keys, checked by src/test/i18n.test.ts); FR is the default at unprefixed URLs, EN under /en with translated slugs. The FR↔EN URL map is src/i18n/routes.ts (switcher, hreflang, links); page bodies are shared components in src/components/pages/ rendered by both route files. Admin/auth pages stay French.
 - Order language: checkout passes locale + metadata.lang; the webhook stores commandes.langue and customer emails (src/lib/orders.ts EMAIL_TEXT) use it. Owner notifications stay French.
 - AI reply drafts for contact messages are currently disabled by AI_REPLY_DRAFTS_ENABLED in src/lib/contact-reply.server.ts; retain the generation code and rules for later reactivation. Admins can still write and send manual replies; replied messages cannot be re-sent.
+- Stripe uses the official SDK with STRIPE_SECRET_KEY; derive the environment from its prefix and reject mismatches. STRIPE_WEBHOOK_SECRET verifies events before any order write; never route payments through Lovable.
+- VERCEL or NITRO_PRESET=vercel selects Nitro's Vercel output; leave the Lovable preview target unchanged. Use Node 22 for consistent deployment.
+- Vercel builds copy the original media from the private Supabase site-media bucket into static output and rewrite asset pointers at build time; visitors never depend on Lovable's asset proxy.
+- VITE_SITE_URL is the canonical public origin for hreflang, sitemap and email image URLs; require it for Vercel builds so generated links never target the editor's hosting.
+- Keep generated unused Lovable auth/cron helpers unreferenced; disabled AI must not import its SDK before the feature flag check, so none needs runtime Lovable credentials.

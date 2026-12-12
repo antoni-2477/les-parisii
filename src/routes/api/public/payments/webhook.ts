@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { getStripeServerEnvironment, verifyWebhook } from "@/lib/stripe.server";
 import { waitlistEmailFromCheckout } from "@/lib/waitlist";
 
 export const Route = createFileRoute("/api/public/payments/webhook")({ staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const rawEnv = new URL(request.url).searchParams.get("env");
-        if (rawEnv !== "sandbox" && rawEnv !== "live") return Response.json({ received: true, ignored: "invalid env" });
-        const env: StripeEnv = rawEnv;
         try {
-          const event = await verifyWebhook(request, env);
+          const event = await verifyWebhook(request);
+          const env = getStripeServerEnvironment();
+          if (event.livemode !== (env === "live")) throw new Error("Stripe event environment mismatch");
+          if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded" && event.type !== "checkout.session.async_payment_failed") return Response.json({ received: true });
           const s = event.data.object;
           const paidNow = (event.type === "checkout.session.completed" && s.payment_status !== "unpaid") || event.type === "checkout.session.async_payment_succeeded";
           if (paidNow) {
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({ staticDat
             if (rate) {
               try {
                 const r = typeof rate === "string" ? await stripe.shippingRates.retrieve(rate) : rate;
-                method = r.metadata?.shipping_id ?? null;
+                method = r.metadata?.["shipping_id"] ?? null;
               } catch (e) { console.error("Shipping rate lookup failed", s.id, e); }
             }
             const recorded = await recordOrder(s, env, qty, { method, amount: s.shipping_cost?.amount_total ?? 0 }, s.metadata?.["lang"] === "en" ? "en" : "fr");

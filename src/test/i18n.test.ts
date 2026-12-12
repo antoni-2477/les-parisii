@@ -35,7 +35,7 @@ describe("i18n", () => {
     expect(detectLang("fr", ["en-US"])).toBe("fr");
   });
   it("declares fr, en and x-default alternates", () => {
-    expect(hreflangLinks("shipping").map((l) => [l.hrefLang, l.href.replace(/^https:\/\/[^/]+/, "")])).toEqual([["fr", "/livraison"], ["en", "/en/shipping"], ["x-default", "/livraison"]]);
+    expect(hreflangLinks("shipping").map((l) => [l.hrefLang, new URL(l.href).pathname])).toEqual([["fr", "/livraison"], ["en", "/en/shipping"], ["x-default", "/livraison"]]);
   });
 });
 

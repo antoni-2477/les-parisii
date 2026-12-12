@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { capProduct } from "./product";
+import { SITE_URL } from "@/i18n/routes";
+import logoAsset from "@/assets/logo-parisii.png.asset.json";
 
 export const carriers = {
   colissimo: { label: "Colissimo", url: (n: string) => `https://www.laposte.fr/outils/suivre-vos-envois?code=${encodeURIComponent(n)}` },
@@ -33,8 +35,7 @@ export function seriesLabel(start: number, end: number, total: number): string {
 }
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
-const SITE = "https://hassle-free-ai-hub.lovable.app";
-const LOGO = `${SITE}/__l5e/assets-v1/ec102108-5263-449e-9586-d39a2920902b/logo-parisii.png`;
+const LOGO = `${SITE_URL}${logoAsset.url}`;
 
 /** Customer email copy, one entry per language. */
 const EMAIL_TEXT = {
