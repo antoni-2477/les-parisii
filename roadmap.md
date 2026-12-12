@@ -1,3 +1,12 @@
+# Bascule vers le Supabase externe
+- [x] Recréer le schéma 0000–0011 et initialiser la Série 01 à 100 casquettes.
+- [x] Conserver Stripe intégré en test et vérifier son ouverture ainsi que le chemin d’écriture avec la clé serveur externe.
+- [ ] Valider un paiement test complet et la réception de son webhook (action de test restante).
+- [x] Remplacer le passage par le connecteur Resend par l’API Resend directe.
+- [ ] Ajouter RESEND_API_KEY dans les secrets puis tester un envoi réel (clé requise).
+- [x] Désactiver uniquement la génération IA des brouillons, en gardant les réponses manuelles.
+- [x] Vérifier la base, les 65 tests et le site, puis lister les réglages Supabase restants.
+
 # Page produit
 - [x] Créer la fiche avec les quatre photos, miniatures et agrandissement.
 - [x] Relier les accès depuis l’accueil et le menu.
@@ -15,4 +24,4 @@ Vérification restante : réception et ouverture des emails, et autorisation Goo
 - [x] Notifications privées de vente et alertes uniques à 10 et 0 casquettes.
 - [x] Enregistrer les commandes payées et envoyer la confirmation (Resend, contact@lesparisii.com).
 - [x] Page Commandes : numéro de suivi, transporteur, « Marquer comme expédiée » + email « Ta casquette est partie ».
-- [ ] Vérifier lesparisii.com dans Resend (en attente du propriétaire) puis tester un envoi réel.
+- [x] Domaine lesparisii.com déclaré vérifié dans Resend par le propriétaire.

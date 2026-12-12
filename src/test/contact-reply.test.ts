@@ -30,6 +30,15 @@ describe("draft check", () => {
   });
 });
 
+describe("disabled AI generation", () => {
+  it("leaves manual replies available without generating an AI draft", async () => {
+    const { generateReplyDraft } = await import("@/lib/contact-reply.server");
+    const result = await generateReplyDraft(msg);
+    expect(result).toHaveProperty("error");
+    expect(result).not.toHaveProperty("draft");
+  });
+});
+
 describe("reply email", () => {
   it("uses Re : + subject", () => expect(replySubject("retour")).toBe("Re : Retour"));
   it("escapes the body", () => expect(replyEmailHtml("<script>")).toContain("&lt;script&gt;"));

@@ -2,8 +2,10 @@ import { PaymentRequiredError, RateLimitError, streamResponse } from "@lovable.d
 import { buildReplyInput, buildReplyInstructions, type ReplyMessage } from "./contact-reply";
 
 const FALLBACK = "L'IA n'a pas pu proposer de réponse. Écris la tienne ci-dessous.";
+const AI_REPLY_DRAFTS_ENABLED = false;
 
 export async function generateReplyDraft(m: ReplyMessage): Promise<{ draft: string; error?: undefined } | { error: string; draft?: undefined }> {
+  if (!AI_REPLY_DRAFTS_ENABLED) return { error: "La génération IA est désactivée. Écris ta réponse ci-dessous." };
   try {
     const stream = await streamResponse({ model: "openai/gpt-6-astra", instructions: buildReplyInstructions(m), input: buildReplyInput(m) });
     let text = "";

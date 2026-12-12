@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -29,7 +28,7 @@ function Login() {
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     try {
-      const result = signup ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } }) : await supabase.auth.signInWithPassword({ email, password });
+      const result = signup ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/auth/callback` } }) : await supabase.auth.signInWithPassword({ email, password });
       if (result.error) { setError(authError(result.error.message)); return; }
       if (signup) { setMessage("Vérifiez votre boîte email : un lien vous permet de confirmer votre inscription."); return; }
       await navigate({ to: destination, replace: true });
@@ -39,12 +38,8 @@ function Login() {
     setBusy(true); setError("");
     sessionStorage.setItem("parisii-destination", destination);
     try {
-      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth/callback` });
-      if (result.error) { setError(authError(result.error.message)); return; }
-      if (result.redirected) return;
-      const { data } = await supabase.auth.getUser();
-      if (data.user) await navigate({ to: destination, replace: true });
-      else setError("La connexion Google n’a pas abouti. Réessayez.");
+      const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback` } });
+      if (error) setError(authError(error.message));
     } catch { setError("La connexion Google est indisponible. Réessayez."); } finally { setBusy(false); }
   }
   return <AuthLayout title={signup ? "Créer mon compte" : "Se connecter"}>
