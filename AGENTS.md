@@ -54,3 +54,6 @@ use the editor.
 - Vercel builds copy the original media from the private Supabase site-media bucket into static output and rewrite asset pointers at build time; visitors never depend on Lovable's asset proxy.
 - VITE_SITE_URL is the canonical public origin for hreflang, sitemap and email image URLs; require it for Vercel builds so generated links never target the editor's hosting.
 - Keep generated unused Lovable auth/cron helpers unreferenced; no runtime code may require Lovable credentials.
+- Rate-limit IP hashes use RATE_LIMIT_SECRET (fallback to the service role key with a logged warning) so rotating Supabase keys never resets limits.
+- The order confirmation summary returns only first name, postal code, city, quantity and total, refuses sessions older than 24 h and is rate limited; Stripe error details are logged server-side only.
+- Retention (GDPR) runs nightly via pg_cron calling public.purge_retention(); change durations there only.
