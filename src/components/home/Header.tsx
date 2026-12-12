@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Placeholder";
@@ -18,6 +18,8 @@ const NAV_DEF: { key: string; page?: PageKey; children?: SubItem[] }[] = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [submenuClosed, setSubmenuClosed] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { user } = useAuth();
   const { t } = useTranslation();
   const lang = useLang();
@@ -32,9 +34,11 @@ export function Header() {
         <nav className="hidden items-baseline gap-10 pb-1 text-sm leading-5 md:flex md:justify-self-center" aria-label={t("nav.main")}>
           {NAV.map((n) =>
             n.children && n.to ? (
-              <div key={n.label} className="group relative leading-5">
+              <div key={n.label} className="group relative leading-5" onMouseEnter={() => setSubmenuClosed(false)} onFocusCapture={() => setSubmenuClosed(false)} onKeyDown={(e) => {
+                if (e.key === "Escape") { e.preventDefault(); e.currentTarget.querySelector("a")?.focus(); setSubmenuClosed(true); }
+              }}>
                 <Link to={n.to} aria-haspopup="true" className="block text-sm font-medium uppercase leading-5 hover:opacity-60">{n.label}</Link>
-                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div hidden={submenuClosed} className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="min-w-44 border border-border bg-background py-2" aria-label={n.label}>
                     {n.children.map((c) => (
                       <li key={c.label}>
@@ -60,13 +64,13 @@ export function Header() {
           <button aria-label={t("nav.search")} className="flex h-5 items-center"><Search className="size-[22px]" strokeWidth={1.25} /></button>
           <Link className="flex h-5 items-center hover:opacity-60" title={user ? t("nav.account") : t("nav.signIn")} aria-label={user ? t("nav.account") : t("nav.signIn")} to={user ? "/dashboard" : "/login"} search={{ redirect: "/dashboard" }}><User className="size-[22px]" strokeWidth={1.25} /></Link>
           <button aria-label={t("nav.bag")} className="flex h-5 items-center"><ShoppingBag className="size-[22px]" strokeWidth={1.25} /></button>
-          <button aria-label={t("nav.menu")} className="flex h-5 items-center md:hidden" onClick={() => setOpen(!open)}>
+          <button ref={menuButton} aria-expanded={open} aria-controls="mobile-navigation" aria-label={t("nav.menu")} className="flex h-5 items-center md:hidden" onClick={() => setOpen(!open)}>
             {open ? <X className="size-6" strokeWidth={1.25} /> : <Menu className="size-6" strokeWidth={1.25} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label={t("nav.mobile")}>
+        <nav id="mobile-navigation" onKeyDown={(e) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } }} className="flex flex-col gap-4 border-t border-border py-5 md:hidden" aria-label={t("nav.mobile")}>
           {NAV.map((n) => (
             <div key={n.label} className="flex flex-col gap-3">
               {n.to ? (

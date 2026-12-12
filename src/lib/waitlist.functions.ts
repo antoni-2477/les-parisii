@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { waitlistEmailSchema, waitlistToCsv } from "./waitlist";
+import { waitlistSignupSchema, waitlistToCsv } from "./waitlist";
 import { assertAdmin, isAdmin } from "./admin.server";
 import { temporaryFailureMessage } from "./rate-limit";
 
@@ -11,12 +11,7 @@ export const getStock = createServerFn({ method: "GET" }).handler(async () => {
 });
 
 export const joinWaitlist = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({
-    email: waitlistEmailSchema,
-    website: z.string().max(0).optional(),
-    source: z.enum(["formulaire", "newsletter"]).default("formulaire"),
-    locale: z.enum(["fr", "en"]).optional(),
-  }).parse(d))
+  .inputValidator((d) => waitlistSignupSchema.parse(d))
   .handler(async ({ data }) => {
     const lang = data.locale ?? "fr";
     const { assertWithinRateLimit } = await import("./rate-limit.server");

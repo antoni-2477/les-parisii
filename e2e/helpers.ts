@@ -8,6 +8,9 @@ export const PAGES = {
   manifesto: { fr: "/manifeste", en: "/en/manifesto" },
   hello: { fr: "/bonjour", en: "/en/hello" },
   shipping: { fr: "/livraison", en: "/en/shipping" },
+  terms: { fr: "/cgv", en: "/en/terms" },
+  legal: { fr: "/mentions-legales", en: "/en/legal-notice" },
+  privacy: { fr: "/confidentialite", en: "/en/privacy" },
 } as const;
 
 /** Pin the language so the first-visit redirect does not move us. */

@@ -6,6 +6,13 @@ import logoAsset from "@/assets/logo-parisii.png.asset.json";
 
 export const waitlistEmailSchema = z.string().trim().toLowerCase().email().max(255);
 
+export const waitlistSignupSchema = z.object({
+  email: waitlistEmailSchema,
+  website: z.string().max(0).optional(),
+  source: z.enum(["formulaire", "newsletter"]).default("formulaire"),
+  locale: z.enum(["fr", "en"]).optional(),
+});
+
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
