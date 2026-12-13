@@ -50,6 +50,7 @@ function Admin() {
       </form>
       <ContactMessages />
       <Link to="/dashboard/commandes" className="mt-6 block underline">Voir les commandes</Link>
+      <Link to="/dashboard/objectifs" className="mt-3 block underline">Objectifs</Link>
       <Link to="/dashboard" className="mt-3 inline-block underline">Retour à mon compte</Link>
     </AuthLayout>
   );

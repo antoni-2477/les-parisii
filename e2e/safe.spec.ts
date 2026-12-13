@@ -60,6 +60,11 @@ test.describe("@safe pages", () => {
     await page.goto("/dashboard");
     await expect(page).toHaveURL(/\/login/);
   });
+
+  test("/dashboard/objectifs sans connexion renvoie vers la connexion", async ({ page }) => {
+    await page.goto("/dashboard/objectifs");
+    await expect(page).toHaveURL(/\/login/);
+  });
 });
 
 test.describe("@safe page casquette", () => {

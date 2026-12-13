@@ -45,6 +45,7 @@ import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authe
 import { Route as AuthenticatedDashboardSplatRouteImport } from './routes/_authenticated/dashboard.$'
 import { Route as AuthenticatedDashboardAdminRouteImport } from './routes/_authenticated/dashboard.admin'
 import { Route as AuthenticatedDashboardCommandesRouteImport } from './routes/_authenticated/dashboard.commandes'
+import { Route as AuthenticatedDashboardObjectifsRouteImport } from './routes/_authenticated/dashboard.objectifs'
 import { Route as EnOrderConfirmationRouteImport } from './routes/en/order/confirmation'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -231,6 +232,12 @@ const AuthenticatedDashboardCommandesRoute =
     path: '/commandes',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardObjectifsRoute =
+  AuthenticatedDashboardObjectifsRouteImport.update({
+    id: '/objectifs',
+    path: '/objectifs',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 const EnOrderConfirmationRoute = EnOrderConfirmationRouteImport.update({
   id: '/en/order/confirmation',
   path: '/en/order/confirmation',
@@ -278,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/dashboard/objectifs': typeof AuthenticatedDashboardObjectifsRoute
   '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -316,6 +324,7 @@ export interface FileRoutesByTo {
   '/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/dashboard/objectifs': typeof AuthenticatedDashboardObjectifsRoute
   '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -357,6 +366,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/$': typeof AuthenticatedDashboardSplatRoute
   '/_authenticated/dashboard/admin': typeof AuthenticatedDashboardAdminRoute
   '/_authenticated/dashboard/commandes': typeof AuthenticatedDashboardCommandesRoute
+  '/_authenticated/dashboard/objectifs': typeof AuthenticatedDashboardObjectifsRoute
   '/en/order/confirmation': typeof EnOrderConfirmationRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/dashboard/$'
     | '/dashboard/admin'
     | '/dashboard/commandes'
+    | '/dashboard/objectifs'
     | '/en/order/confirmation'
     | '/dashboard/'
     | '/api/public/payments/webhook'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/dashboard/$'
     | '/dashboard/admin'
     | '/dashboard/commandes'
+    | '/dashboard/objectifs'
     | '/en/order/confirmation'
     | '/dashboard'
     | '/api/public/payments/webhook'
@@ -476,6 +488,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/$'
     | '/_authenticated/dashboard/admin'
     | '/_authenticated/dashboard/commandes'
+    | '/_authenticated/dashboard/objectifs'
     | '/en/order/confirmation'
     | '/_authenticated/dashboard/'
     | '/api/public/payments/webhook'
@@ -771,6 +784,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardCommandesRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/objectifs': {
+      id: '/_authenticated/dashboard/objectifs'
+      path: '/objectifs'
+      fullPath: '/dashboard/objectifs'
+      preLoaderRoute: typeof AuthenticatedDashboardObjectifsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
     '/en/order/confirmation': {
       id: '/en/order/confirmation'
       path: '/en/order/confirmation'
@@ -792,6 +812,7 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardSplatRoute: typeof AuthenticatedDashboardSplatRoute
   AuthenticatedDashboardAdminRoute: typeof AuthenticatedDashboardAdminRoute
   AuthenticatedDashboardCommandesRoute: typeof AuthenticatedDashboardCommandesRoute
+  AuthenticatedDashboardObjectifsRoute: typeof AuthenticatedDashboardObjectifsRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
 }
 
@@ -800,6 +821,7 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardSplatRoute: AuthenticatedDashboardSplatRoute,
     AuthenticatedDashboardAdminRoute: AuthenticatedDashboardAdminRoute,
     AuthenticatedDashboardCommandesRoute: AuthenticatedDashboardCommandesRoute,
+    AuthenticatedDashboardObjectifsRoute: AuthenticatedDashboardObjectifsRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
   }
 
