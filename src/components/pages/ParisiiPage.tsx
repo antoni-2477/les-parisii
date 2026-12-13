@@ -4,7 +4,7 @@ import { Footer } from "@/components/home/Footer";
 import { Button } from "@/components/ui/button";
 import { LLink } from "@/i18n/useLang";
 import { Breadcrumb } from "./Breadcrumb";
-import carteAsset from "@/assets/card-carte-livre.png.asset.json";
+import carteAsset from "@/assets/cathedrale-notre-dame.jpg.asset.json";
 import pieceAsset from "@/assets/piece-or-parisii.png.asset.json";
 import pilierAsset from "@/assets/pilier-des-nautes.png.asset.json";
 
