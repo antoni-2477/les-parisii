@@ -184,7 +184,11 @@
   "errSoldOut": "Série 01 épuisée",
   "errFew": "Il reste seulement {{count}} casquette(s)",
   "errNoProduct": "Produit introuvable",
-  "accept": "En payant, tu acceptes nos"
+  "accept": "En payant, tu acceptes nos",
+  "limited": "Édition limitée",
+  "seriesLabel": "Série {{series}}",
+  "capsLeft": "casquettes restantes",
+  "counterAria": "Série {{series}}, édition limitée : {{remaining}} casquettes restantes sur {{initial}}"
  },
  "home": {
   "heroAlt": "Sami et Maëlle dans la ligne 7 du métro",

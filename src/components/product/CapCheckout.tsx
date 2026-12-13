@@ -57,7 +57,25 @@ export function CapCheckout() {
     );
   }
 
-  const counter = stock && <p data-testid="stock-counter" className="caption mt-6 text-muted-foreground">{t("checkout.series", { series: capProduct.series, counter: stockCounter(stock) })}</p>;
+  const counter = stock && (() => {
+    const remaining = Math.max(stock.remaining, 0);
+    return (
+      <div data-testid="stock-counter" role="status" aria-label={t("checkout.counterAria", { series: capProduct.series, remaining, initial: stock.initial })} className="mt-6 flex w-full items-stretch bg-counter text-counter-foreground sm:w-fit">
+        <div aria-hidden className="flex items-center gap-4 py-4 pl-4 pr-6">
+          <span className="h-11 w-0.5 shrink-0 bg-counter-accent" />
+          <div>
+            <p className="font-caption text-xs uppercase tracking-[0.18em] opacity-80">{t("checkout.limited")}</p>
+            <p className="font-serif text-3xl leading-tight">{t("checkout.seriesLabel", { series: capProduct.series })}</p>
+          </div>
+        </div>
+        <div aria-hidden className="my-3 w-px bg-counter-foreground/40" />
+        <div aria-hidden className="flex flex-col justify-center px-6 py-3 text-center">
+          <p className="font-serif leading-none"><span className="text-5xl">{remaining}</span><span className="text-2xl"> / {stock.initial}</span></p>
+          <p className="mt-1 text-sm opacity-90">{t("checkout.capsLeft")}</p>
+        </div>
+      </div>
+    );
+  })();
   if (stock && isSoldOut(stock)) return <>{counter}<SoldOut /></>;
   const maxQty = stock ? maxPurchasable(stock) : capProduct.maxQuantity;
 

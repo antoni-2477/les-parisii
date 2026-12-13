@@ -184,7 +184,11 @@
   "errSoldOut": "Series 01 sold out",
   "errFew": "Only {{count}} cap(s) left",
   "errNoProduct": "Product not found",
-  "accept": "By paying, you accept our"
+  "accept": "By paying, you accept our",
+  "limited": "Limited edition",
+  "seriesLabel": "Series {{series}}",
+  "capsLeft": "caps left",
+  "counterAria": "Series {{series}}, limited edition: {{remaining}} caps left out of {{initial}}"
  },
  "home": {
   "heroAlt": "Sami and Maëlle on metro line 7",

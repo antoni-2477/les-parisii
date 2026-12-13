@@ -37,6 +37,9 @@
   --color-hero-overlay: var(--hero-overlay);
   --color-flag-blue: var(--flag-blue);
   --color-flag-red: var(--flag-red);
+  --color-counter: var(--counter);
+  --color-counter-foreground: var(--counter-foreground);
+  --color-counter-accent: var(--counter-accent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -83,6 +86,9 @@
   --radius: 0;
   --background: oklch(0.963 0.014 80);
   --foreground: oklch(0.178 0 0);
+  --counter: oklch(0.22 0.05 265);
+  --counter-foreground: oklch(0.97 0.012 80);
+  --counter-accent: oklch(0.55 0.2 27);
   --card: oklch(0.963 0.014 80);
   --card-foreground: oklch(0.178 0 0);
   --popover: oklch(0.963 0.014 80);
