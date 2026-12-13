@@ -104,6 +104,37 @@ export type Database = {
           },
         ]
       }
+      indicateurs_hebdo: {
+        Row: {
+          abonnes_instagram: number
+          created_at: string
+          id: string
+          part_instagram: number
+          retours_mois: number
+          semaine: string
+          visites: number
+        }
+        ComputedFields: never
+        Insert: {
+          abonnes_instagram: number
+          created_at?: string
+          id?: string
+          part_instagram: number
+          retours_mois?: number
+          semaine: string
+          visites: number
+        }
+        Update: {
+          abonnes_instagram?: number
+          created_at?: string
+          id?: string
+          part_instagram?: number
+          retours_mois?: number
+          semaine?: string
+          visites?: number
+        }
+        Relationships: []
+      }
       liste_attente: {
         Row: {
           confirmation_sent_at: string | null
@@ -192,6 +223,28 @@ export type Database = {
           },
         ]
       }
+      objectifs_reglages: {
+        Row: {
+          date_cible: string
+          date_lancement: string
+          id: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          date_cible?: string
+          date_lancement?: string
+          id?: boolean
+          updated_at?: string
+        }
+        Update: {
+          date_cible?: string
+          date_lancement?: string
+          id?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rate_limits: {
         Row: {
           action: string
@@ -248,6 +301,40 @@ export type Database = {
           quantity?: number
           sold?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      tests_achat: {
+        Row: {
+          appareil: string
+          created_at: string
+          date_test: string
+          duree_secondes: number
+          id: string
+          prenom: string
+          remarque: string
+          reussi: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          appareil?: string
+          created_at?: string
+          date_test: string
+          duree_secondes: number
+          id?: string
+          prenom: string
+          remarque?: string
+          reussi: boolean
+        }
+        Update: {
+          appareil?: string
+          created_at?: string
+          date_test?: string
+          duree_secondes?: number
+          id?: string
+          prenom?: string
+          remarque?: string
+          reussi?: boolean
         }
         Relationships: []
       }

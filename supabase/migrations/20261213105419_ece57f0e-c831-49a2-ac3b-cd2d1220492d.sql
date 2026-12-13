@@ -1,0 +1,10 @@
+CREATE TABLE public.objectifs_reglages (id boolean PRIMARY KEY DEFAULT true CHECK (id), date_lancement date NOT NULL DEFAULT '2026-12-31', date_cible date NOT NULL DEFAULT '2027-03-31', updated_at timestamptz NOT NULL DEFAULT now(), CHECK (date_cible > date_lancement));
+GRANT ALL ON public.objectifs_reglages TO service_role;
+ALTER TABLE public.objectifs_reglages ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.objectifs_reglages DEFAULT VALUES;
+CREATE TABLE public.indicateurs_hebdo (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), semaine date NOT NULL UNIQUE, visites integer NOT NULL CHECK (visites >= 0), abonnes_instagram integer NOT NULL CHECK (abonnes_instagram >= 0), part_instagram numeric(5,2) NOT NULL CHECK (part_instagram BETWEEN 0 AND 100), retours_mois integer NOT NULL DEFAULT 0 CHECK (retours_mois >= 0), created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.indicateurs_hebdo TO service_role;
+ALTER TABLE public.indicateurs_hebdo ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.tests_achat (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), prenom text NOT NULL CHECK (char_length(prenom) BETWEEN 1 AND 80), date_test date NOT NULL, reussi boolean NOT NULL, duree_secondes integer NOT NULL CHECK (duree_secondes BETWEEN 0 AND 86400), appareil text NOT NULL DEFAULT '' CHECK (char_length(appareil) <= 80), remarque text NOT NULL DEFAULT '' CHECK (char_length(remarque) <= 1000), created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.tests_achat TO service_role;
+ALTER TABLE public.tests_achat ENABLE ROW LEVEL SECURITY;
