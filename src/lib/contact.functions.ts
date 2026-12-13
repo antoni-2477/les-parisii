@@ -59,7 +59,7 @@ export const draftContactReply = createServerFn({ method: "POST" })
     const { data: m } = await supabaseAdmin.from("messages_contact").select("prenom, sujet, numero_commande, message").eq("id", data.id).maybeSingle();
     if (!m) return { error: "Message introuvable." };
     const { generateReplyDraft } = await import("./contact-reply.server");
-    return generateReplyDraft({ ...m, sujet: m.sujet as ContactSubject });
+    return generateReplyDraft({ ...m, sujet: m.sujet as ContactSubject }, data.id);
   });
 
 export const sendContactReply = createServerFn({ method: "POST" })

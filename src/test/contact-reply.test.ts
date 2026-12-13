@@ -30,7 +30,7 @@ const msg = { prenom: "Léa", sujet: "commande" as const, numero_commande: "LP-0
 const validDraft = "Bonjour Léa,\nTa casquette part sous 48 à 72 h. Tu recevras le suivi : [numéro de suivi].\nAntoni — Les Parisii";
 const originalKey = process.env["ANTHROPIC_API_KEY"];
 const originalModel = process.env["ANTHROPIC_MODEL"];
-const aiResponse = (text: string) => ({ content: [{ type: "text", text }] });
+const aiResponse = (text: string, stop_reason = "end_turn") => ({ content: [{ type: "text", text }], stop_reason });
 
 beforeEach(() => {
   mocks.create.mockReset();
@@ -82,6 +82,13 @@ describe("draft check", () => {
 });
 
 describe("Anthropic draft generation", () => {
+  it("shows a clear message and logs the stop reason when both drafts are empty", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mocks.create.mockResolvedValueOnce(aiResponse("", "refusal")).mockResolvedValueOnce(aiResponse("", "max_tokens"));
+    await expect(generateReplyDraft(msg, "msg-123")).resolves.toEqual({ error: "L'IA n'a pas pu proposer de réponse pour ce message, écris ta réponse ci-dessous." });
+    expect(warn).toHaveBeenCalledWith("Anthropic reply draft empty", expect.objectContaining({ messageId: "msg-123", stopReason: "max_tokens" }));
+  });
+
   it("keeps manual replies available when the key is absent", async () => {
     delete process.env["ANTHROPIC_API_KEY"];
     const result = await generateReplyDraft(msg);

@@ -4,6 +4,7 @@ import { buildReplyInput, buildReplyInstructions, checkDraft, type ReplyMessage 
 
 const DISABLED = "La génération IA est désactivée. Écris ta réponse ci-dessous.";
 const UNAVAILABLE = "Le service IA est momentanément indisponible. Réessaie dans un instant, ou écris ta réponse ci-dessous.";
+const EMPTY_DRAFT = "L'IA n'a pas pu proposer de réponse pour ce message, écris ta réponse ci-dessous.";
 const DEFAULT_MODEL = "claude-haiku-5-5";
 
 export type ReplyDraftResult =
@@ -44,7 +45,7 @@ function apiErrorMessage(error: unknown): string {
   return UNAVAILABLE;
 }
 
-export async function generateReplyDraft(m: ReplyMessage): Promise<ReplyDraftResult> {
+export async function generateReplyDraft(m: ReplyMessage, messageId?: string): Promise<ReplyDraftResult> {
   const apiKey = process.env["ANTHROPIC_API_KEY"];
   if (!apiKey) return { error: DISABLED };
 
@@ -64,13 +65,18 @@ export async function generateReplyDraft(m: ReplyMessage): Promise<ReplyDraftRes
   });
 
   try {
-    const firstDraft = responseText(await request(buildReplyInput(m)));
+    const first = await request(buildReplyInput(m));
+    const firstDraft = responseText(first);
     const firstIssues = checkDraft(firstDraft, m.prenom);
     if (firstDraft && firstIssues.length === 0) return { draft: firstDraft };
 
     // One explicit correction only; SDK retries are disabled so a click cannot multiply costs.
-    const secondDraft = responseText(await request(retryInput(m, firstDraft, firstIssues))) || firstDraft;
-    if (!secondDraft) return { error: UNAVAILABLE };
+    const second = await request(retryInput(m, firstDraft, firstIssues));
+    const secondDraft = responseText(second) || firstDraft;
+    if (!secondDraft) {
+      console.warn("Anthropic reply draft empty", { messageId, stopReason: second.stop_reason, firstStopReason: first.stop_reason });
+      return { error: EMPTY_DRAFT };
+    }
     const remainingIssues = checkDraft(secondDraft, m.prenom);
     if (remainingIssues.length === 0) return { draft: secondDraft };
     return {
