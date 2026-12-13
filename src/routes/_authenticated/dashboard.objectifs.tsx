@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
@@ -28,12 +29,29 @@ const statusClass: Record<Status, string> = { atteint: "border-emerald-800 text-
 
 function Objectifs() {
   const getFn = useServerFn(getObjectifs);
-  const q = useQuery({ queryKey: KEY, queryFn: () => getFn() });
+  const q = useQuery({ queryKey: KEY, queryFn: () => getFn(), refetchInterval: 60_000 });
+  const qc = useQueryClient();
+  useEffect(() => {
+    let subscribedOnce = false;
+    const channel = supabase
+      .channel(`objectifs-stock-${Math.random().toString(36).slice(2)}`)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "stock", filter: "product_id=eq.la_casquette" }, () => {
+        void qc.invalidateQueries({ queryKey: KEY });
+      })
+      .subscribe((status) => {
+        if (status !== "SUBSCRIBED") return;
+        if (subscribedOnce) void qc.invalidateQueries({ queryKey: KEY });
+        subscribedOnce = true;
+      });
+    return () => { void supabase.removeChannel(channel); };
+  }, [qc]);
+  const updatedAt = q.dataUpdatedAt ? new Date(q.dataUpdatedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : null;
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto max-w-5xl px-4 py-12 md:px-6">
         <nav aria-label="Administration" className="caption flex gap-4"><Link to="/dashboard" className="underline">Mon compte</Link><Link to="/dashboard/admin" className="underline">Administration</Link></nav>
         <h1 className="mt-4 text-4xl">Objectifs</h1>
+        {updatedAt && <p aria-live="polite" className="caption mt-2 text-muted-foreground">Mis à jour à {updatedAt}</p>}
         {q.isPending ? <p className="mt-8">Chargement…</p>
           : q.isError ? <p role="alert" className="mt-8 text-destructive">Chargement impossible.</p>
           : !q.data.isAdmin ? <p className="mt-8">Cette page est réservée aux administrateurs.</p>

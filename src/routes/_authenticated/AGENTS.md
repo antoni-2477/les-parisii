@@ -1,1 +1,2 @@
 - SMART objectives dashboard (/dashboard/objectifs): manual inputs live in service-role-only tables (objectifs_reglages, indicateurs_hebdo, tests_achat, abonnes_instagram) accessed via src/lib/objectifs.functions.ts with assertAdmin; all calculations are pure in src/lib/objectifs.ts and tested, so targets change in one place.
+- Objectifs live refresh: subscribe only to the public cap stock row and invalidate the admin query (plus 60 s refetch); never open other tables to realtime or public.
