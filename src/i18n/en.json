@@ -69,7 +69,7 @@
   "parisii": "Les Parisii",
   "history": "History",
   "monogram": "Monogram",
-  "spirit": "Spirit",
+  "spirit": "Limited edition",
   "manifesto": "Manifesto",
   "hello": "Hello",
   "main": "Main menu",
@@ -213,7 +213,7 @@
    {
     "t": "Before Paris, the Parisii",
     "d": "The people who gave the city its name, and gave us ours.",
-    "img": "Old map of the Parisii territory"
+    "img": "Paris rooftops"
    },
    {
     "t": "Paris in five letters",
@@ -221,9 +221,10 @@
     "img": "Drawing of the Les Parisii monogram"
    },
    {
-    "t": "Paris, from living here",
-    "d": "A city that inspires us and feels like home.",
-    "img": "Paris rooftops"
+    "t": "Series 01",
+    "d": "A numbered edition of 100 pieces, the authentic Parisian cap designed in Paris.",
+    "img": "Gold diamond-shaped Les Parisii label, the authentic Parisian cap, on a textured black background",
+    "overlay": "Discover the limited edition"
    }
   ]
  },

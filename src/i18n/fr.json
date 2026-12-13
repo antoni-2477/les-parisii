@@ -69,7 +69,7 @@
   "parisii": "Les Parisii",
   "history": "Histoire",
   "monogram": "Monogramme",
-  "spirit": "Esprit",
+  "spirit": "Série limitée",
   "manifesto": "Manifeste",
   "hello": "Bonjour",
   "main": "Menu principal",
@@ -213,7 +213,7 @@
    {
     "t": "Avant Paris, les Parisii",
     "d": "Le peuple qui a donné son nom à la ville et inspiré le nôtre.",
-    "img": "Carte ancienne du territoire des Parisii"
+    "img": "Toits de Paris"
    },
    {
     "t": "Paris en cinq lettres",
@@ -221,9 +221,10 @@
     "img": "Dessin du monogramme Les Parisii"
    },
    {
-    "t": "Paris, à force d'y vivre",
-    "d": "Une ville qui nous inspire et où l'on se sent chez nous.",
-    "img": "Toits de Paris"
+    "t": "Série 01",
+    "d": "Une édition numérotée de 100 exemplaires, l'authentique casquette parisienne dessinée à Paris.",
+    "img": "Étiquette dorée en losange Les Parisii, l'authentique casquette parisienne, sur fond noir texturé",
+    "overlay": "Découvrir la série limitée"
    }
   ]
  },

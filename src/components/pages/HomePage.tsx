@@ -6,9 +6,9 @@ import { Header } from "@/components/home/Header";
 import { LLink } from "@/i18n/useLang";
 import type { PageKey } from "@/i18n/routes";
 import heroAsset from "@/assets/hero-sami-maelle-ligne7.jpg.asset.json";
-import territoireAsset from "@/assets/card-carte-livre.png.asset.json";
 import dessinAsset from "@/assets/card-dessin-monogramme.jpg.asset.json";
 import toitsAsset from "@/assets/card-toits-paris.jpg.asset.json";
+import serieAsset from "@/assets/card-numero-serie.jpg.asset.json";
 import duoAsset from "@/assets/gallery-maelle-emma.jpg.asset.json";
 import feteAsset from "@/assets/gallery-fete-mansart.jpg.asset.json";
 import veloAsset from "@/assets/gallery-karim-velo.jpg.asset.json";
@@ -17,15 +17,15 @@ import capAsset from "@/assets/cap-navy-b.png.asset.json";
 const btnDark = "inline-block bg-primary px-8 py-2 text-primary-foreground transition-opacity hover:opacity-80";
 const gallerySrc = [duoAsset.url, feteAsset.url, veloAsset.url];
 const cardMedia: { src: string; page?: PageKey }[] = [
-  { src: territoireAsset.url, page: "parisii" },
+  { src: toitsAsset.url, page: "parisii" },
   { src: dessinAsset.url, page: "monogram" },
-  { src: toitsAsset.url },
+  { src: serieAsset.url, page: "cap" },
 ];
 
 export function HomePage() {
   const { t } = useTranslation();
   const captions = t("home.gallery", { returnObjects: true }) as string[];
-  const cards = t("home.cards", { returnObjects: true }) as { t: string; d: string; img: string }[];
+  const cards = t("home.cards", { returnObjects: true }) as { t: string; d: string; img: string; overlay?: string }[];
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
@@ -79,7 +79,10 @@ export function HomePage() {
               if (!c) return null;
               const inner = (
                 <>
-                  <div className="aspect-[16/9] w-full overflow-hidden"><img src={m.src} alt={c.img} loading="lazy" className="h-full w-full object-cover" /></div>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden">
+                    <img src={m.src} alt={c.img} loading="lazy" className="h-full w-full object-cover" />
+                    {c.overlay && <span className="caption absolute inset-y-0 left-0 flex w-1/2 items-center px-5 text-base leading-snug text-background md:px-6">{c.overlay}</span>}
+                  </div>
                   <h3 className="mt-3 text-2xl">{c.t}</h3>
                   <p className="mt-1 max-w-xs">{c.d} <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /></p>
                 </>

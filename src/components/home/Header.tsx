@@ -11,7 +11,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 type SubItem = { key: string; page?: PageKey };
 const NAV_DEF: { key: string; page?: PageKey; children?: SubItem[] }[] = [
   { key: "cap", page: "cap" },
-  { key: "parisii", page: "parisii", children: [{ key: "history", page: "parisii" }, { key: "monogram", page: "monogram" }, { key: "spirit" }] },
+  { key: "parisii", page: "parisii", children: [{ key: "history", page: "parisii" }, { key: "monogram", page: "monogram" }, { key: "spirit", page: "cap" }] },
   { key: "manifesto", page: "manifesto" },
   { key: "hello", page: "hello" },
 ];
