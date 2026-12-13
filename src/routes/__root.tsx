@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { Analytics } from "@vercel/analytics/react";
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { I18nextProvider } from "react-i18next";
@@ -133,7 +134,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <I18nextProvider i18n={i18nByLang[lang]}><AuthProvider><LanguageRedirect /><Outlet /></AuthProvider></I18nextProvider>
+      <I18nextProvider i18n={i18nByLang[lang]}><AuthProvider><LanguageRedirect /><Outlet /></AuthProvider><Analytics /></I18nextProvider>
     </QueryClientProvider>
   );
 }

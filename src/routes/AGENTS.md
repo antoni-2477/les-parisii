@@ -1,0 +1,1 @@
+- Vercel Analytics: mount <Analytics /> only once, in __root.tsx.
