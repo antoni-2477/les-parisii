@@ -7,10 +7,10 @@ import { Input } from "@/components/ui/input";
 import { authHead } from "@/lib/auth";
 import { formatOrderNumber } from "@/lib/orders";
 import {
-  DAY_MS, TARGET_CAPS, TARGET_REVENUE_CENTS, conversionRate, estimatedSellOut, expectedSales, filterOrders, paceStatus,
+  DAY_MS, TARGET_CAPS, TARGET_REVENUE_CENTS, conversionRate, estimatedSellOut, expectedSales, filterOrders, latestFollowers, paceStatus,
   progressStatus, purchaseTestStats, revenueExShipping, shippingStats, soldCaps, weeklySeries, type Status,
 } from "@/lib/objectifs";
-import { addPurchaseTest, addWeekly, deleteObjectifRow, getObjectifs, saveObjectifsSettings, type ObjectifsData } from "@/lib/objectifs.functions";
+import { addFollowers, addPurchaseTest, addWeekly, deleteObjectifRow, getObjectifs, saveObjectifsSettings, type ObjectifsData } from "@/lib/objectifs.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/objectifs")({ staticData: { sitemap: false },
   head: () => authHead("Objectifs", "Suivi des objectifs Les Parisii."),
@@ -21,6 +21,7 @@ const KEY = ["admin-objectifs"];
 const eur = (c: number) => (c / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 const pct = (n: number | null) => (n === null ? "—" : `${n.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`);
 const fdate = (d: Date | string) => new Date(d).toLocaleDateString("fr-FR", { dateStyle: "medium" });
+const fdatetime = (d: string) => new Date(d).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 const dur = (s: number | null) => (s === null ? "—" : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`);
 const statusText: Record<Status, string> = { atteint: "Atteint", en_bonne_voie: "En bonne voie", a_surveiller: "À surveiller" };
 const statusClass: Record<Status, string> = { atteint: "border-emerald-800 text-emerald-900", en_bonne_voie: "border-foreground text-foreground", a_surveiller: "border-amber-800 text-amber-900" };
@@ -48,8 +49,8 @@ function Bar({ value, label }: { value: number; label: string }) {
 }
 function Badge({ s }: { s: Status }) { return <span className={`caption inline-block border px-2 py-0.5 ${statusClass[s]}`}>{statusText[s]}</span>; }
 function Section({ title, children }: { title: string; children: ReactNode }) { return <section className="mt-12 border-t border-border pt-6"><h2 className="text-2xl">{title}</h2>{children}</section>; }
-function Kpi({ label, value, target, ok }: { label: string; value: string; target: string; ok?: boolean | null }) {
-  return <div className="border border-border p-4"><p className="caption text-muted-foreground">{label}</p><p className="mt-1 text-2xl">{value}</p><p className="text-sm text-muted-foreground">Cible : {target}{ok === undefined || ok === null ? "" : ok ? " · atteint" : " · non atteint"}</p></div>;
+function Kpi({ label, value, target, ok, note }: { label: string; value: string; target: string; ok?: boolean | null; note?: string }) {
+  return <div className="border border-border p-4"><p className="caption text-muted-foreground">{label}</p><p className="mt-1 text-2xl">{value}</p><p className="text-sm text-muted-foreground">Cible : {target}{ok === undefined || ok === null ? "" : ok ? " · atteint" : " · non atteint"}</p>{note && <p className="text-xs text-muted-foreground">{note}</p>}</div>;
 }
 
 function Board({ data }: { data: ObjectifsData }) {
@@ -65,12 +66,14 @@ function Board({ data }: { data: ObjectifsData }) {
   const ship = shippingStats(orders, now);
   const overs = orders.filter((o) => o.hors_stock).length;
   const latest = data.weekly[0];
+  const fol = latestFollowers(data.followers, data.weekly);
+  const folText = fol ? `Dernier relevé : ${fdate(fol.date)}` : "Aucun relevé";
   const returnsPct = latest && orders.length ? (latest.retours_mois / orders.length) * 100 : null;
   const conv = latest ? conversionRate(orders.length, latest.visites) : null;
   const tests = purchaseTestStats(data.tests);
   const daysLeft = Math.max(0, Math.ceil((new Date(`${target}T00:00:00Z`).getTime() - now) / DAY_MS));
   const o3 = progressStatus(sold / TARGET_CAPS, pace !== "En retard");
-  const o2 = progressStatus(latest ? latest.abonnes_instagram / 1000 : 0, !!latest && latest.part_instagram >= 30 && (conv ?? 0) >= 2);
+  const o2 = progressStatus((fol?.value ?? 0) / 1000, !!latest && latest.part_instagram >= 30 && (conv ?? 0) >= 2);
   const o1: Status = tests.reached ? "atteint" : tests.pct !== null && tests.pct >= 60 ? "en_bonne_voie" : "a_surveiller";
 
   return <>
@@ -78,7 +81,7 @@ function Board({ data }: { data: ObjectifsData }) {
 
     <div className="mt-8 grid gap-4 md:grid-cols-3">
       <Card title="Objectif 1 — Achat simple" value={pct(tests.pct)} target="≥ 80 % de réussite, ≤ 3 min" progress={tests.pct ?? 0} s={o1} />
-      <Card title="Objectif 2 — Instagram" value={`${latest?.abonnes_instagram ?? 0} abonnés`} target="1 000 abonnés" progress={((latest?.abonnes_instagram ?? 0) / 10)} s={o2} />
+      <Card title="Objectif 2 — Instagram" value={`${fol?.value ?? 0} abonnés`} target="1 000 abonnés" note={folText} progress={(fol?.value ?? 0) / 10} s={o2} />
       <Card title="Objectif 3 — Série 01" value={`${sold} / ${TARGET_CAPS}`} target={`100 casquettes au ${fdate(target)}`} progress={sold} s={o3} />
     </div>
 
@@ -101,12 +104,15 @@ function Board({ data }: { data: ObjectifsData }) {
 
     <Section title="Objectif 2 — Univers de marque et Instagram">
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi label="Abonnés Instagram" value={String(latest?.abonnes_instagram ?? "—")} target="1 000" ok={latest ? latest.abonnes_instagram >= 1000 : null} />
+        <Kpi label="Abonnés Instagram" value={String(fol?.value ?? "—")} target="1 000" ok={fol ? fol.value >= 1000 : null} note={folText} />
         <Kpi label="Visites du site" value={latest ? latest.visites.toLocaleString("fr-FR") : "—"} target="5 000" ok={latest ? latest.visites >= 5000 : null} />
         <Kpi label="Taux de conversion" value={pct(conv)} target="≥ 2 %" ok={conv === null ? null : conv >= 2} />
         <Kpi label="Visites venant d'Instagram" value={pct(latest?.part_instagram ?? null)} target="≥ 30 %" ok={latest ? latest.part_instagram >= 30 : null} />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">D'après le dernier relevé ; visites lues dans Vercel Web Analytics.</p>
+      <FollowersForm />
+      {data.followers.length > 0 && <div className="mt-6 overflow-x-auto"><table className="w-full text-sm"><caption className="caption mb-2 text-left">Saisies des abonnés</caption><thead><tr className="border-b border-border text-left"><th className="py-2 pr-3">Date</th><th className="pr-3">Abonnés</th><th><span className="sr-only">Actions</span></th></tr></thead>
+        <tbody>{data.followers.map((r) => <tr key={r.id} className="border-b border-border"><td className="py-2 pr-3">{fdatetime(r.releve_le)}</td><td className="pr-3">{r.abonnes}</td><td><DeleteButton table="abonnes_instagram" id={r.id} label={`Supprimer la saisie du ${fdatetime(r.releve_le)}`} /></td></tr>)}</tbody></table></div>}
       <WeeklyForm />
       {data.weekly.length > 0 && <div className="mt-6 overflow-x-auto"><table className="w-full text-sm"><caption className="caption mb-2 text-left">Historique des relevés</caption><thead><tr className="border-b border-border text-left"><th className="py-2 pr-3">Semaine</th><th className="pr-3">Visites</th><th className="pr-3">Abonnés</th><th className="pr-3">Part Instagram</th><th className="pr-3">Retours</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{data.weekly.map((w) => <tr key={w.id} className="border-b border-border"><td className="py-2 pr-3">{fdate(w.semaine)}</td><td className="pr-3">{w.visites}</td><td className="pr-3">{w.abonnes_instagram}</td><td className="pr-3">{pct(w.part_instagram)}</td><td className="pr-3">{w.retours_mois}</td><td><DeleteButton table="indicateurs_hebdo" id={w.id} label={`Supprimer le relevé du ${fdate(w.semaine)}`} /></td></tr>)}</tbody></table></div>}
@@ -130,8 +136,8 @@ function Board({ data }: { data: ObjectifsData }) {
   </>;
 }
 
-function Card({ title, value, target, progress, s }: { title: string; value: string; target: string; progress: number; s: Status }) {
-  return <div className="border border-border p-4"><p className="caption">{title}</p><p className="mt-2 text-3xl">{value}</p><p className="text-sm text-muted-foreground">Cible : {target}</p><Bar value={progress} label={title} /><div className="mt-3"><Badge s={s} /></div></div>;
+function Card({ title, value, target, progress, s, note }: { title: string; value: string; target: string; progress: number; s: Status; note?: string }) {
+  return <div className="border border-border p-4"><p className="caption">{title}</p><p className="mt-2 text-3xl">{value}</p><p className="text-sm text-muted-foreground">Cible : {target}</p>{note && <p className="text-xs text-muted-foreground">{note}</p>}<Bar value={progress} label={title} /><div className="mt-3"><Badge s={s} /></div></div>;
 }
 
 function Settings({ data, includeTest, setIncludeTest, daysLeft }: { data: ObjectifsData; includeTest: boolean; setIncludeTest: (b: boolean) => void; daysLeft: number }) {
@@ -157,6 +163,20 @@ function useSave<T>(fn: (a: { data: T }) => Promise<unknown>) {
 }
 const today = () => new Date().toISOString().slice(0, 10);
 function Field({ id, label, children }: { id: string; label: string; children: (id: string) => ReactNode }) { return <div><label htmlFor={id} className="caption">{label}</label><div className="mt-2">{children(id)}</div></div>; }
+
+function FollowersForm() {
+  const m = useSave(useServerFn(addFollowers));
+  const [v, setV] = useState("");
+  function submit(e: FormEvent) { e.preventDefault(); m.mutate({ abonnes: Number(v) }, { onSuccess: () => setV("") }); }
+  return <form onSubmit={submit} className="mt-6 border border-border p-4"><h3 className="caption">Saisir les abonnés Instagram</h3>
+    <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+      <Field id="f-abonnes" label="Nombre d'abonnés">{(id) => <Input id={id} type="number" min={0} step={1} required value={v} onChange={(e) => setV(e.target.value)} />}</Field>
+      <Button type="submit" disabled={m.isPending}>Enregistrer</Button>
+    </div>
+    {m.isError && <p role="alert" className="mt-2 text-sm text-destructive">Valeur invalide ou enregistrement impossible.</p>}
+    {m.isSuccess && <p role="status" className="mt-2 text-sm">Abonnés enregistrés.</p>}
+  </form>;
+}
 
 function WeeklyForm() {
   const m = useSave(useServerFn(addWeekly));
@@ -197,7 +217,7 @@ function TestForm() {
   </form>;
 }
 
-function DeleteButton({ table, id, label }: { table: "indicateurs_hebdo" | "tests_achat"; id: string; label: string }) {
+function DeleteButton({ table, id, label }: { table: "indicateurs_hebdo" | "tests_achat" | "abonnes_instagram"; id: string; label: string }) {
   const m = useSave(useServerFn(deleteObjectifRow));
   return <Button type="button" variant="ghost" size="sm" aria-label={label} disabled={m.isPending} onClick={() => { if (confirm("Supprimer cette ligne ?")) m.mutate({ table, id }); }}>Supprimer</Button>;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { conversionRate, estimatedSellOut, expectedSales, filterOrders, median, paceStatus, purchaseTestStats, purchaseTestSchema, revenueExShipping, settingsSchema, shippingStats, weeklySchema, type ObjOrder } from "@/lib/objectifs";
+import { followersSchema, latestFollowers, conversionRate, estimatedSellOut, expectedSales, filterOrders, median, paceStatus, purchaseTestStats, purchaseTestSchema, revenueExShipping, settingsSchema, shippingStats, weeklySchema, type ObjOrder } from "@/lib/objectifs";
 
 const at = (d: string) => new Date(d).getTime();
 const o = (p: Partial<ObjOrder>): ObjOrder => ({ created_at: "2027-01-01T10:00:00Z", shipped_at: null, environment: "live", quantity: 1, amount_total: 4990, shipping_amount: 490, status: "a_expedier", hors_stock: false, ...p });
@@ -67,5 +67,20 @@ describe("validation", () => {
     expect(weeklySchema.safeParse({ ...base, part_instagram: 101 }).success).toBe(false);
     expect(purchaseTestSchema.safeParse({ prenom: "Léa", date_test: "2027-01-04", reussi: true, duree_secondes: -5, appareil: "", remarque: "" }).success).toBe(false);
     expect(settingsSchema.safeParse({ date_lancement: "2027-03-31", date_cible: "2026-12-31" }).success).toBe(false);
+  });
+});
+
+describe("latestFollowers", () => {
+  it("returns null without any reading", () => expect(latestFollowers([], [])).toBeNull());
+  it("uses manual entry alone", () => expect(latestFollowers([{ abonnes: 120, releve_le: "2027-01-05T10:00:00Z" }], [])).toEqual({ value: 120, date: "2027-01-05T10:00:00Z" }));
+  it("falls back to weekly report", () => expect(latestFollowers([], [{ abonnes_instagram: 80, semaine: "2027-01-01" }])?.value).toBe(80));
+  it("most recent wins", () => {
+    expect(latestFollowers([{ abonnes: 120, releve_le: "2027-01-05T10:00:00Z" }], [{ abonnes_instagram: 150, semaine: "2027-01-08" }])?.value).toBe(150);
+    expect(latestFollowers([{ abonnes: 200, releve_le: "2027-01-09T10:00:00Z" }], [{ abonnes_instagram: 150, semaine: "2027-01-08" }])?.value).toBe(200);
+  });
+  it("rejects negative or decimal counts", () => {
+    expect(followersSchema.safeParse({ abonnes: -1 }).success).toBe(false);
+    expect(followersSchema.safeParse({ abonnes: 1.5 }).success).toBe(false);
+    expect(followersSchema.safeParse({ abonnes: 0 }).success).toBe(true);
   });
 });

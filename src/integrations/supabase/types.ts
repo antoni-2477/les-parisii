@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      abonnes_instagram: {
+        Row: {
+          abonnes: number
+          created_at: string
+          id: string
+          releve_le: string
+        }
+        ComputedFields: never
+        Insert: {
+          abonnes: number
+          created_at?: string
+          id?: string
+          releve_le?: string
+        }
+        Update: {
+          abonnes?: number
+          created_at?: string
+          id?: string
+          releve_le?: string
+        }
+        Relationships: []
+      }
       commandes: {
         Row: {
           amount_total: number

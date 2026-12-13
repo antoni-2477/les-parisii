@@ -102,3 +102,16 @@ export const purchaseTestSchema = z.object({
   appareil: z.string().trim().max(80),
   remarque: z.string().trim().max(1000),
 });
+
+export const followersSchema = z.object({ abonnes: z.number().int().min(0).max(100_000_000) });
+
+/** Most recent follower count between manual entries and weekly reports. */
+export function latestFollowers(manual: { abonnes: number; releve_le: string }[], weekly: { abonnes_instagram: number; semaine: string }[]): { value: number; date: string } | null {
+  const all = [
+    ...manual.map((m) => ({ value: m.abonnes, date: m.releve_le, t: new Date(m.releve_le).getTime() })),
+    ...weekly.map((w) => ({ value: w.abonnes_instagram, date: w.semaine, t: new Date(`${w.semaine}T00:00:00Z`).getTime() })),
+  ];
+  if (all.length === 0) return null;
+  const best = all.reduce((a, b) => (b.t > a.t ? b : a));
+  return { value: best.value, date: best.date };
+}
