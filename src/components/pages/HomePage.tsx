@@ -25,7 +25,7 @@ const cardMedia: { src: string; page?: PageKey }[] = [
 export function HomePage() {
   const { t } = useTranslation();
   const captions = t("home.gallery", { returnObjects: true }) as string[];
-  const cards = t("home.cards", { returnObjects: true }) as { t: string; d: string; img: string; overlay?: string }[];
+  const cards = t("home.cards", { returnObjects: true }) as { t: string; d: string; img: string; overlayTitle?: string; overlayText?: string }[];
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
@@ -47,7 +47,7 @@ export function HomePage() {
             <img src={capAsset.url} alt={t("home.capAlt")} className="w-full max-w-[540px] object-contain" />
           </div>
           <div className="flex flex-col justify-center gap-4 border-t border-border pt-8 md:border-t-0 md:pl-14 md:pt-0">
-            <h2 className="text-5xl">{t("product.name")}</h2>
+            <div><h2 className="text-5xl">{t("product.name")}</h2><p className="mt-2 text-lg">{t("product.subtitle")}</p></div>
             <p className="max-w-md">{t("home.capText")}</p>
             <p className="text-2xl italic">{t("home.price")}</p>
             <Button asChild className="h-auto w-fit rounded-none px-8 py-2 text-base shadow-none"><LLink page="cap">{t("home.seeProduct")}</LLink></Button>
@@ -81,7 +81,13 @@ export function HomePage() {
                 <>
                   <div className="relative aspect-[16/9] w-full overflow-hidden">
                     <img src={m.src} alt={c.img} loading="lazy" className="h-full w-full object-cover" />
-                    {c.overlay && <span className="caption absolute inset-y-0 left-0 flex w-1/2 items-center px-5 text-base leading-snug text-background md:px-6">{c.overlay}</span>}
+                    {c.overlayTitle && (
+                      <span className="absolute inset-y-0 left-0 flex w-[55%] flex-col justify-center gap-1 px-4 text-background md:px-5">
+                        <span className="font-serif text-3xl leading-none lg:text-4xl">{c.overlayTitle}</span>
+                        <span className="font-serif text-sm leading-tight lg:text-base">{c.overlayText}</span>
+                        <span className="mt-3 w-fit bg-primary-foreground px-3 py-1.5 text-[0.65rem] font-medium uppercase text-primary transition-colors group-hover:bg-primary-foreground/85 lg:px-4 lg:text-xs">{t("home.order")}</span>
+                      </span>
+                    )}
                   </div>
                   <h3 className="mt-3 text-2xl">{c.t}</h3>
                   <p className="mt-1 max-w-xs">{c.d} <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /></p>

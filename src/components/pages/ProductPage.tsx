@@ -24,6 +24,7 @@ export function ProductPage() {
           <div className="min-w-0 lg:pt-8">
             <p className="caption mb-4">Les Parisii</p>
             <h1 className="text-4xl leading-tight md:text-5xl">{t("product.name")}</h1>
+            <p className="mt-1 text-lg">{t("product.subtitle")}</p>
             <p className="mt-4 text-2xl italic">{t("product.price", { price: capProduct.price })}</p>
             <p className="mt-2 text-sm text-muted-foreground"><LLink page="shipping" className="underline-offset-4 hover:text-foreground hover:underline">{t("product.freeRelay")}</LLink></p>
             <p className="mt-6 max-w-md text-base leading-relaxed">{t("product.pitch")}</p>

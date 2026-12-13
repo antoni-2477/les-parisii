@@ -114,6 +114,7 @@
   "backHome": "Back to home"
  },
  "product": {
+  "subtitle": "Limited edition – Series 01",
   "name": "The Les Parisii Cap",
   "price": "€{{price}}",
   "freeRelay": "Free delivery to a pickup point",
@@ -224,7 +225,8 @@
     "t": "Series 01",
     "d": "A numbered edition of 100 pieces, the authentic Parisian cap designed in Paris.",
     "img": "Gold diamond-shaped Les Parisii label, the authentic Parisian cap, on a textured black background",
-    "overlay": "Discover the limited edition"
+    "overlayTitle": "Discover",
+    "overlayText": "the brand's first limited edition."
    }
   ]
  },

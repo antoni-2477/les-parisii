@@ -114,6 +114,7 @@
   "backHome": "Retour à l’accueil"
  },
  "product": {
+  "subtitle": "Série limitée – Série 01",
   "name": "La Casquette Les Parisii",
   "price": "{{price}} €",
   "freeRelay": "Livraison offerte en point relais",
@@ -224,7 +225,8 @@
     "t": "Série 01",
     "d": "Une édition numérotée de 100 exemplaires, l'authentique casquette parisienne dessinée à Paris.",
     "img": "Étiquette dorée en losange Les Parisii, l'authentique casquette parisienne, sur fond noir texturé",
-    "overlay": "Découvrir la série limitée"
+    "overlayTitle": "Découvrir",
+    "overlayText": "la première série limitée de la marque."
    }
   ]
  },
