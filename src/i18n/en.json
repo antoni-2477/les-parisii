@@ -462,7 +462,7 @@
     {
      "heading": "11. Mediation and disputes",
      "paragraphs": [
-      "These terms are governed by French law. In the event of a dispute, the customer first contacts customer service. If no agreement is reached, they may refer the matter free of charge to the consumer mediator: [Mediator: to be completed]. If no amicable resolution is reached, jurisdiction is determined by law.",
+      "These terms are governed by French law. In the event of a dispute, the customer first contacts customer service. If no agreement is reached, they may refer the matter free of charge to the consumer mediator: [mediator’s name, address and website]. If no amicable resolution is reached, jurisdiction is determined by law.",
       "Last updated: 12 December 2026."
      ]
     }
@@ -511,7 +511,8 @@
       "On the version hosted by Lovable, our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days. Signing in to view this version of the site also sets the cookies that keep you signed in.",
       "On the version hosted by Lovable, we measure visits without cookies, without storing anything on your device, without keeping IP addresses and without identifying visitors. Lovable collects this data for us. Lovable’s privacy policy (https://lovable.dev/privacy) explains how it handles it.",
       "These statistics record pages visited, where visitors came from, country, browser, operating system, device type, time spent, page speed, errors and clicks on buttons and links. Detailed data is retained for 90 days and daily summaries for a year.",
-      "We record clicks for every visitor, unless their browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you. This Lovable measurement is not integrated into the website deployed on Vercel."
+      "We record clicks for every visitor, unless their browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and does not identify you. This Lovable measurement is not integrated into the website deployed on Vercel.",
+      "The website deployed on Vercel uses Vercel Web Analytics and Speed Insights for anonymous audience and performance measurement, without cookies or identifying visitors."
      ]
     },
     {

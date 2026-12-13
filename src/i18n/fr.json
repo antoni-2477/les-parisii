@@ -462,7 +462,7 @@
     {
      "heading": "11. Médiation et litiges",
      "paragraphs": [
-      "Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord au service client. À défaut d'accord, il peut recourir gratuitement au médiateur de la consommation : [Médiateur : à compléter]. À défaut de résolution amiable, les tribunaux compétents sont ceux prévus par la loi.",
+      "Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord au service client. À défaut d'accord, il peut recourir gratuitement au médiateur de la consommation : [nom, adresse et site du médiateur]. À défaut de résolution amiable, les tribunaux compétents sont ceux prévus par la loi.",
       "Dernière mise à jour : 12 décembre 2026."
      ]
     }
@@ -511,7 +511,8 @@
       "Sur la version hébergée par Lovable, notre hébergeur dépose un cookie strictement nécessaire : il garantit que chaque page chargée provient de la même version du site. Il ne contient aucune information sur vous et expire sous 7 jours. La connexion pour accéder à cette version du site dépose aussi les cookies nécessaires pour vous maintenir connecté.",
       "Sur la version hébergée par Lovable, nous mesurons les visites sans cookies, sans stockage sur votre appareil, sans conserver les adresses IP et sans identifier les visiteurs. Lovable collecte ces données pour nous. Sa politique de confidentialité (https://lovable.dev/privacy) explique comment elle les traite.",
       "Ces statistiques indiquent les pages visitées, la provenance, le pays, le navigateur, le système d’exploitation, le type d’appareil, le temps passé, la vitesse des pages, les erreurs et les clics sur les boutons et liens. Les données détaillées sont conservées 90 jours et les résumés quotidiens un an.",
-      "Nous enregistrons les clics pour chaque visiteur, sauf si son navigateur transmet un signal Global Privacy Control. Nous comptons les statistiques de base pour chaque visiteur : pages visitées, temps passé, vitesse des pages et erreurs. Cela n’utilise aucun cookie et ne vous identifie pas. Cette mesure Lovable n’est pas intégrée au site déployé sur Vercel."
+      "Nous enregistrons les clics pour chaque visiteur, sauf si son navigateur transmet un signal Global Privacy Control. Nous comptons les statistiques de base pour chaque visiteur : pages visitées, temps passé, vitesse des pages et erreurs. Cela n’utilise aucun cookie et ne vous identifie pas. Cette mesure Lovable n’est pas intégrée au site déployé sur Vercel.",
+      "Le site déployé sur Vercel utilise Vercel Web Analytics et Speed Insights pour une mesure d’audience et de performance anonyme, sans cookie et sans identification des visiteurs."
      ]
     },
     {
