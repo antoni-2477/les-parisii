@@ -5,7 +5,10 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import front from "@/assets/product-cap-front-gris.png.asset.json";
 import profile from "@/assets/product-cap-profile.jpg.asset.json";
 import back from "@/assets/product-cap-back.jpg.asset.json";
-import inside from "@/assets/product-cap-inside.jpg.asset.json";
+import inside from "@/assets/cap-inside-v2.jpg.asset.json";
+import visor from "@/assets/cap-visor-sticker.jpg.asset.json";
+import goldLabel from "@/assets/cap-gold-label.jpg.asset.json";
+import redTag from "@/assets/cap-red-tag.jpg.asset.json";
 import etiquette from "@/assets/product-cap-etiquette.png.asset.json";
 import broderie from "@/assets/product-cap-broderie.png.asset.json";
 import { useTranslation } from "react-i18next";
@@ -13,6 +16,7 @@ import { useTranslation } from "react-i18next";
 const media: { src: string; cover?: boolean }[] = [
   { src: front.url }, { src: profile.url }, { src: back.url }, { src: inside.url },
   { src: etiquette.url, cover: true }, { src: broderie.url, cover: true },
+  { src: visor.url, cover: true }, { src: goldLabel.url, cover: true }, { src: redTag.url, cover: true },
 ];
 
 export function ProductGallery() {
@@ -33,7 +37,7 @@ export function ProductGallery() {
           <ZoomIn />
         </Button>
       </div>
-      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6" aria-label={t("gallery.thumbs")}>
+      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5" aria-label={t("gallery.thumbs")}>
         {photos.map((item, index) => (
           <Button key={item.label} variant="ghost" onClick={() => setSelected(index)} aria-label={item.label} aria-pressed={selected === index} className={`h-auto aspect-square w-full overflow-hidden rounded-none border-2 p-0 hover:opacity-80 ${selected === index ? "border-primary" : "border-transparent"}`}>
             <img src={item.src} alt={item.label} className={`h-full w-full ${item.cover ? "object-cover" : "object-contain"}`} />
