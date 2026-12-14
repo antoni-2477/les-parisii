@@ -10,13 +10,14 @@ import visor from "@/assets/cap-visor-sticker.jpg.asset.json";
 import goldLabel from "@/assets/cap-gold-label.jpg.asset.json";
 import redTag from "@/assets/cap-red-tag.jpg.asset.json";
 import etiquette from "@/assets/product-cap-etiquette.png.asset.json";
+import carteSerie from "@/assets/card-serie.jpeg.asset.json";
 import broderie from "@/assets/product-cap-broderie.png.asset.json";
 import { useTranslation } from "react-i18next";
 
 const media: { src: string; cover?: boolean }[] = [
   { src: front.url }, { src: profile.url }, { src: back.url }, { src: inside.url },
   { src: etiquette.url, cover: true }, { src: broderie.url, cover: true },
-  { src: visor.url, cover: true }, { src: goldLabel.url, cover: true }, { src: redTag.url, cover: true },
+  { src: visor.url, cover: true }, { src: goldLabel.url, cover: true }, { src: redTag.url, cover: true }, { src: carteSerie.url },
 ];
 
 export function ProductGallery() {

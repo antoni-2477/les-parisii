@@ -73,7 +73,7 @@ export function Footer() {
       </div>
       <div className="mt-14 flex items-center justify-between text-sm">
         <div className="flex gap-6"><span>lesparisii.fr</span><span>© copyright 2026</span></div>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-60"><Instagram className="size-5" strokeWidth={1.5} /></a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:opacity-60"><Instagram className="size-10" strokeWidth={1.5} /></a>
       </div>
     </footer>
   );

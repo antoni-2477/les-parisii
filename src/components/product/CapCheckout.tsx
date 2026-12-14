@@ -61,17 +61,17 @@ export function CapCheckout() {
     const remaining = Math.max(stock.remaining, 0);
     return (
       <div data-testid="stock-counter" role="status" aria-label={t("checkout.counterAria", { series: capProduct.series, remaining, initial: stock.initial })} className="mt-6 flex w-full items-stretch bg-counter text-counter-foreground sm:w-fit">
-        <div aria-hidden className="flex items-center gap-3 py-3 pl-3 pr-5">
-          <span className="h-9 w-0.5 shrink-0 bg-counter-accent" />
+        <div aria-hidden className="flex items-center gap-2.5 py-2.5 pl-2.5 pr-4">
+          <span className="h-[1.9rem] w-0.5 shrink-0 bg-counter-accent" />
           <div>
-            <p className="font-caption text-[0.6rem] uppercase tracking-[0.18em] opacity-80">{t("checkout.limited")}</p>
-            <p className="font-serif text-2xl leading-tight">{t("checkout.seriesLabel", { series: capProduct.series })}</p>
+            <p className="font-caption text-[0.51rem] uppercase tracking-[0.18em] opacity-80">{t("checkout.limited")}</p>
+            <p className="font-serif text-[1.275rem] leading-tight">{t("checkout.seriesLabel", { series: capProduct.series })}</p>
           </div>
         </div>
-        <div aria-hidden className="my-2.5 w-px bg-counter-foreground/40" />
-        <div aria-hidden className="flex flex-col justify-center px-5 py-2.5 text-center">
-          <p className="font-serif leading-none"><span className="text-[2.4rem]">{remaining}</span><span className="text-xl"> / {stock.initial}</span></p>
-          <p className="mt-1 text-xs opacity-90">{t("checkout.capsLeft")}</p>
+        <div aria-hidden className="my-2 w-px bg-counter-foreground/40" />
+        <div aria-hidden className="flex flex-col justify-center px-4 py-2 text-center">
+          <p className="font-serif leading-none"><span className="text-[2.04rem]">{remaining}</span><span className="text-[1.06rem]"> / {stock.initial}</span></p>
+          <p className="mt-1 text-[0.64rem] opacity-90">{t("checkout.capsLeft")}</p>
         </div>
       </div>
     );
