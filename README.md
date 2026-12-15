@@ -8,7 +8,7 @@ Site de la marque Les Parisii : histoire, monogramme et vente de la casquette pa
 
 ## Stack
 
-Lovable sert d'éditeur. L'application utilise React 19, TypeScript, TanStack Start/Router/Query et Tailwind CSS 4. Elle est déployée sur Vercel depuis GitHub, avec Supabase externe (PostgreSQL, Auth et stockage), Stripe direct (paiement embarqué), Resend direct (e-mails) et le SDK officiel Anthropic (API Claude, brouillons de réponse). Les tests de bout en bout s'exécutent sur GitHub Actions. Aucun service Lovable n'est requis à l'exécution du site Vercel.
+Lovable sert d'éditeur. L'application utilise React 19, TypeScript, TanStack Start/Router/Query et Tailwind CSS 4. Elle est déployée sur Vercel (offre Pro, requise pour un site marchand) depuis GitHub, avec Supabase externe (PostgreSQL, Auth et stockage), Stripe direct (paiement embarqué), Resend direct (e-mails) et le SDK officiel Anthropic (API Claude, brouillons de réponse). Les tests de bout en bout s'exécutent sur GitHub Actions. Aucun service Lovable n'est requis à l'exécution du site Vercel.
 
 ## Fonctionnalités
 
