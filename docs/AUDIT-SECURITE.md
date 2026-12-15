@@ -1,6 +1,6 @@
 # Les Parisii — Rapport d'audit de sécurité
 
-12 décembre 2026 · Antoni Bellanger · complété le 13 décembre 2026
+12 décembre 2026 · Antoni Bellanger · complété les 13 et 15 décembre 2026
 
 Audit réalisé avec Claude (Anthropic) sur le dépôt GitHub, la base Supabase et la configuration Vercel. Version archivée dans le dépôt : docs/AUDIT-SECURITE.md.
 
@@ -87,5 +87,9 @@ Contrôle des ajouts du 13 décembre : aucune nouvelle faille.
 
 - **Tableau de bord des objectifs SMART :** 4 nouvelles tables (indicateurs\_hebdo, tests\_achat, objectifs\_reglages, abonnes\_instagram), RLS activée avec une politique qui refuse tout accès client, aucun droit pour les visiteurs ni les utilisateurs connectés ; lecture et écriture uniquement par des fonctions serveur qui vérifient le rôle admin. La base compte maintenant 10 tables, toutes sous RLS.
 - **Relations ajoutées :** commandes → stock et messages\_contact → commandes, sans changement des droits.
-- **Vercel Web Analytics et Speed Insights :** mesure anonyme et sans cookie. À mentionner dans la politique de confidentialité du site déployé sur Vercel (point ouvert).
+- **Vercel Web Analytics et Speed Insights :** mesure anonyme et sans cookie. Mentionnés dans la politique de confidentialité FR/EN depuis le 13 décembre (point clos).
 - **Analyseur Supabase :** seul avertissement restant, la protection contre les mots de passe divulgués, non disponible sur l'offre gratuite (constat 1).
+- **Temps réel du tableau de bord des objectifs :** la page admin écoute les changements du stock via Supabase Realtime. Seule la table stock est diffusée (vérifié dans la publication Realtime), aucune table n'a été ouverte et la RLS reste active sur les 10 tables, sans accès pour les visiteurs.
+- **Rapport archivé :** ce rapport est versé dans le dépôt GitHub sous docs/AUDIT-SECURITE.md (commit « M5 - Rapport d'audit de sécurité », 13 décembre), à la place de l'ancien fichier qui contenait la liste des corrections.
+- **Dépôt GitHub rendu public (15 décembre) :** avant le changement, tout l'historique a été vérifié : aucune clé secrète (Anthropic, Stripe, Resend, webhook, clé de service Supabase) dans les fichiers ni dans les commits passés. Les fichiers .env suivis ne contiennent que des clés publiques (clé publishable Supabase, clé Stripe pk_test), faites pour être visibles dans le navigateur. La sécurité des données repose sur la RLS et les fonctions serveur, pas sur le secret du code.
+- **Hébergement Vercel en offre Pro (15 décembre) :** l'offre gratuite Hobby est réservée à un usage personnel et non commercial ; le site vendant des casquettes, il passe en offre Pro. Point de vigilance : désactiver l'ajout automatique des auteurs de commits comme membres payants (Settings › Members).
