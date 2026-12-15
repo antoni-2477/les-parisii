@@ -96,6 +96,9 @@ Vercel, tests, accessibilité, audit et conformité.
 | 13/12 | [e2e9747](https://github.com/antoni-2477/les-parisii/commit/e2e9747) | Vercel Speed Insights |
 | 13/12 | [5e09c9f](https://github.com/antoni-2477/les-parisii/commit/5e09c9f) | Textes légaux FR/EN mis à jour pour la mesure d'audience |
 | 13/12 | [94b46a6](https://github.com/antoni-2477/les-parisii/commit/94b46a6) | M5 - Rapport d'audit de sécurité |
+| 13/12 | [af7fbab](https://github.com/antoni-2477/les-parisii/commit/af7fbab) | M6 - Journal des modules |
+| 15/12 | [210cd1d](https://github.com/antoni-2477/les-parisii/commit/210cd1d) | M7 - Audit : dépôt public et Vercel Pro |
+| 15/12 | [8d2c2f7](https://github.com/antoni-2477/les-parisii/commit/8d2c2f7) | M8 - README : hébergement Vercel Pro |
 
 ## M5 · Le pilotage
 
