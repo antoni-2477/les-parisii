@@ -10,7 +10,7 @@ on:
         options: [safe, full]
         default: safe
       base_url:
-        description: "URL à tester (vide = https://les-parisii.vercel.app)"
+        description: "URL à tester (vide = https://www.lesparisii.com)"
         required: false
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
     env:
       CI: "1"
       E2E_LEVEL: ${{ github.event.inputs.level || 'safe' }}
-      BASE_URL: ${{ github.event.inputs.base_url || github.event.deployment_status.target_url || 'https://les-parisii.vercel.app' }}
+      BASE_URL: ${{ github.event.inputs.base_url || github.event.deployment_status.target_url || 'https://www.lesparisii.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const reportDir = process.env["E2E_REPORT_DIR"] || "playwright-report";
 
-const baseURL = process.env["BASE_URL"] || "https://les-parisii.vercel.app";
+const baseURL = process.env["BASE_URL"] || "https://www.lesparisii.com";
 
 export default defineConfig({
   testDir: "./e2e",

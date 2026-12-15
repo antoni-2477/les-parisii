@@ -2,7 +2,7 @@
 
 Site de la marque Les Parisii : histoire, monogramme et vente de la casquette parisienne, série limitée et numérotée de 100 pièces à 45 €.
 
-- Site : https://les-parisii.vercel.app
+- Site : https://www.lesparisii.com
 - Dépôt : antoni-2477/les-parisii
 - Français par défaut ; version anglaise sous `/en`.
 
@@ -68,7 +68,7 @@ Les tests unitaires couvrent produit, livraison, commandes, e-mails, accès, sé
 
 Dans GitHub → **Actions → Tests Playwright**, ouvrir une exécution : le résumé français indique les résultats et les échecs. Télécharger l'artefact `playwright-report` pour le rapport HTML, les captures et traces d'échec. Les tests axe joignent également leurs résultats JSON au rapport.
 
-- **Automatique** : après un déploiement Vercel Production réussi, le niveau `safe` teste l'URL du déploiement (`target_url`), ou https://les-parisii.vercel.app en repli. Il n'envoie aucun formulaire valide, e-mail ou paiement. Aucun secret GitHub n'est nécessaire.
+- **Automatique** : après un déploiement Vercel Production réussi, le niveau `safe` teste l'URL du déploiement (`target_url`), ou https://www.lesparisii.com en repli. Il n'envoie aucun formulaire valide, e-mail ou paiement. Aucun secret GitHub n'est nécessaire.
 - **Manuel** : Actions → Tests Playwright → **Run workflow**, choisir `safe` ou `full` et éventuellement une URL. `full` refuse les clés Stripe live et ne doit viser qu'un environnement de test : un paiement test crée une commande et peut consommer du stock ; le message Bonjour valide est enregistré et peut envoyer un e-mail. Ne pas lancer `full` pour contrôler uniquement l'accessibilité.
 - Navigateurs : Chrome ordinateur et mobile iPhone 390 px. Les tests WCAG AA et de navigation clavier appartiennent à `safe`. Les rapports sont conservés 14 jours.
 
