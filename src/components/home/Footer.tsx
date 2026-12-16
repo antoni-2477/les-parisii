@@ -33,8 +33,8 @@ export function Footer() {
       <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
         <div>
           <Logo className="h-20" />
-          <h2 className="caption mt-8 text-sm">{t("footer.newsletter")}</h2>
-          <p className="mt-2 max-w-sm">
+          <h2 className="caption mt-8 text-sm max-lg:text-balance">{t("footer.newsletter")}</h2>
+          <p className="mt-2 max-w-sm max-lg:text-pretty">
             {t("footer.newsletterText")}
           </p>
           <form className="mt-6 flex items-center gap-5" onSubmit={subscribe}>
@@ -46,8 +46,8 @@ export function Footer() {
             <input aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
             <button disabled={m.isPending || m.isSuccess} type="submit" className="whitespace-nowrap hover:opacity-60">{t("footer.subscribe")}</button>
           </form>
-          {m.isSuccess && <p role="status" className="mt-3 text-sm">{t("footer.pending")}</p>}
-          {m.isError && <p role="alert" className="mt-3 text-sm">{t("footer.error")}</p>}
+          {m.isSuccess && <p role="status" className="mt-3 text-sm max-lg:text-pretty">{t("footer.pending")}</p>}
+          {m.isError && <p role="alert" className="mt-3 text-sm max-lg:text-pretty">{t("footer.error")}</p>}
         </div>
         <div>
           <div className="flex flex-wrap gap-x-16 gap-y-3 text-sm">
@@ -60,7 +60,7 @@ export function Footer() {
           <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-3">
             {COLS.map((c) => (
               <div key={c.title}>
-                <h3 className="caption text-sm">{t(`footer.${c.title}`)}</h3>
+                <h3 className="caption text-sm max-lg:text-balance">{t(`footer.${c.title}`)}</h3>
                 <ul className="mt-4 space-y-2">
                   {c.links.map((l) => (
                     <li key={l}>{LINKED[l] ? <LLink page={LINKED[l]!} className="hover:opacity-60">{t(`footer.links.${l}`)}</LLink> : l === "returns" ? <Link to={pagePath("terms", lang)} hash="retractation" className="hover:opacity-60">{t(`footer.links.${l}`)}</Link> : <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:opacity-60">{t(`footer.links.${l}`)}</a>}</li>

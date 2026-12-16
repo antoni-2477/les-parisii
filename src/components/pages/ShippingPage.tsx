@@ -16,22 +16,22 @@ export function ShippingPage() {
         <Breadcrumb label={t("shipping.crumb")} />
         <div className="mx-auto max-w-3xl">
           <section className="py-16 md:py-24">
-            <h1 className="text-6xl md:text-8xl">{t("shipping.title")}</h1>
+            <h1 className="text-6xl md:text-8xl max-lg:text-balance">{t("shipping.title")}</h1>
           </section>
           <section aria-label={t("shipping.rates")} className="grid border-t border-border">
             {shippingOptions.map((o) => (
               <div key={o.id} className="border-b border-border py-8">
-                <p className="text-xl md:text-2xl">{shippingLabel(o.id, lang)}{lang === "fr" ? " : " : ": "}{formatShippingPrice(o.amountCents, lang)}.</p>
-                <p className="mt-2 text-muted-foreground">{formatDelay(o, lang)}.</p>
+                <p className="text-xl md:text-2xl max-lg:text-pretty">{shippingLabel(o.id, lang)}{lang === "fr" ? " : " : ": "}{formatShippingPrice(o.amountCents, lang)}.</p>
+                <p className="mt-2 text-muted-foreground max-lg:text-pretty">{formatDelay(o, lang)}.</p>
               </div>
             ))}
           </section>
           <section className="grid gap-6 py-16 text-lg leading-relaxed">
-            <p><Trans i18nKey="shipping.p1" /></p>
-            <p>{t("shipping.p2")}</p>
+            <p className="max-lg:text-pretty max-lg:[&_br]:hidden"><Trans i18nKey="shipping.p1" /></p>
+            <p className="max-lg:text-pretty">{t("shipping.p2")}</p>
           </section>
           <section className="border-t border-border py-12 text-lg leading-relaxed">
-            <p><Trans i18nKey="shipping.damaged" values={{ email: CONTACT_EMAIL }} components={{ mail: <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" /> }} /></p>
+            <p className="max-lg:text-pretty max-lg:[&_br]:hidden"><Trans i18nKey="shipping.damaged" values={{ email: CONTACT_EMAIL }} components={{ mail: <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" /> }} /></p>
           </section>
         </div>
       </main>

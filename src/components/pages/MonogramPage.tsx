@@ -15,13 +15,13 @@ export function MonogramPage() {
       <main className="mx-auto max-w-7xl px-4 pb-16 md:px-6">
         <Breadcrumb label={t("monogram.crumb")} />
         <header className="mx-auto max-w-3xl py-8 text-center">
-          <p className="caption mb-4">{t("monogram.kicker")}</p>
-          <h1 className="text-5xl leading-tight md:text-6xl">{t("monogram.title")}</h1>
-          <p className="mt-5 text-xl italic md:text-2xl">{t("monogram.subtitle")}</p>
+          <p className="caption mb-4 max-lg:text-pretty">{t("monogram.kicker")}</p>
+          <h1 className="text-5xl leading-tight md:text-6xl max-lg:text-balance">{t("monogram.title")}</h1>
+          <p className="mt-5 text-xl italic md:text-2xl max-lg:text-pretty">{t("monogram.subtitle")}</p>
         </header>
         <section className="mx-auto max-w-2xl space-y-5 py-8 text-lg leading-relaxed">
-          <p>{t("monogram.p1")}</p>
-          <p>{t("monogram.p2")}</p>
+          <p className="max-lg:text-pretty">{t("monogram.p1")}</p>
+          <p className="max-lg:text-pretty">{t("monogram.p2")}</p>
         </section>
         <Dialog>
           <DialogTrigger asChild>

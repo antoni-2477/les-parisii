@@ -2,7 +2,7 @@
  "meta": {
   "home": {
    "title": "Les Parisii — La casquette parisienne, 45 €",
-   "description": "La Casquette Les Parisii : l'essentiel du quotidien parisien. Sobre, premium, pensée pour ceux qui vivent la ville.",
+   "description": "La Casquette Les Parisii : l'essentiel du quotidien parisien. Sobre, premium, pensée pour ceux qui vivent la ville.",
    "ogTitle": "Les Parisii — Paris se porte tous les jours",
    "ogDescription": "Une casquette iconique, sobre et premium, pensée pour la ville et ceux qui la vivent."
   },
@@ -13,13 +13,13 @@
   },
   "parisii": {
    "title": "Les Parisii, peuple de la Seine — Avant Paris",
-   "description": "Avant Paris, il y avait les Parisii : bateliers gaulois de la Seine, statères d'or, Pilier des Nautes, et le nom qui a traversé les siècles.",
+   "description": "Avant Paris, il y avait les Parisii : bateliers gaulois de la Seine, statères d'or, Pilier des Nautes, et le nom qui a traversé les siècles.",
    "ogTitle": "Les Parisii, peuple de la Seine",
    "ogDescription": "L'histoire du peuple gaulois qui a donné son nom à Paris, et inspiré le nôtre."
   },
   "monogram": {
    "title": "Paris en cinq lettres — Le monogramme Les Parisii",
-   "description": "Les cinq lettres de PARIS réunies en un seul signe : l'histoire du monogramme Les Parisii.",
+   "description": "Les cinq lettres de PARIS réunies en un seul signe : l'histoire du monogramme Les Parisii.",
    "ogTitle": "Le monogramme Les Parisii",
    "ogDescription": "Les cinq lettres de PARIS réunies en un seul signe."
   },
@@ -31,7 +31,7 @@
   },
   "hello": {
    "title": "Bonjour — Les Parisii",
-   "description": "Une question sur ta casquette ou ta commande ? Écris-nous. On répond nous-mêmes, en général sous 48 h.",
+   "description": "Une question sur ta casquette ou ta commande ? Écris-nous. On répond nous-mêmes, en général sous 48 h.",
    "ogDescription": "Écris-nous. On répond nous-mêmes, en général sous 48 h."
   },
   "shipping": {
@@ -89,9 +89,9 @@
   "newsletterText": "Inscrivez-vous pour recevoir des informations\nsur nos collections, nos offres exclusives\net nos événements.",
   "email": "Email",
   "subscribe": "S'abonner",
-  "country": "pays : France",
-  "language": "langue : Français",
-  "help": "BESOIN D'AIDE ?",
+  "country": "pays : France",
+  "language": "langue : Français",
+  "help": "BESOIN D'AIDE ?",
   "info": "Informations",
   "brand": "Les Parisii",
   "links": {
@@ -106,7 +106,7 @@
    "join": "nous rejoindre",
    "legal": "mentions légales"
   },
-  "pending": "Merci ! Confirme ton inscription dans l’e-mail que tu vas recevoir.",
+  "pending": "Merci ! Confirme ton inscription dans l’e-mail que tu vas recevoir.",
   "error": "Inscription impossible pour le moment. Réessaie dans un instant."
  },
  "common": {
@@ -126,7 +126,7 @@
   "dispatch": "Expédition sous {{min}}–{{max}} h",
   "returns": "Retours sous {{days}} jours (frais à ta charge)",
   "descTitle": "Description & détails",
-  "desc": "Une silhouette classique à six panneaux, une visière courbe et le monogramme Les Parisii brodé en blanc. La sous-visière rouge signe le contraste ; la patte arrière permet d’ajuster la tenue. Étiquette Les Parisii à l’intérieur.",
+  "desc": "Une silhouette classique à six panneaux, une visière courbe et le monogramme Les Parisii brodé en blanc. La sous-visière rouge signe le contraste ; la patte arrière permet d’ajuster la tenue. Étiquette Les Parisii à l’intérieur.",
   "materialsTitle": "Matières & entretien",
   "cotton": "{{pct}} % coton.",
   "care": "Pour préserver la broderie et la forme, privilégiez un nettoyage délicat à la main et un séchage à l’air libre.",
@@ -193,7 +193,7 @@
   "add": "Ajouter au panier",
   "freeFrance": "Livraison offerte en France",
   "soldOut": "Série {{series}} épuisée",
-  "waitlistDone": "C'est noté : nous vous préviendrons de la prochaine série.",
+  "waitlistDone": "C'est noté : nous vous préviendrons de la prochaine série.",
   "waitlistPending": "Vérifie ta boîte mail pour confirmer ton inscription.",
   "emailPlaceholder": "votre@email.fr",
   "notifyBtn": "Me prévenir",
@@ -205,13 +205,13 @@
   "limited": "Édition limitée",
   "seriesLabel": "Série {{series}}",
   "capsLeft": "casquettes restantes",
-  "counterAria": "Série {{series}}, édition limitée : {{remaining}} casquettes restantes sur {{initial}}"
+  "counterAria": "Série {{series}}, édition limitée : {{remaining}} casquettes restantes sur {{initial}}"
  },
  "home": {
   "heroAlt": "Sami et Maëlle dans la ligne 7 du métro",
   "hero1": "Paris se porte",
   "hero2": "tous les jours.",
-  "heroText": "Paris se vit, elle ne se joue pas.<br/>Une ville monde, intime et toujours en mouvement.",
+  "heroText": "Paris se vit, elle ne se joue pas. <br/>Une ville monde, intime et toujours en mouvement.",
   "order": "Commandez ici",
   "heroCaption": "Sami & Maëlle — Ligne 7 — 23h17",
   "capAlt": "Casquette Les Parisii bleu marine",
@@ -223,8 +223,8 @@
    "Café de la rue Mansart — 19h42",
    "Karim — Quai de Valmy — 15h08"
   ],
-  "quote": "Avant Paris, il y avait les Parisii.<br/>Aujourd'hui, il y a ceux qui vivent la ville.",
-  "community": "Une communauté de Parisiens d'aujourd'hui.<br/>Curieux, exigeants, ancrés dans leur ville.",
+  "quote": "Avant Paris, il y avait les Parisii. <br/>Aujourd'hui, il y a ceux qui vivent la ville.",
+  "community": "Une communauté de Parisiens d'aujourd'hui. <br/>Curieux, exigeants, ancrés dans leur ville.",
   "readManifesto": "Lire le manifeste",
   "cards": [
    {
@@ -261,7 +261,7 @@
   "pillarTitle": "Le Pilier des Nautes",
   "pillar": "Le plus vieux monument de Paris, ce sont eux. Sous Tibère, les bateliers de Lutèce élèvent un pilier sculpté où les dieux romains côtoient les dieux gaulois, dont Ésus et Cernunnos. Il a été retrouvé en 1711 sous Notre-Dame et on peut le voir aujourd’hui au musée de Cluny. Le navire qui figure sur les armoiries de Paris vient de ces nautes.",
   "lutetiaTitle": "De Lutèce à Paris",
-  "lutetia": "Lutèce devient romaine, puis au IV<sup>e</sup> siècle elle prend le nom de son peuple : Paris.",
+  "lutetia": "Lutèce devient romaine, puis au IV<sup>e</sup> siècle elle prend le nom de son peuple : Paris.",
   "quote": "Le nom des Parisii a traversé les siècles, et aujourd’hui nous le portons."
  },
  "monogram": {
@@ -272,19 +272,19 @@
   "p1": "En France, entrelacer des lettres est une vieille tradition. Charlemagne signait d’un monogramme et Louis XIV a fait des deux L couronnés son emblème. Le chiffre d’Henri II, à Fontainebleau, se lit encore de deux façons. Le nôtre reprend cet héritage, pour une ville cette fois.",
   "p2": "Les cinq lettres de PARIS y sont réunies en un seul signe. Le I sert de colonne, le R et le P partagent la même boucle, le A s’ouvre en arche et le S se cache à revers dans les courbes. Le point du I est la pointe de la tour Eiffel.",
   "zoom": "Agrandir le tableau du monogramme",
-  "tableAlt": "Construction du monogramme : les lettres P, A, R, I, S réunies en un seul signe",
+  "tableAlt": "Construction du monogramme : les lettres P, A, R, I, S réunies en un seul signe",
   "tableTitle": "Tableau du monogramme",
   "tableAlt2": "Construction du monogramme Les Parisii",
-  "quote": "C’est un code : il y a ceux qui savent et ceux qui ne savent pas. Il y a aussi ceux qui le portent et ceux qui ne le portent pas."
+  "quote": "C’est un code : il y a ceux qui savent et ceux qui ne savent pas. Il y a aussi ceux qui le portent et ceux qui ne le portent pas."
  },
  "manifesto": {
   "crumb": "Le manifeste",
   "photoAlt": "Une Parisienne coiffée de la casquette Les Parisii, adossée à un mur près de la Seine",
   "title": "Le manifeste",
   "subtitle": "New York a sa casquette. Paris n’en avait pas.",
-  "p1": "Le « Paris » qu’on porte aujourd’hui se trouve à deux endroits : dans les boutiques de souvenirs et dans les vitrines des grandes maisons. D’un côté, la tour Eiffel imprimée et les « I love Paris ». De l’autre, des prix hors de portée. Entre les deux, il n’y avait rien pour ceux qui vivent la ville.",
+  "p1": "Le « Paris » qu’on porte aujourd’hui se trouve à deux endroits : dans les boutiques de souvenirs et dans les vitrines des grandes maisons. D’un côté, la tour Eiffel imprimée et les « I love Paris ». De l’autre, des prix hors de portée. Entre les deux, il n’y avait rien pour ceux qui vivent la ville.",
   "p2": "Les Parisii viennent combler ce vide.",
-  "p3": "Avant que Lutèce ne devienne Paris, un peuple gaulois vivait sur les bords de la Seine : les Parisii. C’est d’eux que la ville tient son nom. <em>Nous portons le leur.</em>",
+  "p3": "Avant que Lutèce ne devienne Paris, un peuple gaulois vivait sur les bords de la Seine : les Parisii. C’est d’eux que la ville tient son nom. <em>Nous portons le leur.</em>",
   "p4": "Notre signe tient en cinq lettres. P, A, R, I et S sont entrelacés en un seul monogramme, comme les rois de France marquaient leurs châteaux et les familles brodaient leur linge. Le point du I est la pointe de la tour Eiffel. Le reste, il faut savoir le lire.",
   "p5": "C’est un code. Il y a ceux qui savent et ceux qui ne savent pas. Il y a ceux qui le portent et ceux qui ne le portent pas.",
   "p6": "Nous ne faisons pas de souvenirs ni de luxe. Nous faisons une casquette bien faite, à un prix juste. Elle est pour les Parisiens de naissance, pour ceux qui sont partis et pour ceux qui connaissent la ville mieux que ses cartes postales.",
@@ -305,7 +305,7 @@
   "qSeries": "Prochaines séries",
   "aSeries": "Pour être prévenu de la prochaine série, inscris-toi sur la <link>page de la casquette</link>.",
   "write": "Écris-nous",
-  "press": "Presse, boutiques, collabs : même adresse.",
+  "press": "Presse, boutiques, collabs : même adresse.",
   "legal": "Mentions légales",
   "terms": "CGV"
  },
@@ -328,13 +328,13 @@
   "success": "Bien reçu. On revient vers toi vite.",
   "privacy": "Tes données servent uniquement à te répondre. Elles ne sont ni revendues ni utilisées pour de la publicité.",
   "err": {
-   "firstName": "Ton prénom ?",
+   "firstName": "Ton prénom ?",
    "max100": "100 caractères maximum",
    "email": "Email invalide",
    "emailLong": "Email trop long",
    "subject": "Choisis un sujet",
    "orderLong": "Numéro trop long",
-   "messageShort": "Quelques mots de plus ?",
+   "messageShort": "Quelques mots de plus ?",
    "max2000": "2000 caractères maximum"
   }
  },
@@ -349,9 +349,9 @@
   },
   "days": "{{min}} jours ouvrés",
   "daysRange": "{{min}} à {{max}} jours ouvrés",
-  "p1": "On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris.<br/>Chaque casquette part dans une boîte qui protège sa forme.<br/>Dès qu’elle est expédiée, tu reçois un email avec ton numéro de suivi.",
+  "p1": "On expédie sous 2 à 3 jours ouvrés après ton paiement, depuis Paris. <br/>Chaque casquette part dans une boîte qui protège sa forme. <br/>Dès qu’elle est expédiée, tu reçois un email avec ton numéro de suivi.",
   "p2": "Pour l’instant, on livre uniquement en France métropolitaine.",
-  "damaged": "Un colis abîmé ou qui n’arrive pas ? Écris-nous à <mail>{{email}}</mail><br/>avec ton numéro de commande. On s’en occupe."
+  "damaged": "Un colis abîmé ou qui n’arrive pas ? Écris-nous à <mail>{{email}}</mail> <br/>avec ton numéro de commande. On s’en occupe."
  },
  "confirmation": {
   "notFound": "Commande introuvable",
@@ -370,7 +370,7 @@
  "unsubscribe": {
   "title": "Désinscription",
   "invalid": "Ce lien de désinscription n'est pas valide.",
-  "done": "Vous êtes désinscrit : vous ne recevrez plus d'emails sur les prochaines séries.",
+  "done": "Vous êtes désinscrit : vous ne recevrez plus d'emails sur les prochaines séries.",
   "pending": "Désinscription en cours…"
  },
  "waitlistConfirmation": {
@@ -387,20 +387,20 @@
      "heading": "Éditeur du site",
      "paragraphs": [
       "Le site les-parisii (www.lesparisii.com) est édité par SASU BAD, SASU au capital de 11 000 €, dont le siège est situé 10, rue Fromentin 75009 Paris, immatriculée au RCS de Paris sous le numéro 828 381 616, TVA intracommunautaire FR10828381616.",
-      "Contact : bonjour@lesparisii.com, ou le formulaire de la page Bonjour.",
-      "Directeur de la publication : Antoni Bellanger."
+      "Contact : bonjour@lesparisii.com, ou le formulaire de la page Bonjour.",
+      "Directeur de la publication : Antoni Bellanger."
      ]
     },
     {
      "heading": "Hébergement",
      "paragraphs": [
-      "- Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).\n- Base de données : Supabase, données hébergées dans l'Union européenne (Irlande)."
+      "- Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).\n- Base de données : Supabase, données hébergées dans l'Union européenne (Irlande)."
      ]
     },
     {
      "heading": "Propriété intellectuelle",
      "paragraphs": [
-      "Le nom « Les Parisii » et le monogramme P-A-R-I-S sont des marques déposées à l'INPI. Les textes, photographies, logos et éléments graphiques du site sont protégés par le droit d'auteur. Toute reproduction, même partielle, sans autorisation écrite est interdite."
+      "Le nom « Les Parisii » et le monogramme P-A-R-I-S sont des marques déposées à l'INPI. Les textes, photographies, logos et éléments graphiques du site sont protégés par le droit d'auteur. Toute reproduction, même partielle, sans autorisation écrite est interdite."
      ]
     },
     {
@@ -423,14 +423,14 @@
     {
      "heading": "2. Produit",
      "paragraphs": [
-      "Le site vend un seul produit : la casquette Les Parisii, en coton, brodée du monogramme P-A-R-I-S. Elle est éditée en série limitée et numérotée (série 01 : 100 pièces). Les photographies sont aussi fidèles que possible ; de légères différences de couleur peuvent exister selon l'écran.",
-      "Les ventes se font dans la limite du stock disponible, affiché en temps réel. Les numéros de série sont attribués dans l'ordre des paiements validés : lorsqu'il ne reste qu'une pièce, la première commande payée l'emporte."
+      "Le site vend un seul produit : la casquette Les Parisii, en coton, brodée du monogramme P-A-R-I-S. Elle est éditée en série limitée et numérotée (série 01 : 100 pièces). Les photographies sont aussi fidèles que possible ; de légères différences de couleur peuvent exister selon l'écran.",
+      "Les ventes se font dans la limite du stock disponible, affiché en temps réel. Les numéros de série sont attribués dans l'ordre des paiements validés : lorsqu'il ne reste qu'une pièce, la première commande payée l'emporte."
      ]
     },
     {
      "heading": "3. Prix",
      "paragraphs": [
-      "Le prix est de 45 € TTC par casquette. Les frais de livraison sont indiqués avant le paiement : livraison en point relais Mondial Relay offerte, livraison à domicile Colissimo 4,90 € TTC. Le vendeur peut modifier ses prix à tout moment ; le prix appliqué est celui affiché au moment de la commande."
+      "Le prix est de 45 € TTC par casquette. Les frais de livraison sont indiqués avant le paiement : livraison en point relais Mondial Relay offerte, livraison à domicile Colissimo 4,90 € TTC. Le vendeur peut modifier ses prix à tout moment ; le prix appliqué est celui affiché au moment de la commande."
      ]
     },
     {
@@ -448,8 +448,8 @@
     {
      "heading": "6. Livraison",
      "paragraphs": [
-      "La livraison est assurée en France métropolitaine uniquement. La commande est expédiée sous 48 à 72 heures après le paiement, puis livrée :",
-      "- en point relais Mondial Relay : 3 à 5 jours ouvrés, offert ;\n- à domicile avec Colissimo : 2 jours ouvrés, 4,90 €.",
+      "La livraison est assurée en France métropolitaine uniquement. La commande est expédiée sous 48 à 72 heures après le paiement, puis livrée :",
+      "- en point relais Mondial Relay : 3 à 5 jours ouvrés, offert ;\n- à domicile avec Colissimo : 2 jours ouvrés, 4,90 €.",
       "Un e-mail avec le numéro de suivi est envoyé à l'expédition. Les délais sont indicatifs. En cas de retard de plus de 7 jours après la date annoncée, le client peut annuler sa commande dans les conditions prévues par le Code de la consommation. Le client vérifie l'état du colis à la réception et signale tout dommage au transporteur et au vendeur sous 48 heures.",
       "Le transfert de propriété et des risques a lieu à la remise du colis au client ou à la personne qu'il désigne."
      ]
@@ -459,21 +459,21 @@
      "paragraphs": [
       "Le client dispose de 14 jours à compter de la réception de la commande pour se rétracter, sans avoir à se justifier. Il en informe le vendeur par e-mail à bonjour@lesparisii.com, par la page Bonjour, ou à l'aide du formulaire type ci-dessous.",
       "Il renvoie ensuite la casquette, non portée, avec son étiquette, dans les 14 jours suivant sa décision, à l'adresse 10, rue Fromentin 75009 Paris. Les frais de retour sont à la charge du client.",
-      "Le vendeur rembourse la totalité des sommes versées, y compris les frais de livraison initiaux dans la limite du tarif de livraison standard le moins cher, au plus tard 14 jours après avoir été informé de la rétractation. Il peut attendre d'avoir reçu la casquette avant de rembourser. Le remboursement se fait par le même moyen de paiement. Une casquette retournée n'est jamais remise en vente : son numéro de série est retiré.",
-      "Formulaire de rétractation type (à compléter et renvoyer uniquement si vous souhaitez vous rétracter) :",
-      "À l'attention de SASU BAD, 10, rue Fromentin 75009 Paris, bonjour@lesparisii.com : Je notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : [numéro de commande, nombre de casquettes]. Commandé le [date] / reçu le [date]. Nom du consommateur : [nom]. Adresse du consommateur : 10, rue Fromentin 75009 Paris. Date et signature (uniquement en cas de notification sur papier)."
+      "Le vendeur rembourse la totalité des sommes versées, y compris les frais de livraison initiaux dans la limite du tarif de livraison standard le moins cher, au plus tard 14 jours après avoir été informé de la rétractation. Il peut attendre d'avoir reçu la casquette avant de rembourser. Le remboursement se fait par le même moyen de paiement. Une casquette retournée n'est jamais remise en vente : son numéro de série est retiré.",
+      "Formulaire de rétractation type (à compléter et renvoyer uniquement si vous souhaitez vous rétracter) :",
+      "À l'attention de SASU BAD, 10, rue Fromentin 75009 Paris, bonjour@lesparisii.com : Je notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous : [numéro de commande, nombre de casquettes]. Commandé le [date] / reçu le [date]. Nom du consommateur : [nom]. Adresse du consommateur : 10, rue Fromentin 75009 Paris. Date et signature (uniquement en cas de notification sur papier)."
      ]
     },
     {
      "heading": "8. Garanties légales",
      "paragraphs": [
-      "La casquette bénéficie de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation), pendant 2 ans à compter de la livraison, et de la garantie contre les vices cachés (articles 1641 et suivants du Code civil). En cas de défaut, le client contacte le vendeur à bonjour@lesparisii.com ; le vendeur propose la réparation ou le remplacement, ou à défaut le remboursement."
+      "La casquette bénéficie de la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation), pendant 2 ans à compter de la livraison, et de la garantie contre les vices cachés (articles 1641 et suivants du Code civil). En cas de défaut, le client contacte le vendeur à bonjour@lesparisii.com ; le vendeur propose la réparation ou le remplacement, ou à défaut le remboursement."
      ]
     },
     {
      "heading": "9. Service client",
      "paragraphs": [
-      "Pour toute question : page Bonjour du site ou bonjour@lesparisii.com. Réponse sous 2 jours ouvrés."
+      "Pour toute question : page Bonjour du site ou bonjour@lesparisii.com. Réponse sous 2 jours ouvrés."
      ]
     },
     {
@@ -485,8 +485,8 @@
     {
      "heading": "11. Médiation et litiges",
      "paragraphs": [
-      "Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord au service client. À défaut d'accord, il peut recourir gratuitement au médiateur de la consommation : [nom, adresse et site du médiateur]. À défaut de résolution amiable, les tribunaux compétents sont ceux prévus par la loi.",
-      "Dernière mise à jour : 12 décembre 2026."
+      "Les présentes conditions sont soumises au droit français. En cas de litige, le client s'adresse d'abord au service client. À défaut d'accord, il peut recourir gratuitement au médiateur de la consommation : [nom, adresse et site du médiateur]. À défaut de résolution amiable, les tribunaux compétents sont ceux prévus par la loi.",
+      "Dernière mise à jour : 12 décembre 2026."
      ]
     }
    ]
@@ -497,19 +497,19 @@
     {
      "heading": "1. Responsable du traitement",
      "paragraphs": [
-      "SASU BAD, 10, rue Fromentin 75009 Paris, représentée par Antoni Bellanger, est responsable des données collectées sur le site les-parisii. Contact pour toute question sur vos données : bonjour@lesparisii.com."
+      "SASU BAD, 10, rue Fromentin 75009 Paris, représentée par Antoni Bellanger, est responsable des données collectées sur le site les-parisii. Contact pour toute question sur vos données : bonjour@lesparisii.com."
      ]
     },
     {
      "heading": "2. Données collectées, finalités et durées de conservation",
      "paragraphs": [
       "Nous ne collectons que les données nécessaires. Nous ne vendons ni ne louons aucune donnée.",
-      "Traiter et livrer une commande : nom, e-mail, adresse de livraison, quantité, montant, numéros de série. Base légale : exécution du contrat. Adresse et e-mail effacés 2 ans après l’expédition ; données comptables conservées 10 ans (obligation légale).",
-      "Paiement : données de carte traitées uniquement par Stripe, jamais stockées par nous. Base légale : exécution du contrat.",
-      "Répondre aux messages (page Bonjour) : prénom, e-mail, sujet, numéro de commande, message, réponse. Base légale : intérêt légitime à répondre à vos demandes. Conservation : 2 ans après réception.",
-      "Liste d’attente et newsletter : e-mail, langue, date de consentement. Base légale : consentement confirmé par e-mail (double opt-in). Conservation jusqu’à désinscription ; inscriptions non confirmées effacées après 30 jours.",
-      "Sécurité du site : empreinte irréversible de l’adresse IP pour limiter les envois abusifs. Base légale : intérêt légitime à protéger le site. Conservation : environ 2 heures.",
-      "Espace d’administration : e-mail et mot de passe du compte administrateur. Base légale : intérêt légitime. Conservation : durée d’utilisation du compte.",
+      "Traiter et livrer une commande : nom, e-mail, adresse de livraison, quantité, montant, numéros de série. Base légale : exécution du contrat. Adresse et e-mail effacés 2 ans après l’expédition ; données comptables conservées 10 ans (obligation légale).",
+      "Paiement : données de carte traitées uniquement par Stripe, jamais stockées par nous. Base légale : exécution du contrat.",
+      "Répondre aux messages (page Bonjour) : prénom, e-mail, sujet, numéro de commande, message, réponse. Base légale : intérêt légitime à répondre à vos demandes. Conservation : 2 ans après réception.",
+      "Liste d’attente et newsletter : e-mail, langue, date de consentement. Base légale : consentement confirmé par e-mail (double opt-in). Conservation jusqu’à désinscription ; inscriptions non confirmées effacées après 30 jours.",
+      "Sécurité du site : empreinte irréversible de l’adresse IP pour limiter les envois abusifs. Base légale : intérêt légitime à protéger le site. Conservation : environ 2 heures.",
+      "Espace d’administration : e-mail et mot de passe du compte administrateur. Base légale : intérêt légitime. Conservation : durée d’utilisation du compte.",
       "Le client peut se désinscrire de la liste d’attente ou de la newsletter à tout moment, par le lien présent dans chaque e-mail."
      ]
     },
@@ -522,8 +522,8 @@
     {
      "heading": "4. Destinataires et sous-traitants",
      "paragraphs": [
-      "Vos données ne sont accessibles qu’au responsable du site et aux prestataires techniques suivants, dans la limite de leur mission :",
-      "Supabase : base de données et comptes, Union européenne (Irlande). Vercel : hébergement du site, États-Unis. Stripe : paiement, Union européenne et États-Unis. Resend : envoi des e-mails, États-Unis. Anthropic : brouillons de réponse, États-Unis. Mondial Relay et Colissimo : livraison, France.",
+      "Vos données ne sont accessibles qu’au responsable du site et aux prestataires techniques suivants, dans la limite de leur mission :",
+      "Supabase : base de données et comptes, Union européenne (Irlande). Vercel : hébergement du site, États-Unis. Stripe : paiement, Union européenne et États-Unis. Resend : envoi des e-mails, États-Unis. Anthropic : brouillons de réponse, États-Unis. Mondial Relay et Colissimo : livraison, France.",
       "Lorsque des données sont transférées hors de l’Union européenne, ce transfert est encadré par les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne ou cadre de protection des données UE–États-Unis)."
      ]
     },
@@ -531,25 +531,25 @@
      "heading": "5. Cookies",
      "paragraphs": [
       "Le site n’utilise aucun cookie publicitaire. Le paiement sécurisé Stripe (prévention de la fraude), la session de connexion de l’espace d’administration et la mémorisation de la langue choisie utilisent des cookies ou stockages nécessaires.",
-      "Sur la version hébergée par Lovable, notre hébergeur dépose un cookie strictement nécessaire : il garantit que chaque page chargée provient de la même version du site. Il ne contient aucune information sur vous et expire sous 7 jours. La connexion pour accéder à cette version du site dépose aussi les cookies nécessaires pour vous maintenir connecté.",
+      "Sur la version hébergée par Lovable, notre hébergeur dépose un cookie strictement nécessaire : il garantit que chaque page chargée provient de la même version du site. Il ne contient aucune information sur vous et expire sous 7 jours. La connexion pour accéder à cette version du site dépose aussi les cookies nécessaires pour vous maintenir connecté.",
       "Sur la version hébergée par Lovable, nous mesurons les visites sans cookies, sans stockage sur votre appareil, sans conserver les adresses IP et sans identifier les visiteurs. Lovable collecte ces données pour nous. Sa politique de confidentialité (https://lovable.dev/privacy) explique comment elle les traite.",
       "Ces statistiques indiquent les pages visitées, la provenance, le pays, le navigateur, le système d’exploitation, le type d’appareil, le temps passé, la vitesse des pages, les erreurs et les clics sur les boutons et liens. Les données détaillées sont conservées 90 jours et les résumés quotidiens un an.",
-      "Nous enregistrons les clics pour chaque visiteur, sauf si son navigateur transmet un signal Global Privacy Control. Nous comptons les statistiques de base pour chaque visiteur : pages visitées, temps passé, vitesse des pages et erreurs. Cela n’utilise aucun cookie et ne vous identifie pas. Cette mesure Lovable n’est pas intégrée au site déployé sur Vercel.",
+      "Nous enregistrons les clics pour chaque visiteur, sauf si son navigateur transmet un signal Global Privacy Control. Nous comptons les statistiques de base pour chaque visiteur : pages visitées, temps passé, vitesse des pages et erreurs. Cela n’utilise aucun cookie et ne vous identifie pas. Cette mesure Lovable n’est pas intégrée au site déployé sur Vercel.",
       "Le site déployé sur Vercel utilise Vercel Web Analytics et Speed Insights pour une mesure d’audience et de performance anonyme, sans cookie et sans identification des visiteurs."
      ]
     },
     {
      "heading": "6. Sécurité",
      "paragraphs": [
-      "Les données sont protégées par des règles d'accès strictes : aucune donnée client n'est lisible depuis le site public, les échanges sont chiffrés (HTTPS) et seuls les administrateurs autorisés accèdent aux commandes."
+      "Les données sont protégées par des règles d'accès strictes : aucune donnée client n'est lisible depuis le site public, les échanges sont chiffrés (HTTPS) et seuls les administrateurs autorisés accèdent aux commandes."
      ]
     },
     {
      "heading": "7. Vos droits",
      "paragraphs": [
-      "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données, du droit de retirer votre consentement à tout moment et de définir des directives sur leur sort après votre décès. Pour les exercer : bonjour@lesparisii.com. Nous répondons dans un délai d'un mois.",
+      "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données, du droit de retirer votre consentement à tout moment et de définir des directives sur leur sort après votre décès. Pour les exercer : bonjour@lesparisii.com. Nous répondons dans un délai d'un mois.",
       "Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr).",
-      "Dernière mise à jour : 12 décembre 2026."
+      "Dernière mise à jour : 12 décembre 2026."
      ]
     }
    ]

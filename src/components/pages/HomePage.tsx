@@ -33,12 +33,12 @@ export function HomePage() {
         <section className="relative grid min-h-[480px] overflow-hidden bg-hero-overlay text-primary-foreground md:grid-cols-2">
           <img src={heroAsset.url} alt={t("home.heroAlt")} className="absolute inset-0 h-full w-full object-cover object-right" />
           <div className="relative z-10 flex flex-col justify-center gap-6 bg-hero-overlay/60 p-8 md:bg-transparent md:p-14">
-            <h1 className="text-5xl leading-[1.05] md:text-6xl">{t("home.hero1")}<br />{"\u00a0 \u00a0 \u00a0 \u00a0 \u00a0"}{t("home.hero2")}</h1>
-            <p className="text-lg italic md:text-xl"><Trans i18nKey="home.heroText" /></p>
+            <h1 className="text-5xl leading-[1.05] md:text-6xl max-lg:text-balance">{t("home.hero1")}<br /><span className="hidden lg:inline">{"\u00a0 \u00a0 \u00a0 \u00a0 \u00a0"}</span>{t("home.hero2")}</h1>
+            <p className="text-lg italic md:text-xl max-lg:text-pretty max-lg:[&_br]:hidden"><Trans i18nKey="home.heroText" /></p>
             <Button asChild className="h-auto w-fit rounded-none bg-primary-foreground px-8 py-3 font-medium uppercase text-primary shadow-none hover:bg-primary-foreground/85">
               <LLink page="cap">{t("home.order")}</LLink>
             </Button>
-            <p className="caption mt-6">{t("home.heroCaption")}</p>
+            <p className="caption mt-6 max-lg:text-pretty">{t("home.heroCaption")}</p>
           </div>
         </section>
 
@@ -47,9 +47,9 @@ export function HomePage() {
             <img src={capAsset.url} alt={t("home.capAlt")} className="w-full max-w-[540px] object-contain" />
           </div>
           <div className="flex flex-col justify-center gap-4 border-t border-border pt-8 md:border-t-0 md:pl-14 md:pt-0">
-            <div><h2 className="text-5xl">{t("product.name")}</h2><p className="mt-2 text-lg">{t("product.subtitle")}</p></div>
-            <p className="max-w-md">{t("home.capText")}</p>
-            <p className="text-2xl italic">{t("home.price")}</p>
+            <div><h2 className="text-5xl max-lg:text-balance">{t("product.name")}</h2><p className="mt-2 text-lg max-lg:text-pretty">{t("product.subtitle")}</p></div>
+            <p className="max-w-md max-lg:text-pretty">{t("home.capText")}</p>
+            <p className="text-2xl italic max-lg:text-pretty">{t("home.price")}</p>
             <Button asChild className="h-auto w-fit rounded-none px-8 py-2 text-base shadow-none"><LLink page="cap">{t("home.seeProduct")}</LLink></Button>
           </div>
         </section>
@@ -64,15 +64,15 @@ export function HomePage() {
         </section>
 
         <section className="grid gap-6 border-y border-border py-8 md:grid-cols-[1.2fr_1fr] md:gap-0">
-          <blockquote className="text-2xl italic leading-snug md:border-r md:border-border md:px-8 md:text-3xl"><Trans i18nKey="home.quote" /></blockquote>
+          <blockquote className="text-2xl italic leading-snug md:border-r md:border-border md:px-8 md:text-3xl max-lg:[&_br]:hidden"><Trans i18nKey="home.quote" /></blockquote>
           <div className="flex flex-col justify-center gap-3 md:pl-12">
-            <p><Trans i18nKey="home.community" /></p>
+            <p className="max-lg:text-pretty max-lg:[&_br]:hidden"><Trans i18nKey="home.community" /></p>
             <LLink page="manifesto" className={`${btnDark} w-fit`}>{t("home.readManifesto")}</LLink>
           </div>
         </section>
 
         <section className="py-8">
-          <h2 className="mb-6 text-5xl md:px-8">Les Parisii</h2>
+          <h2 className="mb-6 text-5xl md:px-8 max-lg:text-balance">Les Parisii</h2>
           <div className="grid gap-8 md:grid-cols-3 md:gap-5">
             {cardMedia.map((m, i) => {
               const c = cards[i];
@@ -89,8 +89,8 @@ export function HomePage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-3 text-2xl">{c.t}</h3>
-                  <p className="mt-1 max-w-xs">{c.d} <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /></p>
+                  <h3 className="mt-3 text-2xl max-lg:text-balance">{c.t}</h3>
+                  <p className="mt-1 max-w-xs max-lg:text-pretty">{c.d} <ArrowRight className="inline size-4 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /></p>
                 </>
               );
               return m.page ? <LLink key={c.t} page={m.page} className="group block">{inner}</LLink> : <div key={c.t} className="group block">{inner}</div>;

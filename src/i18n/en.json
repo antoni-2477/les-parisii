@@ -211,7 +211,7 @@
   "heroAlt": "Sami and Maëlle on metro line 7",
   "hero1": "Paris is worn",
   "hero2": "every day.",
-  "heroText": "Paris is lived, not performed.<br/>A world city, intimate and always moving.",
+  "heroText": "Paris is lived, not performed. <br/>A world city, intimate and always moving.",
   "order": "Order here",
   "heroCaption": "Sami & Maëlle — Line 7 — 11:17 pm",
   "capAlt": "Navy Les Parisii cap",
@@ -223,8 +223,8 @@
    "Café on rue Mansart — 7:42 pm",
    "Karim — Quai de Valmy — 3:08 pm"
   ],
-  "quote": "Before Paris, there were the Parisii.<br/>Today, there are the people who live the city.",
-  "community": "A community of today's Parisians.<br/>Curious, demanding, rooted in their city.",
+  "quote": "Before Paris, there were the Parisii. <br/>Today, there are the people who live the city.",
+  "community": "A community of today's Parisians. <br/>Curious, demanding, rooted in their city.",
   "readManifesto": "Read the manifesto",
   "cards": [
    {
@@ -349,9 +349,9 @@
   },
   "days": "{{min}} business days",
   "daysRange": "{{min}} to {{max}} business days",
-  "p1": "We ship within 2 to 3 business days after your payment, from Paris.<br/>Each cap travels in a box that protects its shape.<br/>As soon as it ships, you get an email with your tracking number.",
+  "p1": "We ship within 2 to 3 business days after your payment, from Paris. <br/>Each cap travels in a box that protects its shape. <br/>As soon as it ships, you get an email with your tracking number.",
   "p2": "For now, we only deliver in mainland France.",
-  "damaged": "Damaged parcel, or it never arrived? Write to us at <mail>{{email}}</mail><br/>with your order number. We'll sort it out."
+  "damaged": "Damaged parcel, or it never arrived? Write to us at <mail>{{email}}</mail> <br/>with your order number. We'll sort it out."
  },
  "confirmation": {
   "notFound": "Order not found",

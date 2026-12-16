@@ -17,9 +17,9 @@ export function WaitlistConfirmationPage() {
   const invalid = !token || m.isError || (m.isSuccess && !m.data.confirmed);
   return (
     <AuthLayout title={t("waitlistConfirmation.title")}>
-      {invalid ? <p role="alert">{t("waitlistConfirmation.invalid")}</p>
-        : m.isSuccess ? <p role="status">{t("waitlistConfirmation.done")}</p>
-        : <p>{t("waitlistConfirmation.pending")}</p>}
+      {invalid ? <p className="max-lg:text-pretty" role="alert">{t("waitlistConfirmation.invalid")}</p>
+        : m.isSuccess ? <p className="max-lg:text-pretty" role="status">{t("waitlistConfirmation.done")}</p>
+        : <p className="max-lg:text-pretty">{t("waitlistConfirmation.pending")}</p>}
       <LLink page="home" className="mt-6 inline-block underline">{t("common.backHome")}</LLink>
     </AuthLayout>
   );

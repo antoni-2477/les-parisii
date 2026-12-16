@@ -16,6 +16,12 @@ describe("i18n", () => {
     expect(JSON.stringify(en)).toContain("Les Parisii");
     expect(JSON.stringify(en)).not.toMatch(/The Parisii Cap|Parisians Cap/);
   });
+  it("uses non-breaking spaces around French punctuation", () => {
+    const text = JSON.stringify(fr);
+    expect(text.match(/ [:;!?»]|« /g) ?? []).toEqual([]);
+    expect(fr.hello.aSeries).toBeDefined();
+    expect(text).toMatch(/\u00a0[:;!?»]/);
+  });
   it("maps French URLs to their English twins and back", () => {
     expect(switchPath("/livraison", "en")).toBe("/en/shipping");
     expect(switchPath("/en/shipping", "fr")).toBe("/livraison");

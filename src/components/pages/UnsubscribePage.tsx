@@ -16,9 +16,9 @@ export function UnsubscribePage() {
   useEffect(() => { if (token) mutate(token); }, [token, mutate]);
   return (
     <AuthLayout title={t("unsubscribe.title")}>
-      {!token || m.isError ? <p role="alert">{t("unsubscribe.invalid")}</p>
-        : m.isSuccess ? <p role="status">{t("unsubscribe.done")}</p>
-        : <p>{t("unsubscribe.pending")}</p>}
+      {!token || m.isError ? <p className="max-lg:text-pretty" role="alert">{t("unsubscribe.invalid")}</p>
+        : m.isSuccess ? <p className="max-lg:text-pretty" role="status">{t("unsubscribe.done")}</p>
+        : <p className="max-lg:text-pretty">{t("unsubscribe.pending")}</p>}
       <LLink page="home" className="mt-6 inline-block underline">{t("common.backHome")}</LLink>
     </AuthLayout>
   );
